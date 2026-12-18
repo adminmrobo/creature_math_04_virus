@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영상 렌더링 · creature_math_04_virus</title>
+<!-- 이 페이지는 영상(virus_build.mp4)을 한 장면씩 그리기 위한 것입니다. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#040d12; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#040d12; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; left:0; top:0; width:720px; height:820px; }
+  #title { position:absolute; left:0; right:0; top:34px; text-align:center; color:#e8f4ff; transition:none; }
+  #title h1 { margin:0; font-size:40px; font-weight:700; letter-spacing:-0.5px; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+  #title p { margin:6px 0 0; font-size:20px; color:#9fc3dc; }
+  #hud { position:absolute; left:24px; top:770px; font:15px 'DejaVu Sans Mono',monospace; color:#7fa7c2; }
+  #code { position:absolute; left:0; top:820px; width:720px; height:460px; background:#0b1219; border-top:1px solid #1d2b38; }
+  #bar { height:40px; display:flex; align-items:center; gap:8px; padding:0 18px; border-bottom:1px solid #1a2631; color:#6f8799; font:14px 'DejaVu Sans Mono',monospace; }
+  #bar i { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  #lines { padding:14px 0 0; font:19px/1.75 'DejaVu Sans Mono',monospace; color:#d7e3ee; }
+  .ln { display:flex; white-space:pre; }
+  .ln .no { width:46px; text-align:right; padding-right:16px; color:#3d5163; }
+  .ln.active { background:rgba(127,211,255,.07); }
+  .kw { color:#ff9ac1; } .fn { color:#7fd3ff; } .num { color:#f2b155; } .cm { color:#5f7f62; } .arg { color:#c7a6ff; }
+  .cur { display:inline-block; width:10px; height:22px; background:#7fd3ff; vertical-align:-4px; }
+  #status { position:absolute; left:18px; bottom:14px; font:14px 'DejaVu Sans Mono',monospace; color:#6f8799; }
+  #end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; background:rgba(3,10,16,.0); opacity:0; }
+  #end h2 { font-size:44px; margin:0 0 10px; text-shadow:0 2px 20px rgba(0,0,0,.7); }
+  #end p { font-size:21px; margin:4px 0; color:#cfe3f2; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  #end small { font:16px 'DejaVu Sans Mono',monospace; color:#8fb3cc; margin-top:16px; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div>
+  <div id="title"><h1>바이러스 봇 한 마리, 수학 몇 줄</h1><p>creature_math_04 · 바이러스 수학 연구실</p></div>
+  <div id="hud"></div>
+  <div id="code"><div id="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i>&nbsp; virus_summary.py — 장별 요약 코드</div><div id="lines"></div><div id="status"></div></div>
+  <div id="end"><h2>코드 몇 줄 = 수학 일곱 가지</h2><p>정이십면체 · 측지 분할 · 황금각 · 무작위 걸음</p><p>지수 증가 · 로지스틱 성장 · 반응-확산</p><p style="font-size:16px;color:#9fb8c8">실제 병이 아닌 가상의 &lsquo;바이러스 봇&rsquo;입니다</p><small>실제 코드와 해설: adminmrobo.github.io/creature_math_04_virus</small></div>
+</div>
+<script type="module">
+import { Colony } from '../js/virus-core.js';
+import { createView } from '../js/virus-render.js';
+
+const FPS = 30, TOTAL = 40 * FPS;
+const EN_ON = new URLSearchParams(location.search).get('lang') === 'en';
+if (EN_ON) {
+  document.documentElement.lang = 'en';
+  document.querySelector('#title h1').textContent = 'One virus bot, a few lines of math';
+  document.querySelector('#title p').textContent = 'creature_math_04 · Virus Math Lab';
+  document.getElementById('bar').lastChild.textContent = '\u00a0 virus_summary.py — chapter summary code';
+  document.getElementById('end').innerHTML = '<h2>A few lines of code = seven pieces of math</h2><p>icosahedron · geodesic split · golden angle · random walk</p><p>exponential growth · logistic growth · reaction-diffusion</p><p style="font-size:16px;color:#9fb8c8">A made-up &lsquo;virus bot&rsquo;, not a real disease</p><small>Real code and lessons: adminmrobo.github.io/creature_math_04_virus</small>';
+}
+const CODE0 = [
+  { t: [['kw', 'import'], ['', ' virus'], ['cm', '                     # 요약 코드']], at: 2.4 },
+  { t: [['', 'b = virus.'], ['fn', 'icosa'], ['', '()'], ['cm', '                # 1장']], at: 3.4 },
+  { t: [['', 'b.'], ['fn', 'subdivide'], ['', '('], ['arg', 'n'], ['', '='], ['num', '6'], ['', ', '], ['arg', 'push'], ['', '='], ['kw', 'True'], ['', ')'], ['cm', '   # 2장']], at: 7.0 },
+  { t: [['', 'b.'], ['fn', 'spikes'], ['', '('], ['num', '48'], ['', ', '], ['arg', 'angle'], ['', '='], ['num', '137.5'], ['', ')'], ['cm', '    # 3장']], at: 11.5 },
+  { t: [['', 'b.'], ['fn', 'wander'], ['', '('], ['arg', 'D'], ['', '='], ['num', '.12'], ['', ')'], ['cm', '              # 4장']], at: 15.0 },
+  { t: [['', 'virus.'], ['fn', 'copy'], ['', '('], ['arg', 'every'], ['', '='], ['num', '1.0'], ['', ')'], ['cm', '         # 5장']], at: 19.0 },
+  { t: [['', 'dish.'], ['fn', 'limit'], ['', '('], ['arg', 'K'], ['', '='], ['num', '240'], ['', ')'], ['cm', '            # 6장']], at: 25.5 },
+  { t: [['cm', '# 떠돌기 + 복제 = 번지는 고리   # 7장']], at: 30.0 },
+];
+const CODE = EN_ON ? CODE0.map(L => ({ ...L, t: L.t.map(([c, x]) => c === 'cm' ? [c, x.replace('# 요약 코드', '# summary code').replace('# 떠돌기 + 복제 = 번지는 고리   ', '# wander + copy = spreading ring  ').replace(/# (\d)장/, '# ch.$1')] : [c, x]) })) : CODE0;
+const TYPE = 1.0;
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const ease = x => x * x * (3 - 2 * x);
+
+const colony = new Colony({ freq: 1, flat: 1, spikes: 0, D: 0, td: 1e9, logistic: 0, K: 240 }, { seed: 11 });
+const view = createView(document.getElementById('stage'), colony, { capture: true, pixelRatio: 1 });
+let cur = '';
+function shape(freq, flat, spikes) {
+  const key = freq + '/' + flat + '/' + spikes;
+  if (key === cur) return; cur = key;
+  Object.assign(colony.p, { freq, flat, spikes }); view.attach();
+}
+const lines = document.getElementById('lines');
+function drawCode(t) {
+  let html = '', active = -1;
+  CODE.forEach((L, n) => {
+    if (t < L.at) return;
+    const full = L.t.map(x => x[1]).join(''), shown = Math.floor(full.length * Math.min(1, (t - L.at) / TYPE));
+    let left = shown, h = '';
+    for (const [cls, s] of L.t) { if (left <= 0) break; const part = s.slice(0, left); left -= part.length; h += cls ? `<span class="${cls}">${part.replace(/</g, '&lt;')}</span>` : part.replace(/</g, '&lt;'); }
+    const typing = shown < full.length; if (typing || n === CODE.length - 1 || t < (CODE[n + 1]?.at ?? 1e9)) active = n;
+    const cursor = (n === active && Math.floor(t * 2) % 2 === 0) ? '<span class="cur"></span>' : '';
+    html += `<div class="ln${n === active ? ' active' : ''}"><span class="no">${n + 1}</span>${h}${cursor}</div>`;
+  });
+  lines.innerHTML = html;
+}
+
+const hud = document.getElementById('hud'), status = document.getElementById('status'), title = document.getElementById('title'), end = document.getElementById('end');
+let frameNo = -1, cx = 0, cz = 0;
+function frame(n, draw = true) {
+  if (n !== frameNo + 1) throw new Error('frames must be sequential');
+  frameNo = n;
+  const t = n / FPS, P = colony.p;
+  // 1장 4–7s: 꼭짓점 12개 / 2장 8–11s: n=1→6, 11s에 공으로 밀기 / 3장 12–15s: 스파이크 0→48
+  const freq = 1 + Math.round(5 * ramp(t, 8.0, 10.6));
+  const flat = t < 10.9 ? 1 : 0;
+  const spikes = 4 * Math.round(12 * ease(ramp(t, 12.3, 15.0)));
+  shape(freq, flat, spikes);
+  P.D = 0.12 * ease(ramp(t, 16.0, 18.0));                       // 4장
+  P.td = t < 20 ? 1e9 : 1.0;                                   // 5장
+  P.logistic = t >= 26.5 ? 1 : 0;                              // 6장
+  colony.step(1 / FPS);
+  // 카메라: 처음엔 봇 한 마리 가까이 → 복제가 시작되면 위로 멀리
+  const b = colony.bots[0], wide = ease(ramp(t, 20.0, 31.0));
+  let mx = 0, mz = 0; for (const B of colony.bots) { mx += B.x; mz += B.z; } mx /= colony.n; mz /= colony.n;
+  const fx = b.x + (mx * 0.6 - b.x) * wide, fz = b.z + (mz * 0.6 - b.z) * wide;      // 멀어질수록 무리 가운데를 봄
+  cx += (fx - cx) * 0.08; cz += (fz - cz) * 0.08;
+  const reveal = ramp(t, 3.0, 5.0);
+  const dist = 1.55 + 0.25 * reveal + 0.6 * ramp(t, 15.0, 19.0) + 9.5 * wide;
+  const hgt = 0.35 + 0.4 * ramp(t, 15.0, 19.0) + 9.0 * wide;
+  const az = 0.5 + 0.06 * t;
+  const tg = view.controls.target; tg.set(cx, 0.55 * (1 - wide), cz);
+  view.camera.position.set(cx + dist * Math.sin(az), tg.y + hgt, cz + dist * Math.cos(az));
+  view.camera.lookAt(tg);
+  // 첫 1~3초: 봇이 없는 것처럼 (아주 작게)
+  for (const B of colony.bots) if (t < 3.6) B.scale = 0.001 + ease(ramp(t, 2.6, 3.6));
+  view.uniforms.uGain.value = 1 - 0.5 * wide; P.glow = 0.55 - 0.25 * wide;
+  if (!draw) return;
+  view.render();
+  title.style.opacity = String(1 - ramp(t, 2.0, 3.2));
+  end.style.opacity = String(ease(ramp(t, 36.0, 37.2)));
+  end.style.background = `rgba(3,10,16,${0.55 * ease(ramp(t, 36.0, 37.2))})`;
+  const N = colony.n, pts = view.pointCount;
+  hud.textContent = t < 4 ? '' : EN_ON
+    ? `glyphs ${pts.toLocaleString()} · bots ${N} · n=${freq} · spikes ${spikes}${t >= 20 ? ' · doubling 1.0 s' : ''}${P.logistic ? ' · K 240' : ''}`
+    : `글자 ${pts.toLocaleString()} · 봇 ${N} · n=${freq} · 스파이크 ${spikes}${t >= 20 ? ' · 두 배 1.0초' : ''}${P.logistic ? ' · 한계 K 240' : ''}`;
+  drawCode(t);
+  status.textContent = `● ${t.toFixed(1)}s  ·  ${Math.min(CODE.length, CODE.filter(L => t >= L.at).length)}/${CODE.length}${EN_ON ? ' lines' : '줄'}`;
+}
+window.VID = { frame, TOTAL, FPS };
+if (!new URLSearchParams(location.search).has('capture')) {
+  let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick();
+}
+</script>
+</body>
+</html>

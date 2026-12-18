@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>장별 쇼츠 · NG 모음 렌더링 · creature_math_04_virus</title>
+<!-- 주소: short.html?ch=1 ~ 7 (장별 쇼츠 15초), short.html?ng=1 (초파리의 NG 모음 30초). 브라우저에서 열면 그대로 재생됩니다. -->
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  html, body { margin:0; background:#fff; }
+  #frame { position:relative; width:720px; height:1280px; overflow:hidden; background:#fff; }
+  .clip { position:absolute; inset:0; display:none; flex-direction:column; gap:24px; padding:44px 30px 34px; box-sizing:border-box; }
+  .clip.on { display:flex; }
+  .head .k { font-size:22px; color:#5b6878; letter-spacing:.3px; }
+  .head h1 { font-size:46px; line-height:1.25; margin:8px 0 0; letter-spacing:-1px; }
+  .bubble { display:flex; gap:16px; align-items:flex-start; min-height:150px; }
+  .bubble img { width:92px; height:92px; border-radius:50%; border:3px solid #e3e8ee; object-fit:cover; flex:none; }
+  .bubble .b { background:#f6f8fb; border:1px solid #e3e8ee; border-radius:6px 22px 22px 22px; padding:16px 20px; font-size:29px; line-height:1.45; }
+  .bubble .who { display:block; font-size:19px; color:#5b6878; font-weight:700; margin-bottom:4px; }
+  .bubble.doctor .b { background:#eef5fb; border-color:#d5e5f3; } .bubble.fly .b { background:#fdf1f4; border-color:#f3d6de; }
+  .anim .panel { margin:0; }
+  .anim .ctl label { font-size:17px; } .anim .read { font-size:15px; } .anim .bar { display:none; }
+  html[lang=en] .anim .read, html[lang=en] .anim .swipe { display:none; }
+  .cap { font-size:42px; line-height:1.4; font-weight:700; color:#1b2430; min-height:120px; }
+  .cap em { font-style:normal; color:#e2577f; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:19px; color:#5b6878; }
+  .dots { display:flex; gap:7px; } .dots i { width:12px; height:12px; border-radius:50%; background:#e3e8ee; display:block; } .dots i.on { background:#2f7fb8; }
+  #intro { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:#fff; z-index:5; }
+  #intro img { width:220px; height:220px; border-radius:50%; border:4px solid #f3d6de; object-fit:cover; }
+  #intro h1 { font-size:60px; margin:28px 0 8px; } #intro p { font-size:26px; color:#5b6878; margin:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame"><div id="intro"><img src="../img/cast/fruitfly.webp" alt="초파리"><h1>초파리의 NG 모음</h1><p>AI가 자주 빠뜨리는 한 줄, 그 결과는?</p></div></div>
+<script>window.__MANUAL = []; window.__LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ko'; if (window.__LANG === 'en') document.documentElement.lang = 'en';</script>
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.webp'], fly: ['초파리', '../img/cast/fruitfly.webp'], haru: ['하루', '../img/cast/haru.webp'], sia: ['시아', '../img/cast/sia.webp'], moa: ['모아', '../img/cast/moa.webp'], bot: ['주판봇', '../img/cast/jupanbot.webp'] };
+const NAMES = ['', '정이십면체', '측지 분할', '황금각', '무작위 걸음', '지수 증가', '로지스틱 성장', '반응-확산'];
+const TITLES = ['', '껍질은 왜 삼각형 20개일까', '각진 공을 둥글게', '스파이크를 고르게 꽂으려면', '아무렇게나 떠돌면 얼마나 멀리 갈까', '두 배, 두 배, 또 두 배', '접시가 꽉 차면', '둥글게 번지는 고리'];
+// 장별 쇼츠 대본: s = [슬라이더 번호, [[시각, 값], …]], g = [켜고 끄기 번호, [[시각, 켜짐], …]], rs = [처음으로 되돌릴 시각], cap = [[시각, 자막]], talk = [[시각, 화자, 대사]]
+const SHORTS = {
+  1: { s: [[0, [[0, 0.35]]], [1, [[0, 1], [9, 1], [13, 12]]]], g: [[0, [[0, false], [4, true], [8, false]]], [1, [[0, true], [8, false], [13, true]]]],
+       cap: [[2, '같은 정삼각형 <em>20장</em>으로 감싼 공'], [4, '황금 직사각형 3장 → 꼭짓점 <em>12개</em>'], [8.5, '12 − 30 + 20 = <em>2</em> (오일러 공식)']],
+       talk: [[0, 'doctor', '똑같은 정삼각형으로 공을 감싸려면 몇 장이 필요할까?'], [12, 'sia', '20장이 최대예요! 꼭짓점마다 5장씩 모여요.']] },
+  2: { s: [[0, [[0, 1], [1, 1], [7, 6]]]], g: [[0, [[0, false], [8, true], [11, false]]]],
+       cap: [[1.5, '점 수 = <em>10n² + 2</em>'], [6.5, 'n=6 → 10×36+2 = <em>362점</em>'], [8, '밀어내지 않으면 → 면 가운데가 <em>움푹</em>'], [11, '구로 밀기 → 모든 점이 <em>거리 1</em>']],
+       talk: [[0, 'doctor', '각진 정이십면체를 어떻게 둥글게 만들까?'], [12, 'haru', '잘게 쪼개고 공 표면으로 밀어내기! n=6이면 점 362개예요.']] },
+  3: { s: [[0, [[0, 137.5], [4, 137.5], [5, 120], [7.5, 120], [8.5, 180], [10.5, 180], [11.5, 137.5]]], [1, [[0, 60], [12, 60], [14, 200]]]],
+       cap: [[1.5, '137.5°씩 돌리기 → <em>고르게</em> 퍼짐'], [5, '120° → 줄 <em>3개</em>로 뭉침'], [8.5, '180° → 줄 <em>2개</em>로 뭉침'], [11.5, '다시 137.5° → 200개도 <em>빈틈없이</em>']],
+       talk: [[0, 'doctor', '스파이크를 몇 도씩 돌려 꽂아야 고르게 퍼질까?'], [12, 'moa', '황금각 137.5°! 어떤 분수와도 딱 맞지 않아서 겹치지 않아요.']] },
+  4: { s: [[0, [[0, 1]]], [1, [[0, 20]]]], g: [[0, [[0, false], [7, true]]]], rs: [0, 7],
+       cap: [[1.5, '300마리가 아무 쪽으로나 한 걸음씩'], [5, '100걸음 → 거리 약 √100 = <em>10</em>'], [7.5, '똑바로 걸으면 → 100걸음에 <em>100</em>']],
+       talk: [[0, 'doctor', '아무렇게나 100걸음 떠돌면 얼마나 멀어질까?'], [12, 'haru', '√100 = 10걸음쯤! 두 배 멀리 가려면 네 배 걸어야 해요.']] },
+  5: { s: [[0, [[0, 20]]]], g: [[0, [[0, false], [10, true]]]], rs: [0],
+       cap: [[1.5, '20분마다 한 마리가 <em>둘</em>로'], [5, '60분 → 2³ = <em>8</em>마리'], [7.5, '120분 → 2⁶ = <em>64</em>마리'], [10, '로그 눈금 → <em>곧은 선</em>']],
+       talk: [[0, 'doctor', '20분마다 두 배면, 3시간 뒤엔 몇 마리일까?'], [12, 'haru', '180 ÷ 20 = 9번 복제, 2⁹ = 512마리예요.']] },
+  6: { s: [[0, [[0, 0.5], [10, 0.5], [10.2, 2.6]]], [1, [[0, 1000]]]], g: [[0, [[0, false], [6, true], [10, false]]]], rs: [0, 6, 10],
+       cap: [[1.5, '처음엔 빠르게 → K 가까이서 <em>느려짐</em>'], [6, '한계를 빼면 → 끝없이 <em>폭발</em>'], [10.2, 'r = 2.6 → 600과 1,200 사이 <em>출렁</em>']],
+       talk: [[0, 'doctor', '접시가 꽉 차면 복제는 어떻게 될까?'], [12, 'moa', 'N + r·N·(1 − N/K). 빈자리 비율만큼만 늘어요!']] },
+  7: { s: [[0, [[0, 1], [5, 1], [6, 0.25], [9.5, 0.25], [9.6, 1]]], [1, [[0, 1]]], [2, [[0, 0.2], [9.5, 0.2], [9.6, 0.3]]]], rs: [0, 10],
+       cap: [[1.5, '고리 속도 = 2√(rD) = 2√1 = <em>2</em>'], [6, 'D를 4분의 1로 → 속도 <em>절반</em>'], [10, 'dt 0.3 > 1/(4D) = 0.25 → <em>계산이 터짐</em>']],
+       talk: [[0, 'doctor', '떠돌기와 복제를 합치면 얼마나 빨리 번질까?'], [12, 'sia', '2√(rD)! 단, dt는 1/(4D)보다 작게 잡아야 해요.']] },
+};
+const NG = [
+  { ch: 3, title: 'NG 1 · 딱 떨어지는 각도', s: [[0, [[0, 120], [4, 120], [4.6, 137.5]]], [1, [[0, 120]]]], talk: [[0, 'fly', '120°면 깔끔하게 3등분이잖아!'], [4, 'doctor', '딱 떨어지는 각은 줄로 뭉쳐요. 137.5°라야 고르게 퍼집니다.']], cap: [[0, '스파이크가 줄 <em>3개</em>로 뭉침'], [4, '137.5° → <em>고르게</em>']] },
+  { ch: 2, title: 'NG 2 · 쪼개기만 하기', s: [[0, [[0, 4]]]], g: [[0, [[0, true], [4, false]]]], talk: [[0, 'fly', '잘게 쪼개기만 하면 둥글어지겠지?'], [4, 'doctor', '공 표면으로 밀어내야 해요. 그냥 두면 면 가운데가 움푹 들어가요.']], cap: [[0, '공이 아니라 <em>각진 덩어리</em>'], [4, '구로 밀기 → <em>둥근 공</em>']] },
+  { ch: 6, title: 'NG 3 · 한계 빼먹기', g: [[0, [[0, true], [4, false]]]], rs: [0, 4], talk: [[0, 'fly', '접시 한계 같은 건 빼도 되잖아!'], [4, 'doctor', '그럼 영원히 늘어나요. 이 접시는 1,000마리만 품습니다.']], cap: [[0, '봇 수가 끝없이 <em>폭발</em>'], [4, '(1 − N/K) 넣기 → <em>S자 곡선</em>']] },
+  { ch: 7, title: 'NG 4 · dt 크게 잡기', s: [[2, [[0, 0.3], [4, 0.3], [4.05, 0.2]]]], rs: [0, 4.1], talk: [[0, 'fly', 'dt를 크게 잡으면 빨리 끝나잖아?'], [4, 'doctor', 'dt가 1/(4D) = 0.25를 넘으면 숫자가 폭발해요.']], cap: [[0, '분홍 칸 → 계산이 <em>터짐</em>'], [4, 'dt 0.2 → <em>매끄러운 고리</em>']] },
+];
+
+const EN_ON = window.__LANG === 'en';
+if (EN_ON) {
+  Object.assign(CAST, { doctor: ['Professor', CAST.doctor[1]], fly: ['Fruit Fly', CAST.fly[1]], bot: ['Abacus-bot', CAST.bot[1]], haru: ['Haru', CAST.haru[1]], sia: ['Sia', CAST.sia[1]], moa: ['Moa', CAST.moa[1]] });
+  NAMES.splice(0, 8, '', 'Icosahedron', 'Geodesic split', 'Golden angle', 'Random walk', 'Exponential growth', 'Logistic growth', 'Reaction-diffusion');
+  TITLES.splice(0, 8, '', 'Why 20 triangles for the shell?', 'Rounding a faceted ball', 'Placing spikes evenly', 'How far does a random wanderer go?', 'Double, double, double again', 'When the dish is full', 'A ring that spreads');
+  const C = {
+    1: [[[2, 'A ball wrapped in <em>20</em> equal triangles'], [4, '3 golden rectangles → <em>12</em> corners'], [8.5, '12 − 30 + 20 = <em>2</em> (Euler)']], [[0, 'doctor', 'How many equal triangles does it take to wrap a ball?'], [12, 'sia', 'Twenty at most! Five of them meet at every corner.']]],
+    2: [[[1.5, 'number of dots = <em>10n² + 2</em>'], [6.5, 'n=6 → 10×36+2 = <em>362 dots</em>'], [8, 'not pushed out → face centers <em>sink in</em>'], [11, 'push to the sphere → every dot at <em>distance 1</em>']], [[0, 'doctor', 'How do we round off a faceted icosahedron?'], [12, 'haru', 'Split it finely and push every dot onto the sphere! n=6 gives 362 dots.']]],
+    3: [[[1.5, 'turn 137.5° each time → <em>evenly</em> spread'], [5, '120° → bunched into <em>3 lines</em>'], [8.5, '180° → bunched into <em>2 lines</em>'], [11.5, 'back to 137.5° → even 200 <em>leave no gaps</em>']], [[0, 'doctor', 'How many degrees should each spike turn to spread evenly?'], [12, 'moa', 'The golden angle, 137.5°! It never lines up with a simple fraction.']]],
+    4: [[[1.5, '300 bots, one step each in any direction'], [5, '100 steps → about √100 = <em>10</em> away'], [7.5, 'walking straight → <em>100</em> after 100 steps']], [[0, 'doctor', 'Wander randomly for 100 steps. How far do you get?'], [12, 'haru', 'About √100 = 10 steps! To go twice as far, walk four times as long.']]],
+    5: [[[1.5, 'every 20 min, one becomes <em>two</em>'], [5, '60 min → 2³ = <em>8</em> bots'], [7.5, '120 min → 2⁶ = <em>64</em> bots'], [10, 'log scale → a <em>straight line</em>']], [[0, 'doctor', 'Doubling every 20 minutes — how many after 3 hours?'], [12, 'haru', '180 ÷ 20 = 9 copies, 2⁹ = 512 bots.']]],
+    6: [[[1.5, 'fast at first → <em>slows</em> near K'], [6, 'drop the limit → it <em>explodes</em>'], [10.2, 'r = 2.6 → <em>bounces</em> between 600 and 1,200']], [[0, 'doctor', 'What happens to copying when the dish fills up?'], [12, 'moa', 'N + r·N·(1 − N/K). It grows only by the share of free room!']]],
+    7: [[[1.5, 'ring speed = 2√(rD) = 2√1 = <em>2</em>'], [6, 'D down to a quarter → <em>half</em> the speed'], [10, 'dt 0.3 > 1/(4D) = 0.25 → <em>the math blows up</em>']], [[0, 'doctor', 'Wandering plus copying — how fast does it spread?'], [12, 'sia', '2√(rD)! Just keep dt below 1/(4D).']]],
+  };
+  for (const k in C) { SHORTS[k].cap = C[k][0]; SHORTS[k].talk = C[k][1]; }
+  const N = [
+    ['Blooper 1 · A neat round angle', [[0, 'fly', '120° splits it neatly into thirds!'], [4, 'doctor', 'Neat angles bunch into lines. Only 137.5° spreads evenly.']], [[0, 'Spikes bunch into <em>3 lines</em>'], [4, '137.5° → <em>even</em>']]],
+    ['Blooper 2 · Splitting only', [[0, 'fly', 'Splitting it finely should make it round, right?'], [4, 'doctor', 'Push the dots onto the sphere. Otherwise the faces sink in.']], [[0, 'Not a ball — a <em>faceted lump</em>'], [4, 'pushed to the sphere → <em>round</em>']]],
+    ['Blooper 3 · Forgetting the limit', [[0, 'fly', 'Who needs a dish limit anyway?'], [4, 'doctor', 'Then it grows forever. This dish holds only 1,000 bots.']], [[0, 'Bot count <em>explodes</em>'], [4, 'add (1 − N/K) → <em>an S-curve</em>']]],
+    ['Blooper 4 · A big dt', [[0, 'fly', 'A bigger dt finishes sooner, right?'], [4, 'doctor', 'Once dt passes 1/(4D) = 0.25, the numbers blow up.']], [[0, 'pink cells → <em>the math blows up</em>'], [4, 'dt 0.2 → <em>a smooth ring</em>']]],
+  ];
+  N.forEach(([t, talk, cap], i) => Object.assign(NG[i], { title: t, talk, cap }));
+  document.querySelector('#intro h1').textContent = "Fruit Fly's Blooper Reel";
+  document.querySelector('#intro p').textContent = 'The one line AI often forgets — and what happens';
+}
+
+const Q = new URLSearchParams(location.search), FPS = 30, frameEl = document.getElementById('frame');
+const isNG = Q.has('ng'), chNum = +(Q.get('ch') || 1);
+const plan = isNG ? NG.map((c, i) => ({ ...c, start: 2 + i * 7, dur: 7 })) : [{ ...SHORTS[chNum], ch: chNum, start: 0, dur: 15 }];
+const TOTAL = (isNG ? 30 : 15) * FPS;
+const clips = [];
+for (const c of plan) {
+  const el = document.createElement('div'); el.className = 'clip';
+  const dots = Array.from({ length: 7 }, (_, i) => `<i class="${i + 1 === c.ch ? 'on' : ''}"></i>`).join('');
+  el.innerHTML = `<div class="head"><div class="k">${EN_ON ? (isNG ? "Fruit Fly's Blooper Reel" : 'Virus Math Lab') + ` · Ch. ${c.ch} ${NAMES[c.ch]}` : (isNG ? '초파리의 NG 모음' : '바이러스 수학 연구실') + ` · ${c.ch}장 ${NAMES[c.ch]}`}</div><h1>${isNG ? c.title : TITLES[c.ch]}</h1></div>
+    <div class="bubble"><img alt=""><div class="b"><span class="who"></span><span class="t"></span></div></div>
+    <div class="anim"><div></div></div><div class="cap"></div>
+    <div class="foot"><span>adminmrobo.github.io/creature_math_04_virus</span><span class="dots">${dots}</span></div>`;
+  frameEl.appendChild(el);
+  const before = window.__MANUAL.length;
+  const mod = await import(`../js/anim/ch0${c.ch}.js`);
+  mod.mount(el.querySelector('.anim > div'));
+  clips.push({ c, el, loops: window.__MANUAL.slice(before), sliders: [...el.querySelectorAll('.anim input[type=range]')], toggles: [...el.querySelectorAll('.anim input[type=checkbox]')], lastTalk: -1, lastCap: -1 });
+}
+const at = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const [t0, v0] = keys[i - 1], [t1, v1] = keys[i]; return typeof v0 === 'boolean' ? v0 : v0 + (v1 - v0) * (t - t0) / (t1 - t0); } return keys[keys.length - 1][1]; };
+const lastAt = (list, t) => { let k = -1; list.forEach((x, i) => { if (t >= x[0]) k = i; }); return k; };
+
+function frame(n) {
+  const T = n / FPS;
+  document.getElementById('intro').style.display = isNG && T < 2 ? 'flex' : 'none';
+  for (const C of clips) {
+    const on = T >= C.c.start && T < C.c.start + C.c.dur;
+    C.el.classList.toggle('on', on);
+    if (!on) continue;
+    const t = T - C.c.start;
+    for (const r of C.c.rs || []) if (t >= r && t - 1 / FPS < r) { const L0 = C.loops[0]; L0.p.st.t = 0; L0.p.st.onReset && L0.p.st.onReset(); }
+    for (const [i, keys] of C.c.s || []) { const inp = C.sliders[i], v = at(keys, t); if (Math.abs(+inp.value - v) > 1e-9) { inp.value = v; inp.dispatchEvent(new Event('input')); } }
+    for (const [i, keys] of C.c.g || []) { const inp = C.toggles[i], v = at(keys, t); if (inp.checked !== v) { inp.checked = v; inp.dispatchEvent(new Event('change')); } }
+    const k = lastAt(C.c.talk, t); if (k !== C.lastTalk && k >= 0) { C.lastTalk = k; const [, who, txt] = C.c.talk[k], b = C.el.querySelector('.bubble');
+      b.className = 'bubble ' + (who === 'doctor' ? 'doctor' : who === 'fly' ? 'fly' : ''); b.querySelector('img').src = CAST[who][1]; b.querySelector('.who').textContent = CAST[who][0]; b.querySelector('.t').textContent = txt; }
+    const j = lastAt(C.c.cap, t); if (j !== C.lastCap) { C.lastCap = j; C.el.querySelector('.cap').innerHTML = j >= 0 ? C.c.cap[j][1] : ''; }
+    for (const L of C.loops) { if (L.p.st.running) { L.p.st.t += 1 / FPS; L.step(1 / FPS); } L.draw(); }
+  }
+}
+window.VID = { frame, TOTAL, FPS, ready: true };
+if (!Q.has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>

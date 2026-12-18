@@ -40,7 +40,7 @@ const COLORS = [
 
 const VERT = /* glsl */`
 attribute vec3 aNormal; attribute vec3 aColor; attribute float aSize; attribute float aGlyph; attribute float aKind;
-uniform float uFresnel; uniform float uScale;
+uniform float uFresnel; uniform float uScale; uniform float uGain;
 varying vec3 vColor; varying float vGlyph;
 void main(){
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
@@ -52,10 +52,11 @@ void main(){
   if (aKind > 2.5 && aKind < 3.5) b = 1.6;               // 스파이크 끝 구슬
   if (aKind > 1.5 && aKind < 2.5) b = 0.9;
   if (aKind > 3.5) b = 0.8;                              // 접시
-  vColor = aColor * b * 0.42;
+  vColor = aColor * b * 0.42 * uGain;
   vGlyph = aGlyph;
   gl_PointSize = aSize * uScale / max(-mv.z, 0.1);
   gl_Position = projectionMatrix * mv;
+  if (aSize <= 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);   // 크기 0인 점은 화면 밖으로(어떤 기기는 최소 1픽셀로 그림)
 }`;
 const FRAG = /* glsl */`
 uniform sampler2D uAtlas;
@@ -91,7 +92,7 @@ export function createView(container, colony, opt = {}) {
   controls.enableDamping = true; controls.target.set(0, 0.55, 0);
   controls.minDistance = 0.8; controls.maxDistance = 30;
 
-  const uniforms = { uAtlas: { value: glyphAtlas() }, uFresnel: { value: colony.p.fresnel }, uScale: { value: 500 } };
+  const uniforms = { uAtlas: { value: glyphAtlas() }, uFresnel: { value: colony.p.fresnel }, uScale: { value: 500 }, uGain: { value: 1 } };
   const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
 
   const M = new Float32Array(9);

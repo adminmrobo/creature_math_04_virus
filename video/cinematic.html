@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>가로 시네마틱 렌더링 · creature_math_04_virus</title>
+<!-- 16:9 가로 30초. 브라우저에서 열면 그대로 재생됩니다. -->
+<style>
+  html, body { margin:0; background:#03090f; }
+  #frame { position:relative; width:1280px; height:720px; overflow:hidden; font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif; }
+  #stage { position:absolute; inset:0; }
+  .ov { position:absolute; left:0; right:0; text-align:center; color:#eaf5ff; text-shadow:0 2px 18px rgba(0,0,0,.75); opacity:0; }
+  #t1 { top:280px; } #t1 h1 { font-size:46px; margin:0; letter-spacing:-0.5px; } #t1 p { font-size:22px; color:#a9cbe2; margin:10px 0 0; }
+  #t2 { bottom:56px; } #t2 p { font-size:22px; margin:0; color:#cfe3f2; }
+  #t3 { top:400px; } #t3 h2 { font-size:40px; margin:0 0 12px; } #t3 p { font-size:21px; margin:4px 0; color:#cfe3f2; } #t3 small { display:block; margin-top:18px; font:17px 'DejaVu Sans Mono',monospace; color:#8fb3cc; }
+  #shade { position:absolute; inset:0; background:#03090f; opacity:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "../js/vendor/three/build/three.module.js", "three/addons/": "../js/vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="frame">
+  <div id="stage"></div><div id="shade"></div>
+  <div class="ov" id="t1"><h1>숫자와 글자로 만든 바이러스 봇</h1><p>creature_math_04 · 바이러스 수학 연구실</p></div>
+  <div class="ov" id="t2"><p>껍질 점 362개 · 스파이크 48개 · 1초마다 두 배 · 접시 한계 240마리</p></div>
+  <div class="ov" id="t3"><h2>수학 일곱 가지가 만든 접시</h2><p>정이십면체 · 측지 분할 · 황금각 · 무작위 걸음</p><p>지수 증가 · 로지스틱 성장 · 반응-확산</p><small>adminmrobo.github.io/creature_math_04_virus</small></div>
+</div>
+<script type="module">
+import { Colony } from '../js/virus-core.js';
+import { createView } from '../js/virus-render.js';
+const FPS = 30, TOTAL = 30 * FPS;
+if (new URLSearchParams(location.search).get('lang') === 'en') {
+  document.documentElement.lang = 'en';
+  document.getElementById('t1').innerHTML = '<h1>A virus bot made of digits and letters</h1><p>creature_math_04 · Virus Math Lab</p>';
+  document.getElementById('t2').innerHTML = '<p>362 shell dots · 48 spikes · doubling every second · a dish that holds 240</p>';
+  document.getElementById('t3').innerHTML = '<h2>A dish built from seven pieces of math</h2><p>icosahedron · geodesic split · golden angle · random walk</p><p>exponential growth · logistic growth · reaction-diffusion</p><small>adminmrobo.github.io/creature_math_04_virus</small>';
+}
+const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), ease = x => x * x * (3 - 2 * x);
+const colony = new Colony({ D: 0.12, td: 1e9, logistic: 1, K: 240, glow: 0.6 }, { seed: 5 });
+const view = createView(document.getElementById('stage'), colony, { capture: true, pixelRatio: 1 });
+const op = (id, v) => (document.getElementById(id).style.opacity = String(v));
+let cx = 0, cz = 0;
+function frame(n) {
+  const t = n / FPS;
+  colony.p.td = t < 7 ? 1e9 : 1.0;
+  colony.step(1 / FPS);
+  const b = colony.bots[0], wide = ease(ramp(t, 7, 26));
+  let mx = 0, mz = 0; for (const B of colony.bots) { mx += B.x; mz += B.z; } mx /= colony.n; mz /= colony.n;
+  cx += (b.x + (mx * 0.5 - b.x) * wide - cx) * 0.06; cz += (b.z + (mz * 0.5 - b.z) * wide - cz) * 0.06;
+  const tg = view.controls.target; tg.set(cx, 0.55 * (1 - wide), cz);
+  const dist = 1.5 + 9 * wide, hgt = 0.2 + 0.15 * Math.sin(t * 0.4) + 5.5 * wide, az = -0.4 + 0.05 * t;
+  view.camera.position.set(cx + dist * Math.sin(az), tg.y + hgt, cz + dist * Math.cos(az));
+  view.camera.lookAt(tg);
+  view.uniforms.uGain.value = 1 - 0.6 * wide; colony.p.glow = 0.6 - 0.25 * wide;
+  view.render();
+  op('shade', Math.min(1, 1 - ease(ramp(t, 0, 1.5)) + 0.5 * ease(ramp(t, 24.3, 25.5)) + ease(ramp(t, 29.2, 30))));
+  op('t1', ease(ramp(t, 0.8, 2)) * (1 - ease(ramp(t, 4.5, 5.5))));
+  op('t2', ease(ramp(t, 9, 10)) * (1 - ease(ramp(t, 15, 16))));
+  op('t3', ease(ramp(t, 24.5, 25.7)) * (1 - ease(ramp(t, 29.2, 30))));
+}
+window.VID = { frame, TOTAL, FPS };
+if (!new URLSearchParams(location.search).has('capture')) { let n = 0; const tick = () => { if (n < TOTAL) { frame(n++); setTimeout(tick, 1000 / FPS); } }; tick(); }
+</script>
+</body>
+</html>
