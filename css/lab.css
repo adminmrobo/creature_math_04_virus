@@ -146,3 +146,5 @@ section.step { scroll-margin-top:12px; }
 }
 @media (max-width:640px){ .diagram::before { content:"← 그림을 옆으로 밀면 나머지가 보입니다 →"; display:block; font-size:12.5px; color:var(--sub); margin-bottom:6px; } }
 .hero .todo { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; border-radius:14px; border:1px dashed #c9d3dd; background:#f6f8fb; color:#8a96a3; font-size:15px; }
+
+.say img { width:60px; height:60px; }

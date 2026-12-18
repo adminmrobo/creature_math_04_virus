@@ -300,6 +300,14 @@ STYLE = """<style>
   th { color:var(--sub); font-weight:600; font-size:13px; }
   code { font-size:12.5px; background:#f3f6f9; padding:1px 5px; border-radius:4px; }
   .soon { margin-top:28px; padding:14px 16px; border:1px dashed var(--line); border-radius:12px; color:var(--sub); font-size:14px; }
+  .crew { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  @media (max-width:640px){ .crew { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .crew figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 10px 12px; text-align:center; }
+  .crew img { width:100%; height:200px; object-fit:contain; display:block; }
+  @media (max-width:640px){ .crew img { height:170px; } }
+  .crew figure:last-child img { object-fit:cover; border-radius:10px; background:#05101a; }
+  .crew figcaption { font-size:13px; color:var(--sub); line-height:1.5; margin-top:6px; text-align:left; }
+  .crew figcaption b { display:block; font-size:16px; color:inherit; text-align:center; margin-bottom:2px; color:#1b2430; }
   .cast { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
   @media (max-width:640px){ .cast { grid-template-columns:1fr; } }
   .cast figure { margin:0; }
@@ -320,6 +328,16 @@ SCENES = [
 
 def have(p): return os.path.exists(os.path.join(ROOT, p))
 
+CREW = [
+    ("img/cast/full/doctor.webp", "박사", "연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.", "흰 가운에 안경을 쓴 박사 전신 그림"),
+    ("img/cast/full/haru.webp", "하루", "조수. 계산을 차근차근 따라가며 숫자로 확인합니다.", "분홍 머리 번 두 개에 앞머리 가운데 남색 줄, 흰 가운을 입은 하루 전신 그림"),
+    ("img/cast/full/sia.webp", "시아", "조수. 낯선 분 대신 '왜요?'를 묻고 그림으로 정리합니다.", "긴 검은 머리에 검은 원피스와 흰 앞치마를 입은 시아 전신 그림"),
+    ("img/cast/full/moa.webp", "모아", "조수. 실험을 직접 돌려 보고 결과를 보고합니다.", "밝은 갈색 긴 머리에 흰 프릴 머리띠를 한 모아 전신 그림"),
+    ("img/cast/full/jupanbot.webp", "주판봇", "계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.", "화면 얼굴에 주판을 든 바퀴 달린 주판봇 그림"),
+    ("img/cast/full/fruitfly.webp", "초파리", "의심이 많습니다. 일부러 한 줄을 빼먹어 원리를 드러냅니다.", "빨간 겹눈에 파란 헬멧, 흰 가운을 걸친 초파리 픽셀 그림"),
+    ("img/preview_zoom.webp", "바이러스 봇", "이번 편의 주인공. 정이십면체 껍질과 스파이크를 가진 가상의 복제 봇(실제 병이 아님).", "숫자와 A·C·G·U 글자로 만든 바이러스 봇 한 마리"),
+]
+
 def index_page():
     toc = "".join(f'<tr><td>{c["num"]}</td><td><a href="{c["slug"]}.html">{E(c["title"])}</a></td><td>{E(c["kg"][0][0])}</td></tr>' for c in CHAPTERS)
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
@@ -328,9 +346,12 @@ def index_page():
     cover_alt = ("연구실 식구 픽셀 표지: 하얀 연구실 가운데 큰 실험 접시에서 바이러스 봇이 2, 4, 8마리로 늘어난다. 하루는 피펫을, 모아는 정이십면체 종이 모형을, 시아는 돋보기를 들었다"
                  if cover.endswith("cover_virus.webp") else "3D 놀이터 화면: 숫자와 A·C·G·U 글자로 만든 바이러스 봇 무리가 실험 접시 위에 퍼져 있다")
     scenes = [s for s in SCENES if have(s[0])]
-    gallery = ('<h2>바이러스 봇과 노는 연구실 식구</h2><div class="cast">' + "".join(
-        f'<figure><img src="{a}" alt="{E(d)}" loading="lazy"><figcaption><b>{E(b)}</b> — {E(c)}</figcaption></figure>' for a, b, c, d in scenes) + "</div>") if scenes else \
-        '<h2>바이러스 봇과 노는 연구실 식구</h2><p class="soon">연구실 식구 그림(설정 시트·표지·장면 4장)을 만드는 중입니다. 그림이 오면 이 자리에 들어갑니다.</p>'
+    crew = "".join(
+        f'<figure><img src="{img}" alt="{E(alt)}" loading="lazy"><figcaption><b>{E(name)}</b>{E(role)}</figcaption></figure>' for img, name, role, alt in CREW)
+    gallery = ('<h2>바이러스 봇과 노는 연구실 식구</h2><div class="crew">' + crew + '</div>' +
+               (('<div class="cast" style="margin-top:18px">' + "".join(
+                   f'<figure><img src="{a}" alt="{E(d)}" loading="lazy"><figcaption><b>{E(b)}</b> — {E(c)}</figcaption></figure>' for a, b, c, d in scenes) + "</div>") if scenes else
+                '<p class="soon">식구들이 바이러스 봇과 노는 장면 그림(표지·장면 4장)은 만드는 중입니다. 그림이 오면 이 아래에 들어갑니다.</p>'))
     videos = ""
     if have("video/virus_build.mp4"):
         videos += f"""<h2>영상 — 코드 한 줄마다 완성되는 바이러스 봇 (40초)</h2>
@@ -401,14 +422,6 @@ def index_page():
 
   {gallery}
 
-  <h2>등장인물</h2>
-  <table>
-    <tr><td><b>박사</b></td><td>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</td></tr>
-    <tr><td><b>주판봇</b></td><td>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</td></tr>
-    <tr><td><b>초파리</b></td><td>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</td></tr>
-    <tr><td><b>하루 · 시아 · 모아</b></td><td>조수들. 수식이 낯선 분 대신 질문하고, 실험 결과를 보고합니다.</td></tr>
-    <tr><td><b>바이러스 봇</b></td><td>이번 편의 주인공. 정이십면체 껍질과 고르게 꽂힌 스파이크를 가진 가상의 복제 봇입니다.</td></tr>
-  </table>
 
   <h2>실제 놀이터 화면</h2>
   <div class="cast">
