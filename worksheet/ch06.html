@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 6장 · 바이러스 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch06.html">6장 해설로</a></div>
+<div class="meta">바이러스 수학 연구실 · 활동지</div>
+<h1>6장 접시가 꽉 차면 — 로지스틱 성장과 S자 곡선</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 접시 자리가 찰수록 복제가 느려지는 규칙을 더해, 봇 수가 S자 곡선을 그리며 한계 K에서 멈추게 합니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">다음 수 = N + r × N × (1 − N ÷ K)</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>r을 0.5에서 1.8로</td><td></td><td></td></tr><tr><td>r을 2.6으로</td><td></td><td></td></tr><tr><td>&#x27;한계 빼기&#x27; 켜기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>r = 0.5, K = 1,000일 때 봇 수가 몇 마리일 때 한 번에 가장 많이 늘어날까요?</p><ol type="a"><li>100마리</li><li>500마리</li><li>1,000마리</li></ol><p class="blank">내 답과 이유: </p></li><li><p>N = K일 때 한 번에 늘어나는 수는?</p><ol type="a"><li>r × K</li><li>0</li><li>K</li></ol><p class="blank">내 답과 이유: </p></li><li><p>r = 2.6처럼 아주 크게 하면 어떤 일이 생길까요?</p><ol type="a"><li>K에 가장 빨리 얌전히 도착한다</li><li>K를 넘었다 되돌아오기를 반복한다</li><li>수가 0이 된다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>500마리 — 맞아요. 0.5 × N × (1 − N/1,000)은 N = 500에서 가장 큽니다(125마리). K의 절반입니다.</li><li>0 — 맞아요. 1 − K/K = 0이라 늘어나는 수가 0입니다. 그래서 K에서 멈춥니다.</li><li>K를 넘었다 되돌아오기를 반복한다 — 맞아요. 한 번에 너무 많이 늘려 K를 지나치고, 다음엔 크게 줄어드는 일을 반복합니다(596 → 1,222 → 517 → 1,166).</li></ol><p class="meta">숫자는 저장소의 python/ch06_logistic.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 2장 · 바이러스 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch02.html">2장 해설로</a></div>
+<div class="meta">바이러스 수학 연구실 · 활동지</div>
+<h1>2장 각진 공을 둥글게 — 측지 분할과 10n² + 2</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 정이십면체의 삼각형 면을 n × n칸으로 쪼개고, 생긴 점을 구 위로 밀어내 둥근 껍질을 만듭니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">면 위의 점 = (i·A + j·B + k·C) ÷ n,   i + j + k = n<br>구로 밀어내기: 점 ÷ (점의 길이)<br>점 = 10n² + 2,  작은 삼각형 = 20n²,  모서리 = 30n²</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>n을 1, 2, 3으로</td><td></td><td></td></tr><tr><td>n을 8로</td><td></td><td></td></tr><tr><td>&#x27;구로 밀어내지 않기&#x27; 켜기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>한 변을 5칸으로 쪼개면(n = 5) 껍질의 점은 몇 개일까요?</p><ol type="a"><li>252개</li><li>250개</li><li>500개</li></ol><p class="blank">내 답과 이유: </p></li><li><p>n = 2로 쪼개면 작은 삼각형은 모두 몇 개일까요?</p><ol type="a"><li>40개</li><li>80개</li><li>42개</li></ol><p class="blank">내 답과 이유: </p></li><li><p>&#x27;구로 밀어내기&#x27;를 빼면 어떻게 될까요?</p><ol type="a"><li>점이 늘어난다</li><li>점은 많아도 삼각형 20장 모양 그대로 각져 있다</li><li>공이 더 커진다</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>252개 — 맞아요. 10 × 5² + 2 = 252개입니다.</li><li>80개 — 맞아요. 면 하나에 2² = 4개, 20면이니 80개입니다.</li><li>점은 많아도 삼각형 20장 모양 그대로 각져 있다 — 맞아요. 면 가운데 점은 거리 0.795로 움푹 들어가 있어 각진 모양이 남습니다.</li></ol><p class="meta">숫자는 저장소의 python/ch02_geodesic.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

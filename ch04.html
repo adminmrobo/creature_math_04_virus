@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4장 아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="봇이 한 걸음마다 아무 방향으로 움직일 때, n걸음 뒤 평균적으로 얼마나 멀어지는지 계산합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="4장 아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n">
+<meta property="og:description" content="봇이 한 걸음마다 아무 방향으로 움직일 때, n걸음 뒤 평균적으로 얼마나 멀어지는지 계산합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["무작위 걸음", "제곱근 법칙", "확산 계수"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch04.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 정이십면체</a><a href="ch02.html">2 측지 분할</a><a href="ch03.html">3 황금각 나선</a><a href="ch04.html" class=on>4 무작위 걸음</a><a href="ch05.html">5 두 배씩</a><a href="ch06.html">6 로지스틱</a><a href="ch07.html">7 반응-확산</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">바이러스 수학 연구실 · 4장</div>
+<h1>아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n</h1>
+<figure class="hero"><div class="todo" role="img" aria-label="그림 준비 중: 커다란 실험 접시 위를 초파리가 지그재그로 떠돌고, 박사가 자로 봇 무리의 고리를 잰다.">그림 준비 중</div><figcaption>커다란 실험 접시 위를 초파리가 지그재그로 떠돌고, 박사가 자로 봇 무리의 고리를 잰다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 봇이 한 걸음마다 아무 방향으로 움직일 때, n걸음 뒤 평균적으로 얼마나 멀어지는지 계산합니다.</li><li><b>왜 중요한가:</b> 방향이 제멋대로라 하나하나는 예측할 수 없지만, 많이 모으면 &#x27;√n만큼 멀어진다&#x27;는 단단한 규칙이 나옵니다.</li><li><b>현장에서는:</b> 물에 떨어뜨린 잉크의 번짐, 꽃가루의 브라운 운동, 주가의 흔들림 모형이 같은 규칙에서 출발합니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 정이십면체</span><i>→</i><span class="">2 측지 분할</span><i>→</i><span class="">3 황금각 나선</span><i>→</i><span class="on">4 무작위 걸음</span><i>→</i><span class="">5 두 배씩</span><i>→</i><span class="">6 로지스틱</span><i>→</i><span class="">7 반응-확산</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>초파리, 눈을 감고 한 걸음씩 아무 방향으로 100걸음 걸으면 출발점에서 얼마나 멀어질까?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>100걸음이니까 100만큼! 아니면 제자리라서 0?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>둘 다 아니에요. 오늘은 그 답이 왜 10인지 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 봇이 접시 위에서 조금씩 흔들리며 떠돌게 하고 싶습니다. 그런데 몇 초 뒤 얼마나 퍼져 있을지 알아야 접시 크기와 카메라를 정할 수 있습니다.</p>
+      <p><b>앞 방법의 한계</b> — 봇 하나의 길은 무작위라서 미리 알 수 없습니다. &#x27;평균 위치&#x27;는 언제나 출발점(0) 근처라 퍼진 정도를 알려 주지 못합니다.</p>
+      <p><b>해법</b> — 위치 대신 &#x27;멀어진 거리의 제곱&#x27;을 평균 냅니다. 걸음마다 제곱 거리가 평균 L²씩 늘어나서, n걸음 뒤 대표 거리는 L × √n이 됩니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 앞으로 가는 걸음과 뒤로 가는 걸음이 서로 지워 버려서, 걸음 수가 4배가 되어야 거리가 2배가 됩니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> &#x27;제곱의 평균의 제곱근&#x27;이요? 왜 그냥 거리를 평균 내지 않아요?</div></div>
+      <p class="school">학교 수학으로 보면: 피타고라스 정리, 제곱근, 평균</p>
+      <div class="formula">n걸음 뒤 제곱 거리의 평균 = n × L²<br>대표 거리 = √(평균 제곱 거리) = L × √n<br>엔진 속 한 장면 걸음: 가로·세로 각각 √(2·D·dt) × (평균 0, 표준편차 1인 난수)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>L</b></td><td>한 걸음 길이</td></tr><tr><td><b>n</b></td><td>걸음 수</td></tr><tr><td><b>√n</b></td><td>걸음 수가 4배면 2배, 100배면 10배</td></tr><tr><td><b>D</b></td><td>떠도는 세기(확산 계수). 클수록 같은 시간에 더 넓게 퍼짐</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>새 걸음은 지금까지 온 방향과 상관없는 방향 → 제곱 거리는 평균 L²씩만 늘어남</li><li>L = 1, n = 100: 평균 제곱 거리 = 100 × 1² = 100</li><li>대표 거리 = √100 = <b>10</b>  (똑바로 걸으면 100)</li><li>n = 400이면 √400 = <b>20</b> — 걸음은 4배, 거리는 2배</li><li>봇 2,000마리로 실제로 해 보면 100걸음 뒤 <b>10.0</b>, 400걸음 뒤 <b>20.0</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> 거리는 음수도 없고 방향도 섞이니까 제곱해서 더하면 깔끔하게 쌓이는 거군요. 피타고라스가 여기서 또 나오네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 똑바로 걸은 길, 오른쪽은 지그재그로 걸어 출발점 근처에 머문 길">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(40 150)">
+<line x1="0" y1="0" x2="330" y2="0" stroke="#e0952f" stroke-width="3"/>
+<circle r="7" fill="#1b2430"/><circle cx="330" r="7" fill="#e0952f"/>
+<text x="0" y="-22" font-size="15" fill="#1b2430">똑바로 10걸음 → 거리 10</text>
+</g>
+<g transform="translate(600 150)">
+<circle r="105" fill="none" stroke="#e0952f" stroke-dasharray="5 5"/>
+<polyline points="0,0 30,-8 22,22 -6,30 10,58 40,48 36,80 6,70 -20,92 -10,62 -38,72" fill="none" stroke="#2e9d6a" stroke-width="2.5"/>
+<circle r="7" fill="#1b2430"/><circle cx="-38" cy="72" r="7" fill="#2e9d6a"/>
+<text x="-150" y="-120" font-size="15" fill="#1b2430">무작위 10걸음 → 대표 거리 √10 = 3.2</text>
+<text x="-120" y="140" font-size="14" fill="#5b6878">점선 원: 100걸음이면 반지름 10</text>
+</g>
+</svg><figcaption>똑바로 걸으면 걸음 수만큼 멀어지지만, 무작위로 걸으면 앞뒤 걸음이 서로 지워져 √(걸음 수)만큼만 멀어집니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>봇 300마리를 가운데에서 동시에 출발시켰습니다. 파란 선과 주황 점선을 비교해 보세요.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>100걸음이면 평균 거리 100이 확실합니다! 계산이 빠르죠!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>&#x27;모두 똑바로 걷기&#x27;를 켜면 주판봇 말이 맞아. 근데 끄면 100걸음에 겨우 10이야.</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>한 걸음 길이를 2로 바꾸면 거리도 정확히 2배가 돼요. 걸음 길이엔 비례, 걸음 수엔 제곱근이네요.</div></div></div>
+  <div id="anim" data-hint="&#x27;처음으로&#x27;를 눌러 다시 출발시키고, 25걸음·100걸음·400걸음에서 거리가 5·10·20이 되는지 보세요." data-alt="아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?D=0.2">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="4장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>북적이는 광장에서 아무렇게나 부딪히며 걷는 사람은 한 시간을 걸어도 출발점에서 그리 멀어지지 않습니다. 커피에 넣은 우유가 저절로 섞이는 데 오래 걸리는 것도 같은 이유입니다.</p></div><div><h3>현장에서는</h3><p>1905년 아인슈타인은 물속 꽃가루가 떨리는 브라운 운동을 이 규칙으로 설명했습니다. 오늘날에도 약물이 조직 속으로 퍼지는 속도, 반도체 속 전하의 움직임, 금융의 가격 변동 모형에 같은 수학을 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 걸음마다 방향이 완전히 새로 정해지고, 봇끼리 부딪히지 않는다고 단순하게 봤습니다. 실제 입자는 직전 방향을 조금 기억하거나(관성) 서로 밀어내기도 합니다. 접시 벽에서는 되튀게 해서, 벽 근처에서는 √n 규칙이 맞지 않습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch04_randomwalk.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>rng.uniform(0, 2 * np.pi, (BOTS, STEPS))</code></td><td>봇마다, 걸음마다 아무 방향 하나씩</td></tr><tr><td><code>np.cumsum(np.cos(ang), 1)</code></td><td>걸음을 차례로 더해 위치 만들기</td></tr><tr><td><code>np.sqrt((x ** 2 + y ** 2).mean(0))</code></td><td>제곱 거리의 평균을 내고 제곱근</td></tr></table>
+    <pre class="code"><code># 4장 무작위 걸음 — 길이 1인 걸음을 아무 방향으로 n번 걸으면 평균적으로 √n만큼 멀어진다
+# 실행: python ch04_randomwalk.py  →  ch04_randomwalk.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+rng = np.random.default_rng(4)                     # 같은 씨앗 → 늘 같은 결과
+BOTS, STEPS = 2000, 400
+ang = rng.uniform(0, 2 * np.pi, (BOTS, STEPS))
+x = np.cumsum(np.cos(ang), 1); y = np.cumsum(np.sin(ang), 1)
+rms = np.sqrt((x ** 2 + y ** 2).mean(0))           # 제곱 평균의 제곱근(멀어진 거리의 대표값)
+
+for n in (1, 4, 100, 400):
+    print(f&quot;{n}걸음: 이론 √{n} = {n ** 0.5:.1f},  봇 {BOTS}마리 실제 {rms[n - 1]:.1f}&quot;)
+print(&quot;100걸음을 똑바로 걸으면 100, 무작위로 걸으면 약&quot;, round(float(rms[99]), 1))
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+for k in range(6):
+    a1.plot(x[k, :100], y[k, :100], lw=1)
+a1.add_patch(plt.Circle((0, 0), 10, fill=False, ls=&quot;--&quot;, ec=&quot;#e0952f&quot;))
+a1.set_aspect(&quot;equal&quot;); a1.set_title(&quot;6 bots, 100 steps; dashed circle r = 10&quot;); a1.grid(alpha=.3)
+n = np.arange(1, STEPS + 1)
+a2.plot(n, rms, color=&quot;#2f7fb8&quot;, label=&quot;measured (2000 bots)&quot;); a2.plot(n, np.sqrt(n), &quot;--&quot;, color=&quot;#e0952f&quot;, label=&quot;sqrt(n)&quot;)
+a2.set_xlabel(&quot;Steps n&quot;); a2.set_title(&quot;Typical distance grows like sqrt(n)&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch04_randomwalk.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">1걸음: 이론 √1 = 1.0,  봇 2000마리 실제 1.0
+4걸음: 이론 √4 = 2.0,  봇 2000마리 실제 2.0
+100걸음: 이론 √100 = 10.0,  봇 2000마리 실제 10.0
+400걸음: 이론 √400 = 20.0,  봇 2000마리 실제 20.0
+100걸음을 똑바로 걸으면 100, 무작위로 걸으면 약 10.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch04_randomwalk.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch04_randomwalk.webp" alt="아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch04_randomwalk.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 2차원 무작위 걸음을 시뮬레이션하는 코드를 써 줘.
+- 난수 씨앗을 고정한다(np.random.default_rng(4)).
+- 봇 2,000마리가 원점에서 출발해 400걸음씩 걷는다. 한 걸음은 길이 1, 방향은 0~2π에서 고르게 뽑는다.
+- 걸음 수 n마다 &#x27;제곱 거리 평균의 제곱근&#x27;을 구한다.
+- n = 1, 4, 100, 400일 때 이론값 √n과 실제 값을 소수 첫째 자리까지 나란히 출력한다.
+- 왼쪽에는 봇 6마리의 100걸음 길과 반지름 10인 원, 오른쪽에는 실제 값과 √n 곡선을 그린다. 그래프 글자는 영어로 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>거리를 제곱하지 않고 그냥 평균 내는지 — 그러면 약 8.9처럼 10보다 조금 작은 값이 나옵니다.</li><li>x와 y를 따로 −1 또는 +1로 움직여 한 걸음 길이가 √2가 되는지 — 100걸음에 14.1이 나오면 의심하세요.</li><li>평균 위치(거의 0)를 &#x27;퍼진 정도&#x27;로 착각하는지 — 위치의 평균이 아니라 거리의 제곱 평균을 봐야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. √400 = 20입니다. 걸음은 100걸음의 4배지만 거리는 2배뿐입니다." data-wrong="대표 거리는 걸음 길이 × √(걸음 수)입니다. √400을 구해 보세요."><b>질문 1. 한 걸음 길이 1로 무작위로 400걸음 걸으면 대표 거리는 약 얼마일까요?</b><div class="opts"><button class="opt" data-ok="0">400</button><button class="opt" data-ok="1">20</button><button class="opt" data-ok="0">0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2 × √100 = 20입니다. 걸음 길이에는 그대로 비례합니다." data-wrong="걸음 길이 × √(걸음 수)를 계산해 보세요."><b>질문 2. 한 걸음 길이를 2로 늘리고 100걸음 걸으면 대표 거리는?</b><div class="opts"><button class="opt" data-ok="0">10</button><button class="opt" data-ok="1">20</button><button class="opt" data-ok="0">200</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. √n이 3배가 되려면 n은 3² = 9배가 되어야 합니다." data-wrong="√n을 3배로 만드는 n의 배수를 찾아보세요."><b>질문 3. 대표 거리를 10에서 30으로 3배 늘리려면 걸음 수는 몇 배 필요할까요?</b><div class="opts"><button class="opt" data-ok="0">3배</button><button class="opt" data-ok="1">9배</button><button class="opt" data-ok="0">30배</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>떠도는 봇은 시간의 제곱근만큼 퍼집니다. 그런데 이 봇은 떠돌기만 하지 않고 자기를 복제합니다. 다음 장에서는 두 배씩 늘어나는 수를 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← 앞 장</small>3장 황금각 나선</a><a class="next" href="ch05.html"><small>다음 장 →</small>5장 두 배씩</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>무작위 걸음</dt><dd>걸음마다 방향을 무작위로 정해 움직이는 모형</dd><dt>제곱근 법칙</dt><dd>무작위 걸음의 대표 거리 = 걸음 길이 × √(걸음 수)</dd><dt>확산 계수</dt><dd>단위 시간에 얼마나 넓게 퍼지는지를 나타내는 수 D</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 실제 병원체가 아닌 가상의 봇입니다</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

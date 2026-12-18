@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6장 접시가 꽉 차면 — 로지스틱 성장과 S자 곡선 · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="접시 자리가 찰수록 복제가 느려지는 규칙을 더해, 봇 수가 S자 곡선을 그리며 한계 K에서 멈추게 합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="6장 접시가 꽉 차면 — 로지스틱 성장과 S자 곡선">
+<meta property="og:description" content="접시 자리가 찰수록 복제가 느려지는 규칙을 더해, 봇 수가 S자 곡선을 그리며 한계 K에서 멈추게 합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "접시가 꽉 차면 — 로지스틱 성장과 S자 곡선", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["로지스틱 성장", "수용 한계", "점화식"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch06.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 정이십면체</a><a href="ch02.html">2 측지 분할</a><a href="ch03.html">3 황금각 나선</a><a href="ch04.html">4 무작위 걸음</a><a href="ch05.html">5 두 배씩</a><a href="ch06.html" class=on>6 로지스틱</a><a href="ch07.html">7 반응-확산</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">바이러스 수학 연구실 · 6장</div>
+<h1>접시가 꽉 차면 — 로지스틱 성장과 S자 곡선</h1>
+<figure class="hero"><div class="todo" role="img" aria-label="그림 준비 중: 하얀 연구실 가운데 큰 실험 접시에서 바이러스 봇이 늘어나고, 연구실 식구들이 저마다 그 모습을 지켜본다.">그림 준비 중</div><figcaption>하얀 연구실 가운데 큰 실험 접시에서 바이러스 봇이 늘어나고, 연구실 식구들이 저마다 그 모습을 지켜본다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 접시 자리가 찰수록 복제가 느려지는 규칙을 더해, 봇 수가 S자 곡선을 그리며 한계 K에서 멈추게 합니다.</li><li><b>왜 중요한가:</b> 두 배씩 늘어나는 식만 쓰면 접시 하나에 봇이 수만 마리 들어가는 말도 안 되는 결과가 나옵니다.</li><li><b>현장에서는:</b> 양식장의 물고기 수, 새 앱의 사용자 수, 새 제품의 보급률처럼 &#x27;처음엔 빠르다가 꽉 차면 멈추는&#x27; 증가에 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 정이십면체</span><i>→</i><span class="">2 측지 분할</span><i>→</i><span class="">3 황금각 나선</span><i>→</i><span class="">4 무작위 걸음</span><i>→</i><span class="">5 두 배씩</span><i>→</i><span class="on">6 로지스틱</span><i>→</i><span class="">7 반응-확산</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>주판봇, 봇 10마리가 한 번 복제할 때마다 1.5배가 된다면 20번 뒤엔 몇 마리지?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>10 × 1.5²⁰ = 33,253마리입니다! 정확합니다!</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>계산은 정확해요. 그런데 이 접시엔 1,000마리밖에 못 들어가요. 오늘은 계산에 &#x27;남은 자리&#x27;를 넣어 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 5장의 지수 증가 식은 접시 크기를 모릅니다. 시간이 지나면 봇 수가 접시가 품을 수 있는 양을 훨씬 넘어 버립니다.</p>
+      <p><b>앞 방법의 한계</b> — &#x27;K가 되면 멈춘다&#x27;고 딱 자르면, 999마리까지는 마구 늘다가 갑자기 멈추는 어색한 모습이 됩니다. 실제로는 자리가 찰수록 서서히 느려집니다.</p>
+      <p><b>해법</b> — 늘어나는 양에 &#x27;남은 자리의 비율&#x27; (1 − N/K)를 곱합니다. 텅 비었을 때는 거의 1이라 두 배씩처럼, 꽉 차면 0이라 늘지 않습니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 엘리베이터에 사람이 탈수록 다음 사람이 타기 어려워지는 것과 같습니다. 거의 빈 엘리베이터엔 우르르 타지만, 거의 찬 엘리베이터엔 한 명 타기도 힘듭니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> r·N·(1 − N/K)에서 N이 두 번이나 나와요. 이게 무슨 뜻이에요?</div></div>
+      <p class="school">학교 수학으로 보면: 이차함수 y = x(1 − x)의 꼭짓점, 점화식(앞의 값으로 다음 값 구하기)</p>
+      <div class="formula">다음 수 = N + r × N × (1 − N ÷ K)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>N</b></td><td>지금 봇 수</td></tr><tr><td><b>r</b></td><td>한 번에 늘어나는 비율 (빈 접시일 때)</td></tr><tr><td><b>K</b></td><td>접시가 품을 수 있는 최대 수</td></tr><tr><td><b>1 − N ÷ K</b></td><td>남은 자리의 비율. 빈 접시 1, 꽉 찬 접시 0</td></tr><tr><td><b>r × N × (…)</b></td><td>앞의 N은 &#x27;복제할 봇이 많을수록&#x27;, 뒤의 N은 &#x27;자리가 찰수록&#x27;을 맡음</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>r = 0.5, K = 1,000, 10마리에서: 10 + 0.5 × 10 × 0.99 = <b>14.95</b></li><li>N = 500일 때 한 번에 늘어나는 수: 0.5 × 500 × 0.5 = <b>125</b> (가장 많이 늘어나는 때)</li><li>N = 900일 때: 0.5 × 900 × 0.1 = <b>45</b> — 수는 더 많은데 덜 늘어남</li><li>20번 뒤: <b>997.0</b>, 40번 뒤: 1,000.0 (한계 없이 20번 뒤엔 33,253)</li><li>r = 2.6으로 키우면 596 → 1,222 → 517 → 1,166 … K를 넘었다 되돌아오기를 반복</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 앞의 N은 &#x27;복제할 봇&#x27;, 뒤의 N은 &#x27;자리를 차지한 봇&#x27;이었군요. 그래서 딱 절반일 때 가장 빨리 늘어나요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="S자 곡선. 처음엔 두 배씩처럼, 가운데 K의 절반에서 가장 빠르게, K 근처에서 느려지는 모습">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="80" y1="260" x2="800" y2="260" stroke="#c9d3dd"/><line x1="80" y1="40" x2="80" y2="260" stroke="#c9d3dd"/>
+<line x1="80" y1="60" x2="800" y2="60" stroke="#9aa8b6" stroke-dasharray="6 5"/>
+<text x="806" y="64" font-size="15" fill="#1b2430">K</text>
+<path d="M80 258 C260 256 330 230 400 160 S560 64 800 61" fill="none" stroke="#2f7fb8" stroke-width="3.5"/>
+<path d="M80 258 C200 256 260 220 300 40" fill="none" stroke="#e0952f" stroke-width="2.5" stroke-dasharray="6 5"/>
+<circle cx="400" cy="160" r="7" fill="#e2577f"/>
+<text x="150" y="240" font-size="14" fill="#5b6878">① 처음엔 두 배씩처럼</text>
+<text x="310" y="40" fill="#e0952f" font-size="14">한계가 없다면 (5장)</text>
+<text x="416" y="176" font-size="15" fill="#1b2430">② N = K ÷ 2에서 가장 빠름</text>
+<text x="580" y="92" font-size="14" fill="#5b6878">③ 자리가 찰수록 느려짐</text>
+</svg><figcaption>로지스틱 성장은 처음엔 지수 증가(주황 점선)와 거의 같다가, 절반(분홍 점)에서 가장 빠르고, K에 가까워질수록 느려지며 멈춥니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>r을 0.5로 두고 곡선 모양을 보세요. 그다음 &#x27;한계 빼기&#x27;를 켜 볼까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>r을 크게 할수록 K에 빨리 도착합니다! 2.9로 올리면 최고입니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>2.9로 올렸더니 K를 훌쩍 넘었다가 뚝 떨어지고, 다시 넘었다가… 접시가 흔들리는 것 같아!</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>한 번에 너무 많이 늘리면 &#x27;남은 자리&#x27;를 지나쳐 버리는 거예요. r이 2보다 작아야 얌전히 K에 멈춰요.</div></div></div>
+  <div id="anim" data-hint="r을 1.8, 2.3, 2.6으로 올려 보세요. 얌전한 S자 → 출렁이며 멈춤 → 끝없이 흔들림으로 바뀝니다." data-alt="접시가 꽉 차면 — 로지스틱 성장과 S자 곡선 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?K=120">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch6.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch6.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="6장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>동네에 새 카페가 생기면 처음엔 손님이 입소문으로 빠르게 늘지만, 동네 사람 대부분이 한 번씩 와 본 뒤에는 새 손님이 거의 늘지 않습니다.</p></div><div><h3>현장에서는</h3><p>수산 자원 관리에서는 물고기 수가 K의 절반일 때 가장 빨리 늘어난다는 점을 이용해 잡을 양을 정합니다. 1838년 베르휼스트가 인구 증가를 설명하려고 처음 이 식을 제안했습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 접시 전체가 하나의 K를 나눠 쓴다고 봤습니다. 실제로는 붐비는 곳과 빈 곳이 따로 있어서, 자리 다툼은 동네마다 다르게 일어납니다. 또 한 번에 계산하는 &#x27;복제 차례&#x27; 방식이라 r이 크면 출렁임이 생기는데, 시간을 잘게 나누는 연속 모형에서는 이 출렁임이 생기지 않습니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch06_logistic.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>N = N + r * N * ((1 - N / K) if limit else 1)</code></td><td>남은 자리 비율을 곱해 다음 수 구하기</td></tr><tr><td><code>run(0.5, limit=False)</code></td><td>비교용: 한계를 뺀 지수 증가</td></tr><tr><td><code>run(2.6, 60)</code></td><td>r이 너무 크면 K 근처에서 흔들림</td></tr></table>
+    <pre class="code"><code># 6장 로지스틱 성장 — 접시가 차면 복제가 느려진다: N ← N + r × N × (1 − N/K)
+# 실행: python ch06_logistic.py  →  ch06_logistic.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+K = 1000                                           # 접시가 품을 수 있는 최대 수
+
+def run(r, steps=40, N=10.0, limit=True):
+    out = [N]
+    for _ in range(steps):
+        N = N + r * N * ((1 - N / K) if limit else 1)
+        out.append(N)
+    return np.array(out)
+
+a = run(0.5)
+print(&quot;r=0.5, 10마리에서 한 번:&quot;, round(a[1], 2))
+print(&quot;N=500일 때 한 번에 늘어나는 수: 0.5 × 500 × 0.5 =&quot;, 0.5 * 500 * (1 - 500 / K))
+print(&quot;N=900일 때: 0.5 × 900 × 0.1 =&quot;, round(0.5 * 900 * (1 - 900 / K), 1))
+print(&quot;r=0.5, 20번 뒤:&quot;, round(a[20], 1), &quot; 40번 뒤:&quot;, round(a[40], 1))
+print(&quot;한계 없이 20번 뒤:&quot;, round(run(0.5, limit=False)[20]))
+c = run(2.6, 60)
+print(&quot;r=2.6 마지막 4번:&quot;, [round(x) for x in c[-4:]])
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.plot(run(0.5), &quot;o-&quot;, ms=3, color=&quot;#2f7fb8&quot;, label=&quot;with limit (S-curve)&quot;)
+a1.plot(run(0.5, limit=False)[:13], &quot;o-&quot;, ms=3, color=&quot;#e0952f&quot;, label=&quot;no limit&quot;)
+a1.axhline(K, ls=&quot;--&quot;, color=&quot;#999&quot;); a1.set_ylim(0, 1500); a1.set_title(&quot;r = 0.5, K = 1000&quot;); a1.set_xlabel(&quot;Copy rounds&quot;); a1.legend(); a1.grid(alpha=.3)
+for r, col in ((1.8, &quot;#2e9d6a&quot;), (2.3, &quot;#8a6fd1&quot;), (2.6, &quot;#e2577f&quot;)):
+    a2.plot(run(r, 40), &quot;.-&quot;, color=col, label=f&quot;r = {r}&quot;)
+a2.axhline(K, ls=&quot;--&quot;, color=&quot;#999&quot;); a2.set_title(&quot;Too fast: overshoots and wobbles&quot;); a2.set_xlabel(&quot;Copy rounds&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch06_logistic.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">r=0.5, 10마리에서 한 번: 14.95
+N=500일 때 한 번에 늘어나는 수: 0.5 × 500 × 0.5 = 125.0
+N=900일 때: 0.5 × 900 × 0.1 = 45.0
+r=0.5, 20번 뒤: 997.0  40번 뒤: 1000.0
+한계 없이 20번 뒤: 33253
+r=2.6 마지막 4번: [596, 1222, 517, 1166]</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch06_logistic.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch06_logistic.webp" alt="접시가 꽉 차면 — 로지스틱 성장과 S자 곡선 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch06_logistic.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 로지스틱 성장을 차례(이산)로 계산하는 코드를 써 줘.
+- K = 1000, 처음 N = 10.
+- 다음 수 = N + r × N × (1 − N / K). limit=False이면 (1 − N/K) 대신 1을 곱한다.
+- r = 0.5일 때 첫 번째 결과(소수 둘째 자리), 20번째와 40번째 결과(소수 첫째 자리)를 출력한다.
+- N = 500과 N = 900일 때 한 번에 늘어나는 수 r × N × (1 − N/K)를 출력한다.
+- 한계 없이 20번 뒤 값을 정수로 출력한다.
+- r = 2.6으로 60번 계산한 뒤 마지막 4개 값을 정수 목록으로 출력한다.
+- 왼쪽에는 한계 있음/없음, 오른쪽에는 r = 1.8, 2.3, 2.6 곡선을 그리고 K 선을 점선으로 넣는다. 그래프 글자는 영어로 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>(1 − N/K) 대신 (K − N)을 곱해서 늘어나는 수가 수백 배로 커지는지 — 첫 결과가 14.95가 아니면 의심하세요.</li><li>N이 K를 넘으면 강제로 K로 자르는 줄을 넣어, r이 클 때의 흔들림이 숨겨지는지 확인하세요.</li><li>연속 모형의 정답 공식(K ÷ (1 + …e^(−rt)))과 차례 계산 결과를 섞어 써서 숫자가 어긋나는지 — 이 장은 차례 계산입니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch06 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 0.5 × N × (1 − N/1,000)은 N = 500에서 가장 큽니다(125마리). K의 절반입니다." data-wrong="N = 100, 500, 1,000을 넣어 0.5 × N × (1 − N/1,000)을 각각 계산해 보세요."><b>질문 1. r = 0.5, K = 1,000일 때 봇 수가 몇 마리일 때 한 번에 가장 많이 늘어날까요?</b><div class="opts"><button class="opt" data-ok="0">100마리</button><button class="opt" data-ok="1">500마리</button><button class="opt" data-ok="0">1,000마리</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 − K/K = 0이라 늘어나는 수가 0입니다. 그래서 K에서 멈춥니다." data-wrong="N = K를 넣어 (1 − N/K)를 계산해 보세요."><b>질문 2. N = K일 때 한 번에 늘어나는 수는?</b><div class="opts"><button class="opt" data-ok="0">r × K</button><button class="opt" data-ok="1">0</button><button class="opt" data-ok="0">K</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 한 번에 너무 많이 늘려 K를 지나치고, 다음엔 크게 줄어드는 일을 반복합니다(596 → 1,222 → 517 → 1,166)." data-wrong="6장 실험에서 r을 2.6으로 올려 보세요."><b>질문 3. r = 2.6처럼 아주 크게 하면 어떤 일이 생길까요?</b><div class="opts"><button class="opt" data-ok="0">K에 가장 빨리 얌전히 도착한다</button><button class="opt" data-ok="1">K를 넘었다 되돌아오기를 반복한다</button><button class="opt" data-ok="0">수가 0이 된다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch06.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>자리가 찰수록 느려지는 규칙 하나로 S자 곡선이 나왔습니다. 마지막 장에서는 4장의 &#x27;떠돌기&#x27;와 이 장의 &#x27;자리 다툼 복제&#x27;를 합쳐, 접시 위에 고리가 번지는 모습을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch05.html"><small>← 앞 장</small>5장 두 배씩</a><a class="next" href="ch07.html"><small>다음 장 →</small>7장 반응-확산</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>로지스틱 성장</dt><dd>늘어나는 양에 남은 자리 비율 (1 − N/K)를 곱해 K에서 멈추는 S자 성장</dd><dt>수용 한계</dt><dd>환경이 품을 수 있는 최대 수 K</dd><dt>점화식</dt><dd>앞의 값으로 다음 값을 구하는 식. N(k+1) = N(k) + r·N(k)·(1 − N(k)/K)</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 실제 병원체가 아닌 가상의 봇입니다</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch06.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마지막 장 · 실전 연습장 · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="껍질 설계실, 배양실, 번짐 관찰실 — 바이러스 봇 수학을 가상 실험실에서 직접 운영해 보는 연습장">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="실전 연습장 · 바이러스 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록">
+  <a href="../index.html">처음</a><a href="../ch01.html">1 정이십면체</a><a href="../ch02.html">2 측지 분할</a><a href="../ch03.html">3 황금각 나선</a><a href="../ch04.html">4 무작위 걸음</a><a href="../ch05.html">5 두 배씩</a><a href="../ch06.html">6 로지스틱</a><a href="../ch07.html">7 반응-확산</a><a class="on" href="./">마지막 장 연습장</a><a href="../playground.html">놀이터</a>
+</nav>
+<div class="kicker">바이러스 수학 연구실 · 마지막 장</div>
+<h1>실전 연습장 — 바이러스 봇 수학으로 실험실 운영해 보기</h1>
+<p class="lead">배운 계산을 가상 실험실 세 곳에서 직접 써 봅니다. 초록 상자는 바꿀 수 없는 <b>환경 조건</b>, 파랑 상자는 내가 정하는 <b>결정</b>입니다. 미션은 직접 값을 움직인 뒤에만 판정합니다.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#shell" data-tab="shell">① 껍질 설계실</a>
+  <a href="#culture" data-tab="culture">② 배양실</a>
+  <a href="#spread" data-tab="spread">③ 번짐 관찰실</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>세 장면이 함께 묻는 것</h2>
+  <p>세 곳 모두 "식이 말해 주는 값"과 "실제로 계산해 본 값"을 함께 보는 일이었습니다. 껍질 설계실에서는 10n² + 2로 필요한 n을 바로 찾았고, 배양실에서는 두 배씩 식이 접시의 한계를 몰라 크게 빗나갔으며, 번짐 관찰실에서는 이론 속도 2√(rD)와 칸 계산의 차이, 그리고 dt가 크면 계산 자체가 터지는 것을 봤습니다. 환경이 바뀌어도 같은 원리로 다시 맞출 수 있는지 확인하는 습관이, AI가 낸 숫자를 판단할 때도 그대로 쓰입니다.</p>
+  <p class="relax">이 연습장의 숫자는 교육용 예시입니다. 바이러스 봇은 수학을 보여 주려고 만든 가상의 봇이며, 실제 병원체의 증식·확산이나 감염을 예측하는 모형이 아닙니다. 실제 세포·미생물 배양이나 방역 판단의 근거로 쓰면 안 됩니다. 모형은 각 장에서 밝힌 대로 단순하게 만들었습니다(모든 봇이 같은 간격으로 복제, 접시 전체가 하나의 한계 K를 나눠 씀, 칸 간격 1인 격자 계산).</p>
+</div>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 기록은 이 탭에만 남고 저장하지 않습니다.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['박사', '../img/cast/doctor.webp', 'doctor'], bot: ['주판봇', '../img/cast/jupanbot.webp', 'bot'], fly: ['초파리', '../img/cast/fruitfly.webp', 'fly'],
+  haru: ['하루', '../img/cast/haru.webp', ''], sia: ['시아', '../img/cast/sia.webp', ''], moa: ['모아', '../img/cast/moa.webp', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 그래프"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 껍질 설계실 (1·2·3장) ──────────────────────────
+const PHI = (1 + Math.sqrt(5)) / 2;
+function spiral(N, deg) { const a = deg * Math.PI / 180, P = []; for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y); P.push([r * Math.cos(i * a), y, r * Math.sin(i * a)]); } return P; }
+function evenness(P) { const nn = P.map((p, i) => { let m = 9; P.forEach((q, j) => { if (i !== j) m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])); }); return m; }); const mean = nn.reduce((s, x) => s + x, 0) / nn.length; return Math.min(...nn) / mean; }
+const pts = n => 10 * n * n + 2;
+const nMin = need => { let n = 1; while (pts(n) < need) n++; return n; };
+const SHELL = {
+  id: 'shell', title: '① 껍질 설계실', learn: [['../ch01.html', '1장 정이십면체'], ['../ch02.html', '2장 측지 분할'], ['../ch03.html', '3장 황금각']],
+  situation: '교구 회사가 바이러스 봇 조립 모형을 만듭니다. 껍질의 점마다 작은 부품을 하나씩 끼우는데, 부품이 많을수록 값이 비쌉니다. 주문서의 "장착점 수 이상"을 지키면서 가장 적은 부품으로 껍질을 만들고, 스파이크는 고르게(고른 정도 0.85 이상) 꽂아 주세요.',
+  env: [{ k: 'need', label: '주문서의 장착점 수 (이 이상)', min: 50, max: 800, step: 10, v: 200, d: 0 },
+        { k: 'N', label: '스파이크 개수', min: 20, max: 150, step: 1, v: 60, d: 0 }],
+  dec: [{ k: 'n', label: '한 변을 쪼갠 칸 수 n', min: 1, max: 10, step: 1, v: 2, d: 0 },
+        { k: 'angle', label: '스파이크마다 도는 각도 (°)', min: 100, max: 180, step: 0.1, v: 120, d: 1 }],
+  compute(v) {
+    const P = spiral(v.N, v.angle), ev = evenness(P), p = pts(v.n), best = nMin(v.need), parts = 20 * v.n * v.n;
+    const xs = [], ys = []; for (let n = 1; n <= 10; n++) { xs.push(n); ys.push(pts(n)); }
+    let front = `<svg viewBox="0 0 420 240" role="img" aria-label="앞에서 본 스파이크 배치"><rect width="420" height="240" fill="#fff"/><circle cx="210" cy="120" r="105" fill="#f2faf5" stroke="#cfe9da"/>`;
+    P.forEach(q => { const z = q[2] > 0; front += `<circle cx="${(210 + q[0] * 105).toFixed(1)}" cy="${(120 - q[1] * 105).toFixed(1)}" r="${z ? 5 : 2.5}" fill="${z ? '#8a6fd1' : '#c9d3dd'}"/>`; });
+    front += `<text x="10" y="232" font-size="11" fill="#5b6878">보라 = 앞쪽 스파이크, 회색 = 뒤쪽</text></svg>`;
+    return {
+      res: { ev, p, best, ok1: p >= v.need && v.n === best && ev >= 0.85 },
+      cards: [
+        { l: `껍질 점 수 10n² + 2 (${v.need} 이상)`, v: p, good: p >= v.need },
+        { l: '남는 점 (적을수록 부품 절약)', v: Math.max(0, p - v.need), good: p >= v.need && v.n === best },
+        { l: '스파이크 고른 정도 (0.85 이상)', v: ev.toFixed(3), good: ev >= 0.85 },
+        { l: '작은 삼각형 판 20n²', v: parts + '장', good: v.n === best },
+      ],
+      g1: front, g1c: '구조: 앞에서 본 스파이크. 줄지어 몰리면 고르지 않은 것입니다.',
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: 1, xmax: 10, ymin: 0, ymax: 1002, vlines: [{ x: best, c: '#2e9d6a', t: '가장 작은 n = ' + best }],
+        marks: [{ x: v.n, y: p, c: '#e2577f', t: '내 선택' }, { x: 1, y: v.need, c: '#e0952f', r: 4, t: '주문 ' + v.need }], xlabel: '칸 수 n', ylabel: '껍질 점 수' }),
+      g2c: `성과: n에 따른 점 수 10n² + 2. 주문(${v.need}) 이상인 가장 작은 n은 ${best} (점 ${pts(best)}개)입니다.`,
+      talk: [
+        ['doctor', p < v.need ? `점이 ${p}개라 주문보다 ${v.need - p}개 모자라요. n을 하나 올리면 몇 개가 되는지 10n² + 2로 계산해 보세요.` : v.n > best ? `주문은 지켰지만 n = ${best}이면 충분해요. 남는 점 ${p - v.need}개만큼 부품이 낭비됩니다.` : `점 수는 딱 맞췄어요. ${ev >= 0.85 ? '스파이크도 고르게 꽂혔습니다.' : '이제 스파이크 각도를 보세요. 줄지어 몰려 있어요.'}`],
+        ['sia', `보고합니다. n = ${v.n}이면 점 10 × ${v.n}² + 2 = ${p}개, 스파이크 ${v.N}개를 ${(+v.angle).toFixed(1)}°씩 돌려 꽂으면 고른 정도 ${ev.toFixed(3)}입니다.`],
+        ['fly', Math.abs(v.angle - 137.5) < 1 ? '137.5°에서 고르면, 스파이크 개수가 바뀌어도 그대로일까? 초록 상자를 움직여 봐.' : '120°처럼 딱 떨어지는 각도가 더 깔끔하지 않아? 어디 120으로 맞춰 봐.'],
+        ['bot', v.n >= 8 ? '점이 많을수록 고급 모형입니다! n = 10으로 갑시다!' : '스파이크는 아무 각도나 괜찮습니다! 개수만 맞으면 됩니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '가장 적은 부품으로 주문 맞추기', s: '점 수가 주문 이상인 가장 작은 n, 그리고 고른 정도 0.85 이상', check: (v, r, st) => { const ok = r.ok1; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '함정 관찰: 딱 떨어지는 각도는 몰린다', s: '스파이크를 100개 이상으로 두고 각도를 120° 또는 180°(±0.5°)로 맞춰, 고른 정도가 0.8 아래로 떨어지는 것 보기',
+      check: (v, r) => v.N >= 100 && (Math.abs(v.angle - 120) <= 0.5 || Math.abs(v.angle - 180) <= 0.5) && r.ev < 0.8 },
+    { t: '조건이 바뀌어도: 큰 주문도 맞추기', s: '장착점 수를 처음 맞출 때의 1.5배 이상으로 바꾸고, 다시 가장 작은 n과 고른 정도 0.85 이상 맞추기',
+      check: (v, r, st) => !!st.m1 && v.need >= st.m1.need * 1.5 - 1e-9 && r.ok1 },
+  ],
+};
+
+// ── 장면 ② 배양실 (5·6장) ─────────────────────────────────
+const logi = (t, N0, K, T) => K / (1 + (K / N0 - 1) * Math.exp(-Math.LN2 / T * t));
+const t90 = (N0, K, T) => (T / Math.LN2) * Math.log(9 * (K / N0 - 1));     // N = 0.9K가 되는 시각
+const CULTURE = {
+  id: 'culture', title: '② 배양실', learn: [['../ch05.html', '5장 두 배씩'], ['../ch06.html', '6장 로지스틱']],
+  situation: '교육용 실험실이 가상의 복제 봇을 접시에 키워 수업 시연에 씁니다. 접시가 90% 이상 찼을 때 꺼내야 화면에 잘 보이지만, 그 뒤로 오래 기다리면 수업 시간이 낭비됩니다. 90%가 되는 순간부터 30분 안에 꺼내도록 꺼낼 시각을 정해 주세요.',
+  env: [{ k: 'K', label: '접시가 품는 최대 수 K', min: 300, max: 3000, step: 50, v: 1000, d: 0 },
+        { k: 'N0', label: '처음 넣는 수', min: 1, max: 50, step: 1, v: 5, d: 0 }],
+  dec: [{ k: 'T', label: '복제 간격 (분) — 배양 온도로 조절', min: 10, max: 60, step: 1, v: 30, d: 0 },
+        { k: 'th', label: '꺼낼 시각 (분)', min: 0, max: 600, step: 5, v: 120, d: 0 }],
+  compute(v) {
+    const N = logi(v.th, v.N0, v.K, v.T), E = v.N0 * Math.pow(2, v.th / v.T), a90 = t90(v.N0, v.K, v.T), wait = v.th - a90;
+    const xs = [], yl = [], ye = []; for (let t = 0; t <= 600; t += 10) { xs.push(t); yl.push(logi(t, v.N0, v.K, v.T)); ye.push(v.N0 * Math.pow(2, t / v.T)); }
+    const Ts = [], A = []; for (let T = 10; T <= 60; T += 2) { Ts.push(T); A.push(t90(v.N0, v.K, T)); }
+    return {
+      res: { N, E, a90, wait, ok: N >= 0.9 * v.K - 1e-6 && wait <= 30 },
+      cards: [
+        { l: '꺼낼 때 찬 비율 N ÷ K (0.9 이상)', v: (N / v.K).toFixed(3), good: N >= 0.9 * v.K - 1e-6 },
+        { l: '90% 뒤 기다린 시간 (30분 이하)', v: wait < 0 ? '아직' : wait.toFixed(0) + '분', good: wait >= 0 && wait <= 30 },
+        { l: '두 배씩 식의 예측 ÷ 실제', v: (E / N).toFixed(1) + '배', good: E / N < 1.5 },
+        { l: '90%가 되는 시각', v: a90.toFixed(0) + '분', good: a90 <= 600 },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ye }, { c: '#2f7fb8', y: yl }], xmin: 0, xmax: 600, ymin: 0, ymax: v.K * 1.3, vlines: [{ x: Math.min(600, a90), c: '#2e9d6a', t: '90%' }],
+        bands: [[a90, a90 + 30]], marks: [{ x: v.th, y: N, c: '#e2577f', t: '꺼냄' }], xlabel: '시간 (분)', ylabel: '봇 수 (파랑 실제, 주황 두 배씩 식)' }),
+      g1c: '구조: 접시 속 봇 수. 초록 띠가 꺼내기 좋은 30분입니다.',
+      g2: chart({ xs: Ts, series: [{ c: '#2e9d6a', y: A }], xmin: 10, xmax: 60, ymin: 0, ymax: Math.max(...A) * 1.1, marks: [{ x: v.T, y: a90, c: '#e2577f', t: '내 선택' }], xlabel: '복제 간격 (분)', ylabel: '90%가 되는 시각 (분)' }),
+      g2c: `성과: 복제 간격에 따라 90%가 되는 시각. 식: (간격 ÷ ln2) × ln(9 × (K ÷ 처음 수 − 1)) = ${a90.toFixed(0)}분.`,
+      talk: [
+        ['doctor', wait < 0 ? `아직 ${(-wait).toFixed(0)}분 일러요. 지금은 ${(100 * N / v.K).toFixed(0)}%만 찼습니다.` : wait <= 30 ? `딱 좋은 때예요. 90%가 된 지 ${wait.toFixed(0)}분 뒤에 꺼냈습니다.` : `90%가 된 지 ${wait.toFixed(0)}분이나 지났어요. 접시는 이미 거의 멈춰 있었습니다.`],
+        ['haru', `보고합니다. ${v.th}분에 실제 ${N.toFixed(0)}마리, 두 배씩 식으로는 ${E >= 1e6 ? E.toExponential(1) : E.toFixed(0)}마리입니다.`],
+        ['fly', E / N >= 10 ? '봐, 두 배씩 식은 접시보다 열 배나 많은 봇을 예측했어. 접시가 터지겠다!' : '두 배씩 식만 믿고 시간을 계산하면 안 되나? 꺼낼 시각을 늦춰 두 식을 비교해 봐.'],
+        ['bot', v.T <= 15 ? '복제를 빠르게 하면 무조건 이득입니다!' : '오래 기다릴수록 봇이 많아지니 안전합니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '꺼낼 때 맞추기', s: '찬 비율 0.9 이상, 90%가 된 뒤 30분 안', check: (v, r, st) => { const ok = r.ok; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '함정 관찰: 두 배씩 식은 접시를 모른다', s: '꺼낼 시각을 늦춰 두 배씩 식의 예측이 실제의 10배 이상이 되는 것 보기', check: (v, r) => r.E / r.N >= 10 },
+    { t: '조건이 바뀌어도: 큰 접시에서도 맞추기', s: '접시 크기 K를 처음 맞출 때의 1.5배 이상으로 바꾸고 다시 맞추기 (90% 시각이 얼마나 늦어지는지 보세요)',
+      check: (v, r, st) => !!st.m1 && v.K >= st.m1.K * 1.5 - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 번짐 관찰실 (4·7장) ────────────────────────────
+function simRing(R, D, r, dt, tmax = 80) {
+  const S = 2 * R + 9, c = R + 4; let u = new Float64Array(S * S), n = new Float64Array(S * S);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) u[(c + i) * S + c + j] = 1;
+  let t = 0, arrive = null, blow = false; const trace = [];
+  while (t < tmax - 1e-9) {
+    for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) { const k = i * S + j, x = u[k];
+      const lap = (i > 0 ? u[k - S] : x) + (i < S - 1 ? u[k + S] : x) + (j > 0 ? u[k - 1] : x) + (j < S - 1 ? u[k + 1] : x) - 4 * x;
+      n[k] = x + dt * (D * lap + r * x * (1 - x)); }
+    [u, n] = [n, u]; t += dt;
+    if (!isFinite(u[c * S + c]) || Math.abs(u[c * S + c]) > 2 || u[c * S + c] < -0.5) { blow = true; break; }
+    let k = 0; while (k < R && u[c * S + c + k] >= 0.5) k++;
+    if (trace.length === 0 || t - trace[trace.length - 1][0] >= 1) trace.push([t, k]);
+    if (arrive === null && k >= R) { arrive = t; break; }
+  }
+  const row = []; for (let k = 0; k <= R + 3; k++) row.push(u[c * S + c + k]);
+  return { arrive, blow, trace, row, t };
+}
+const SPREAD = {
+  id: 'spread', title: '③ 번짐 관찰실', learn: [['../ch04.html', '4장 무작위 걸음'], ['../ch07.html', '7장 반응-확산']],
+  situation: '과학관이 접시 가운데에서 봇이 둥글게 번져 나가는 모습을 타임랩스 영상으로 전시하려 합니다. 카메라는 30시간에서 40시간 사이만 찍을 수 있어서, 고리가 그 사이에 접시 가장자리에 닿아야 합니다. 계산이 터지지 않게 하면서 복제 빠르기와 계산 간격을 정해 주세요.',
+  env: [{ k: 'R', label: '접시 반지름 (칸)', min: 20, max: 60, step: 1, v: 40, d: 0 },
+        { k: 'D', label: '떠도는 세기 D (봇 종류마다 다름)', min: 0.2, max: 2, step: 0.05, v: 1 }],
+  dec: [{ k: 'r', label: '복제 빠르기 r', min: 0.05, max: 1.5, step: 0.01, v: 1 },
+        { k: 'dt', label: '계산 간격 dt', min: 0.05, max: 0.4, step: 0.01, v: 0.2 }],
+  compute(v) {
+    const s = simRing(v.R, v.D, v.r, v.dt), th = 2 * Math.sqrt(v.r * v.D), lim = 1 / (4 * v.D);
+    const meas = s.arrive ? v.R / s.arrive : null, ok = !s.blow && s.arrive !== null && s.arrive >= 30 && s.arrive <= 40;
+    const rs = [], at = []; for (let k = 0; k <= 8; k++) { const rr = 0.05 + 1.45 * k / 8; rs.push(rr); const q = simRing(v.R, v.D, rr, Math.min(v.dt, lim * 0.9), 80); at.push(q.arrive ?? 80); }
+    const xs = s.row.map((_, k) => k);
+    return {
+      res: { ...s, th, lim, ok },
+      cards: [
+        { l: '가장자리 도착 시각 (30~40시간)', v: s.blow ? '터짐' : s.arrive ? s.arrive.toFixed(1) + '시간' : '80시간 넘음', good: ok },
+        { l: '이론 속도 2√(rD)', v: th.toFixed(2), good: true },
+        { l: '실제 속도 (반지름 ÷ 도착 시각)', v: meas ? meas.toFixed(2) : '—', good: !!meas },
+        { l: `안정 조건 dt ≤ 1 ÷ (4D) = ${lim.toFixed(3)}`, v: v.dt.toFixed(2), good: v.dt <= lim + 1e-9 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2e9d6a', y: s.row.map(x => Math.max(-0.5, Math.min(1.5, x))) }], xmin: 0, xmax: v.R + 3, ymin: -0.5, ymax: 1.5, zero: true, vlines: [{ x: v.R, c: '#e2577f', t: '가장자리' }], xlabel: '가운데에서 거리 (칸)', ylabel: s.blow ? '찬 정도 — 계산이 터진 순간' : '찬 정도 (끝난 순간)' }),
+      g1c: '구조: 가운데부터 바깥까지 찬 정도. 0과 1 사이를 벗어나면 계산이 터진 것입니다.',
+      g2: chart({ xs: rs, series: [{ c: '#2f7fb8', y: at }], xmin: 0.05, xmax: 1.5, ymin: 0, ymax: 80, bands: [], marks: [{ x: v.r, y: s.arrive ?? 80, c: '#e2577f', t: '내 선택' }], vlines: [], xlabel: '복제 빠르기 r', ylabel: '도착 시각 (시간, 안정한 dt로 계산)' }),
+      g2c: `성과: 복제 빠르기에 따른 도착 시각(30~40시간이 목표). 이론으로는 반지름 ÷ 2√(rD) = ${(v.R / th).toFixed(1)}시간이지만, 칸 간격 1인 계산은 이보다 조금 늦습니다.`,
+      talk: [
+        ['doctor', s.blow ? `계산이 터졌어요. dt ${v.dt.toFixed(2)}가 1 ÷ (4D) = ${lim.toFixed(3)}보다 큽니다.` : ok ? `도착 ${s.arrive.toFixed(1)}시간, 카메라 시간 안이에요.` : s.arrive && s.arrive < 30 ? `${s.arrive.toFixed(1)}시간에 벌써 닿았어요. 복제를 늦춰 보세요.` : `40시간 안에 닿지 못해요. 속도는 √(r × D)에 비례합니다.`],
+        ['moa', `보고합니다. 이론 속도 ${th.toFixed(2)}, 실제 ${meas ? meas.toFixed(2) : '측정 못 함'}${meas ? ` (이론의 ${(100 * meas / th).toFixed(0)}%)` : ''}입니다.`],
+        ['fly', v.dt > lim ? '봐, 칸마다 숫자가 1을 훌쩍 넘었다가 음수가 됐어. 이건 봇이 아니라 계산 오류야.' : 'dt를 키우면 계산이 빨라지잖아. 끝까지 올려 보는 게 어때?'],
+        ['bot', v.r >= 1.2 ? '빨리 복제할수록 영상이 화끈합니다!' : '이론 속도로 계산하면 끝! 실제로 돌려 볼 필요 없습니다!'],
+      ],
+    };
+  },
+  missions: [
+    { t: '카메라 시간에 맞추기', s: '계산이 터지지 않고, 30~40시간 사이에 가장자리 도착', check: (v, r, st) => { const ok = r.ok && v.dt <= r.lim + 1e-9; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '함정 관찰: dt가 크면 계산이 터진다', s: 'dt를 1 ÷ (4D)보다 크게 해서 "터짐"을 직접 보기', check: (v, r) => r.blow && v.dt > r.lim },
+    { t: '조건이 바뀌어도: 더 잘 떠도는 봇', s: '떠도는 세기 D를 처음 맞출 때의 2배 이상으로 바꾸고, dt도 안정 조건에 맞춰 다시 30~40시간 맞추기',
+      check: (v, r, st) => !!st.m1 && v.D >= st.m1.D * 2 - 1e-9 && r.ok && v.dt <= r.lim + 1e-9 },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { shell: SHELL, culture: CULTURE, spread: SPREAD };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || SHELL;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>환경 조건 (초록)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>내 결정 (파랑)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">미션</h2><ul class="missions" id="ms"></ul>
+  <p class="back">배운 곳 다시 보기: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>값을 직접 움직이면 판정이 시작됩니다.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'shell'); const S = SCENES[id] || SHELL, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

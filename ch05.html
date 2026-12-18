@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5장 두 배, 두 배, 또 두 배 — 지수 증가 · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="봇 한 마리가 20분마다 자기를 하나씩 복제하면, 시간이 지나며 수가 어떻게 늘어나는지 계산합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5장 두 배, 두 배, 또 두 배 — 지수 증가">
+<meta property="og:description" content="봇 한 마리가 20분마다 자기를 하나씩 복제하면, 시간이 지나며 수가 어떻게 늘어나는지 계산합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "두 배, 두 배, 또 두 배 — 지수 증가", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["지수 증가", "배가 시간", "로그"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch05.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 정이십면체</a><a href="ch02.html">2 측지 분할</a><a href="ch03.html">3 황금각 나선</a><a href="ch04.html">4 무작위 걸음</a><a href="ch05.html" class=on>5 두 배씩</a><a href="ch06.html">6 로지스틱</a><a href="ch07.html">7 반응-확산</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">바이러스 수학 연구실 · 5장</div>
+<h1>두 배, 두 배, 또 두 배 — 지수 증가</h1>
+<figure class="hero"><div class="todo" role="img" aria-label="그림 준비 중: 실험대 위 접시 다섯 개에 바이러스 봇이 1, 2, 4, 8마리, 그리고 가득. 하루가 마지막 접시를 보고 깜짝 놀란다.">그림 준비 중</div><figcaption>실험대 위 접시 다섯 개에 바이러스 봇이 1, 2, 4, 8마리, 그리고 가득. 하루가 마지막 접시를 보고 깜짝 놀란다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 봇 한 마리가 20분마다 자기를 하나씩 복제하면, 시간이 지나며 수가 어떻게 늘어나는지 계산합니다.</li><li><b>왜 중요한가:</b> 처음 한 시간은 8마리뿐이라 별일 없어 보이지만, 세 시간이면 512마리가 됩니다. 사람의 감은 이런 증가를 크게 얕잡아 봅니다.</li><li><b>현장에서는:</b> 복리 이자, 세포 배양, 입소문, 컴퓨터 속 파일 복제 등 &#x27;지금 있는 만큼에 비례해 늘어나는&#x27; 모든 것에 쓰입니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 정이십면체</span><i>→</i><span class="">2 측지 분할</span><i>→</i><span class="">3 황금각 나선</span><i>→</i><span class="">4 무작위 걸음</span><i>→</i><span class="on">5 두 배씩</span><i>→</i><span class="">6 로지스틱</span><i>→</i><span class="">7 반응-확산</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 봇 한 마리가 20분마다 두 배가 되면 3시간 뒤엔 몇 마리일까요?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>3시간이면 180분… 20분에 1마리씩 늘면 10마리쯤이요?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>&#x27;1마리씩 더하기&#x27;가 아니라 &#x27;두 배씩 곱하기&#x27;입니다. 답은 512마리예요. 오늘은 그 차이를 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 봇은 한 마리가 두 마리로, 두 마리가 네 마리로 늘어납니다. 몇 분 뒤 몇 마리인지 알아야 접시 크기를 정할 수 있습니다.</p>
+      <p><b>앞 방법의 한계</b> — &#x27;20분마다 몇 마리씩 더한다&#x27;는 덧셈 계산은 처음 몇 번만 맞고 금세 크게 틀립니다. 늘어나는 수 자체가 점점 커지기 때문입니다.</p>
+      <p><b>해법</b> — 복제 간격마다 수에 2를 곱합니다. t분 뒤 수 = 처음 수 × 2^(t ÷ 복제 간격). 두 배 횟수를 거꾸로 구할 때는 log₂를 씁니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 종이를 반으로 접을 때마다 두께가 두 배가 되는 것과 같습니다. 열 번 접으면 1,024겹입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 2^(t ÷ 20)에서 지수에 분수가 들어가면 어떻게 계산해요? 그리고 log는 왜 나와요?</div></div>
+      <p class="school">학교 수학으로 보면: 지수 법칙, 로그(지수를 거꾸로 구하기), 자연상수 e</p>
+      <div class="formula">N(t) = N₀ × 2^(t ÷ T)<br>두 배 횟수 = log₂(목표 ÷ N₀)<br>같은 식: N(t) = N₀ × e^(r·t),  r = ln 2 ÷ T</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>N₀</b></td><td>처음 수 (여기서는 1마리)</td></tr><tr><td><b>T</b></td><td>복제 간격 = 두 배가 되는 시간 (20분)</td></tr><tr><td><b>t ÷ T</b></td><td>그동안 두 배가 된 횟수</td></tr><tr><td><b>log₂</b></td><td>2를 몇 번 곱해야 그 수가 되는지</td></tr><tr><td><b>r = ln 2 ÷ T</b></td><td>1분마다 늘어나는 비율(성장률). 엔진의 Colony.rate</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>60분 뒤: 60 ÷ 20 = 3번 → 2³ = <b>8</b>마리</li><li>180분 뒤: 180 ÷ 20 = 9번 → 2⁹ = <b>512</b>마리</li><li>200분 뒤: 10번 → 2¹⁰ = <b>1,024</b>마리</li><li>100만 마리까지: log₂(1,000,000) = 19.93번 × 20분 = <b>399분</b> (약 6.6시간)</li><li>r = 0.693 ÷ 20 = <b>0.0347</b>/분, e^(0.0347 × 180) = 512 — 같은 답</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 3시간에 512마리인데 6.6시간이면 100만 마리…. 시간은 두 배 조금 넘는데 수는 2,000배가 되네요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="20분마다 두 배가 되는 막대 1, 2, 4, 8, 16, 32">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="250" x2="820" y2="250" stroke="#c9d3dd"/>
+<g fill="#2e9d6a">
+<rect x="90" y="244" width="70" height="6"/><rect x="210" y="238" width="70" height="12"/><rect x="330" y="226" width="70" height="24"/>
+<rect x="450" y="202" width="70" height="48"/><rect x="570" y="154" width="70" height="96"/><rect x="690" y="58" width="70" height="192"/>
+</g>
+<g text-anchor="middle" font-size="15" fill="#1b2430">
+<text x="125" y="234">1</text><text x="245" y="228">2</text><text x="365" y="216">4</text><text x="485" y="192">8</text><text x="605" y="144">16</text><text x="725" y="48">32</text>
+</g>
+<g text-anchor="middle" font-size="14" fill="#5b6878">
+<text x="125" y="272">0분</text><text x="245" y="272">20분</text><text x="365" y="272">40분</text><text x="485" y="272">60분</text><text x="605" y="272">80분</text><text x="725" y="272">100분</text>
+</g>
+<text x="90" y="40" font-size="15" fill="#1b2430">× 2, × 2, × 2 … 늘어나는 양 자체가 매번 두 배</text>
+</svg><figcaption>20분마다 두 배. 처음 60분 동안 늘어난 수는 7마리뿐인데, 80분에서 100분 사이에만 16마리가 늘어납니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>복제 간격을 20분으로 두고, 180분에서 몇 마리인지 읽어 보세요. 그다음 &#x27;로그 눈금&#x27;을 켜 보세요.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>그래프가 한참 바닥에 붙어 있으니 별로 안 늘어나는 겁니다! 걱정 없습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>바닥에 붙어 있다가 갑자기 벽처럼 솟는데? 로그 눈금을 켜니까 처음부터 끝까지 곧은 직선이야.</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>로그 눈금에서는 같은 시간마다 같은 칸씩 올라가요. 두 배가 꾸준히 일어나고 있었던 거예요.</div></div></div>
+  <div id="anim" data-hint="복제 간격을 10분으로 반만 줄여 보세요. 180분 뒤 수가 2배가 아니라 512배가 됩니다." data-alt="두 배, 두 배, 또 두 배 — 지수 증가 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?td=1&logistic=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>원금 100만 원을 연 7%로 굴리면 약 10년마다 두 배가 됩니다(72 ÷ 7 ≈ 10, &#x27;72의 법칙&#x27;). 처음 10년은 100만 원이 늘지만, 30년째 10년 동안에는 400만 원이 늘어납니다.</p></div><div><h3>현장에서는</h3><p>세포 배양실은 세포가 두 배가 되는 시간을 재서 언제 배양 접시를 나눌지 정합니다. 데이터 센터는 저장 공간이 몇 달마다 두 배가 되는지로 장비 구매 시점을 계획합니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 모든 봇이 똑같은 간격으로 쉬지 않고 복제한다고 봤습니다. 엔진 속 봇은 확률로 복제해서 실제 수가 식보다 조금씩 오르내립니다. 그리고 무엇보다, 접시는 무한히 크지 않습니다. 그 한계는 다음 장에서 다룹니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch05_doubling.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>N0 * 2 ** (t / TD)</code></td><td>처음 수 × 2^(두 배 횟수)</td></tr><tr><td><code>math.log2(1_000_000)</code></td><td>2를 몇 번 곱해야 100만이 되는지</td></tr><tr><td><code>math.log(2) / TD</code></td><td>성장률 r = ln 2 ÷ 복제 간격</td></tr></table>
+    <pre class="code"><code># 5장 두 배씩 — 20분마다 두 배가 되는 봇 수 N(t) = N0 × 2^(t / 20)
+# 실행: python ch05_doubling.py  →  ch05_doubling.png
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+N0, TD = 1, 20                                     # 처음 1마리, 복제 간격 20분
+
+def N(t):
+    return N0 * 2 ** (t / TD)
+
+for t in (20, 60, 180, 200):
+    print(f&quot;{t}분 뒤: 2^({t}/20) = {N(t):,.0f}마리&quot;)
+need = math.log2(1_000_000)
+print(&quot;100만 마리까지 두 배 횟수 log2(1,000,000) =&quot;, round(need, 2), &quot;→&quot;, round(need * TD), &quot;분 =&quot;, round(need * TD / 60, 1), &quot;시간&quot;)
+r = math.log(2) / TD
+print(&quot;성장률 r = ln2 ÷ 20 =&quot;, round(r, 4), &quot;/분  →  e^(r × 180) =&quot;, round(math.exp(r * 180)))
+
+t = np.linspace(0, 200, 400)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.plot(t, N(t), color=&quot;#2f7fb8&quot;); a1.set_title(&quot;Ordinary scale: flat, then explodes&quot;); a1.set_xlabel(&quot;Minutes&quot;); a1.grid(alpha=.3)
+a2.semilogy(t, N(t), color=&quot;#e2577f&quot;); a2.set_title(&quot;Log scale: a straight line&quot;); a2.set_xlabel(&quot;Minutes&quot;); a2.grid(alpha=.3, which=&quot;both&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_doubling.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">20분 뒤: 2^(20/20) = 2마리
+60분 뒤: 2^(60/20) = 8마리
+180분 뒤: 2^(180/20) = 512마리
+200분 뒤: 2^(200/20) = 1,024마리
+100만 마리까지 두 배 횟수 log2(1,000,000) = 19.93 → 399 분 = 6.6 시간
+성장률 r = ln2 ÷ 20 = 0.0347 /분  →  e^(r × 180) = 512</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch05_doubling.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch05_doubling.webp" alt="두 배, 두 배, 또 두 배 — 지수 증가 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch05_doubling.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 20분마다 두 배가 되는 수를 계산하는 코드를 써 줘.
+- 처음 1마리, 복제 간격 20분. N(t) = 2^(t / 20).
+- t = 20, 60, 180, 200분일 때 수를 정수로(천 단위 쉼표) 출력한다.
+- 100만 마리가 되려면 두 배를 몇 번(log2, 소수 둘째 자리) 해야 하는지와 그때까지 걸리는 분, 시간을 출력한다.
+- 성장률 r = ln2 / 20을 소수 넷째 자리까지, e^(r × 180)을 정수로 출력한다.
+- 0~200분을 보통 눈금과 로그 눈금 그래프로 나란히 그린다. 그래프 글자는 영어로 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>2^(t/20) 대신 2 × (t/20)처럼 곱셈으로 쓰는지 — 180분에 18마리가 나오면 지수를 빼먹은 것입니다.</li><li>성장률을 ln 2 ÷ 20이 아니라 1 ÷ 20 = 0.05로 쓰는지 — e^(0.05 × 180) = 8,103으로 크게 틀립니다.</li><li>정수 나눗셈(t // 20)을 써서 두 배 사이의 값이 계단처럼 끊기는지 — 그래프가 매끄러운지 보세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 200 ÷ 20 = 10번 두 배, 2¹⁰ = 1,024마리입니다." data-wrong="먼저 두 배가 몇 번 일어나는지(200 ÷ 20) 구하고, 2를 그만큼 곱해 보세요."><b>질문 1. 복제 간격이 20분일 때, 200분 뒤에는 몇 마리일까요? (처음 1마리)</b><div class="opts"><button class="opt" data-ok="0">200마리</button><button class="opt" data-ok="1">1,024마리</button><button class="opt" data-ok="0">10마리</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2⁹ = 512에서 2¹⁸ = 262,144로, 512배가 됩니다." data-wrong="180 ÷ 10 = 18번 두 배와 180 ÷ 20 = 9번 두 배를 비교해 보세요."><b>질문 2. 복제 간격을 20분에서 10분으로 줄이면, 180분 뒤 수는 몇 배가 될까요?</b><div class="opts"><button class="opt" data-ok="0">2배</button><button class="opt" data-ok="1">512배</button><button class="opt" data-ok="0">18배</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 같은 시간마다 같은 배수로 늘어나니, 로그 눈금에서는 같은 칸씩 올라가는 직선입니다." data-wrong="5장 실험에서 &#x27;로그 눈금&#x27;을 켜 보세요."><b>질문 3. 로그 눈금 그래프에서 지수 증가는 어떻게 보일까요?</b><div class="opts"><button class="opt" data-ok="1">곧은 직선</button><button class="opt" data-ok="0">S자 곡선</button><button class="opt" data-ok="0">수평선</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>두 배씩 늘어나는 수는 처음엔 느리고 나중엔 폭발합니다. 하지만 접시에는 자리가 한정되어 있죠. 다음 장에서는 자리가 차면 복제가 느려지는 규칙을 더합니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 앞 장</small>4장 무작위 걸음</a><a class="next" href="ch06.html"><small>다음 장 →</small>6장 로지스틱</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>지수 증가</dt><dd>같은 시간마다 같은 비율로 곱해져 늘어나는 변화. N = N₀ × 2^(t/T)</dd><dt>배가 시간</dt><dd>수가 두 배가 되는 데 걸리는 시간 T</dd><dt>로그</dt><dd>지수를 거꾸로 구하는 계산. log₂(1,024) = 10</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 실제 병원체가 아닌 가상의 봇입니다</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

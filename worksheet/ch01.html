@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>활동지 1장 · 바이러스 수학 연구실</title><link rel="icon" href="../img/favicon.svg">
+<style>
+ body { font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif; color:#1b2430; max-width:760px; margin:24px auto; padding:0 18px; line-height:1.7; }
+ h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:22px 0 8px; border-bottom:1px solid #d7dee6; padding-bottom:4px; }
+ .meta { color:#5b6878; font-size:13px; } .name { display:flex; gap:24px; margin:12px 0; font-size:14px; } .name span { flex:1; border-bottom:1px solid #9aa8b6; }
+ table { width:100%; border-collapse:collapse; font-size:14px; } td, th { border:1px solid #c9d3dd; padding:8px; vertical-align:top; height:34px; } th { background:#f3f6f9; text-align:left; }
+ .blank { border-bottom:1px dashed #9aa8b6; min-height:44px; color:#5b6878; font-size:13px; } .formula { font-family:ui-monospace,monospace; background:#fffaf2; border:1px dashed #e7cfa6; padding:8px 10px; border-radius:6px; }
+ .no-print { margin:10px 0; } .teacher { break-before:page; page-break-before:always; }
+ @media print { .no-print { display:none; } body { margin:0 auto; } }
+</style></head><body>
+<div class="no-print"><button onclick="print()">인쇄하기</button> · <a href="../ch01.html">1장 해설로</a></div>
+<div class="meta">바이러스 수학 연구실 · 활동지</div>
+<h1>1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비</h1>
+<div class="name"><span>이름: </span><span>날짜: </span></div>
+<p><b>오늘의 목표</b> — 바이러스 봇의 껍질 뼈대인 정이십면체(삼각형 20개로 된 공)를 숫자 세 개로 만듭니다.</p>
+<h2>1. 식을 말로 풀기</h2>
+<div class="formula">φ = (1 + √5) ÷ 2 = 1.618<br>꼭짓점: (0, ±1, ±φ), (±1, ±φ, 0), (±φ, 0, ±1)  → 12개<br>꼭짓점 − 모서리 + 면 = 2</div>
+<p class="blank">이 식이 하는 일을 한 문장으로: </p>
+<h2>2. 실험 기록 (해설 페이지 ④ 또는 놀이터에서)</h2>
+<table><tr><th style="width:34%">바꾼 것</th><th>보인 것</th><th style="width:30%">왜 그럴까?</th></tr><tr><td>짚어 볼 꼭짓점을 1에서 12까지</td><td></td><td></td></tr><tr><td>&#x27;황금 직사각형 3장 보기&#x27; 켜기</td><td></td><td></td></tr><tr><td>&#x27;면 칠하기&#x27; 끄고 분홍 꼭짓점의 선 세기</td><td></td><td></td></tr></table>
+<h2>3. 확인 질문</h2><ol><li><p>정이십면체의 모서리는 몇 개일까요? (면 20장, 면마다 변 3개)</p><ol type="a"><li>60개</li><li>30개</li><li>20개</li></ol><p class="blank">내 답과 이유: </p></li><li><p>정이십면체의 한 꼭짓점에는 정삼각형 몇 장이 모일까요?</p><ol type="a"><li>3장</li><li>5장</li><li>6장</li></ol><p class="blank">내 답과 이유: </p></li><li><p>꼭짓점 (0, 1, φ)를 반지름 1로 줄이면 z 좌표는? (거리 1.902)</p><ol type="a"><li>1.618</li><li>0.851</li><li>0.526</li></ol><p class="blank">내 답과 이유: </p></li></ol>
+<h2>4. AI 결과 확인 (해설 페이지 ⑦의 프롬프트)</h2>
+<table><tr><th style="width:30%">쓴 AI와 날짜</th><th>기준값 일치 (check_ai.py)</th><th>빼먹은 것·틀린 것</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<div class="teacher"><h2>교사용 답</h2><ol><li>30개 — 맞아요. 20 × 3 = 60인데, 모서리 하나를 두 면이 나눠 쓰니 60 ÷ 2 = 30개입니다.</li><li>5장 — 맞아요. 다섯 장이 모입니다. 여섯 장이면 각이 360°가 되어 평평해집니다(60° × 6).</li><li>0.851 — 맞아요. 1.618 ÷ 1.902 = 0.851입니다.</li></ol><p class="meta">숫자는 저장소의 python/ch01_icosahedron.py 실행 결과와 같습니다. 글 · 안상선 ((주)M-Robo 대표)</p></div>
+</body></html>

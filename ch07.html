@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7장 둥글게 번지는 고리 — 반응-확산과 속도 2√(rD) · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="4장의 떠돌기와 6장의 복제를 합쳐, 접시 가운데서 시작한 봇 무리가 일정한 속도로 넓어지는 고리를 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="7장 둥글게 번지는 고리 — 반응-확산과 속도 2√(rD)">
+<meta property="og:description" content="4장의 떠돌기와 6장의 복제를 합쳐, 접시 가운데서 시작한 봇 무리가 일정한 속도로 넓어지는 고리를 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "둥글게 번지는 고리 — 반응-확산과 속도 2√(rD)", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["반응-확산", "피셔-KPP 식", "안정 조건"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch07.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 정이십면체</a><a href="ch02.html">2 측지 분할</a><a href="ch03.html">3 황금각 나선</a><a href="ch04.html">4 무작위 걸음</a><a href="ch05.html">5 두 배씩</a><a href="ch06.html">6 로지스틱</a><a href="ch07.html" class=on>7 반응-확산</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">바이러스 수학 연구실 · 7장</div>
+<h1>둥글게 번지는 고리 — 반응-확산과 속도 2√(rD)</h1>
+<figure class="hero"><div class="todo" role="img" aria-label="그림 준비 중: 커다란 실험 접시에서 바이러스 봇이 가운데에서 바깥으로 둥근 고리 모양으로 번져 나간다. 박사가 자로 고리의 반지름을 잰다.">그림 준비 중</div><figcaption>커다란 실험 접시에서 바이러스 봇이 가운데에서 바깥으로 둥근 고리 모양으로 번져 나간다. 박사가 자로 고리의 반지름을 잰다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 4장의 떠돌기와 6장의 복제를 합쳐, 접시 가운데서 시작한 봇 무리가 일정한 속도로 넓어지는 고리를 만듭니다.</li><li><b>왜 중요한가:</b> 떠돌기만 하면 √시간만큼 느려지며 옅어지고, 복제만 하면 제자리에서 쌓입니다. 둘이 합쳐져야 &#x27;일정한 속도&#x27;로 번집니다.</li><li><b>현장에서는:</b> 한천 배지 위 세균 군집, 숲속 식물의 확산, 새 유전자가 퍼지는 모형이 같은 식을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 정이십면체</span><i>→</i><span class="">2 측지 분할</span><i>→</i><span class="">3 황금각 나선</span><i>→</i><span class="">4 무작위 걸음</span><i>→</i><span class="">5 두 배씩</span><i>→</i><span class="">6 로지스틱</span><i>→</i><span class="on">7 반응-확산</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>박사인 저도 처음엔 헷갈렸던 질문입니다. 떠도는 봇은 √t만큼 퍼진다고 했죠. 그런데 복제까지 하면 고리는 몇 배 빨라질까요?</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>복제가 두 배씩이니까… 고리도 점점 빨라지지 않을까요?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>놀랍게도 고리는 빨라지지도 느려지지도 않고, 일정한 속도 2√(rD)로 넓어집니다. 오늘은 그 이유를 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 봇 수백 마리를 하나하나 계산하면 무리 전체가 어떤 모양으로 번지는지 한눈에 보기 어렵고, 계산도 무거워집니다.</p>
+      <p><b>앞 방법의 한계</b> — 5·6장처럼 접시 전체의 봇 수 하나만 세면, 어디가 붐비고 어디가 비었는지(고리 모양)를 알 수 없습니다.</p>
+      <p><b>해법</b> — 접시를 바둑판 칸으로 나누고, 칸마다 &#x27;얼마나 찼나&#x27; u(0~1)를 둡니다. 매 순간 ① 이웃 칸과 고르게 나누고(떠돌기) ② 칸 안에서 로지스틱으로 늘립니다(복제).</p>
+      <div class="easy"><b>쉽게 말하면</b> 가장자리의 봇이 빈 칸으로 조금 떠돌아 나가면, 그 칸에서 빠르게 복제해 칸을 채웁니다. 이 &#x27;나가서 채우기&#x27;가 되풀이되며 고리가 일정한 속도로 밀려 나갑니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> &#x27;이웃 합 − 4u&#x27;는 왜 4를 빼요? 그리고 dt를 크게 하면 안 되는 이유가 뭐예요?</div></div>
+      <p class="school">학교 수학으로 보면: 평균과 차이, 6장의 로지스틱 식, 제곱근</p>
+      <div class="formula">u ← u + dt × ( D × (네 이웃의 합 − 4u) + r × u × (1 − u) )<br>고리 속도 c = 2 × √(r × D)<br>안정 조건: dt ≤ 1 ÷ (4D)</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>u</b></td><td>칸이 찬 정도. 0은 빈 칸, 1은 가득</td></tr><tr><td><b>네 이웃의 합 − 4u</b></td><td>이웃 평균보다 내가 적으면 +, 많으면 −. 높은 데서 낮은 데로 흘러가게 함 (떠돌기)</td></tr><tr><td><b>r × u × (1 − u)</b></td><td>6장의 로지스틱 복제 (K = 1로 맞춤)</td></tr><tr><td><b>dt</b></td><td>한 번에 넘기는 시간. 너무 크면 한 번에 너무 많이 흘려 보내 값이 터짐</td></tr><tr><td><b>2√(rD)</b></td><td>고리가 넓어지는 속도. 복제가 빠를수록, 떠돌기가 셀수록 빠름</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>r = 1, D = 1이면 이론 속도 = 2 × √(1 × 1) = <b>2</b> 칸/시간</li><li>실제 계산(칸 간격 1): 시각 20에 반지름 30칸, 40에 64칸 → (64 − 30) ÷ 20 = <b>1.7</b></li><li>칸을 잘게 나누면 1.70 → 1.90 → <b>1.94</b>로 이론값 2에 다가감 (1D 직선 계산)</li><li>D = 1이면 안정 조건 dt ≤ 1 ÷ 4 = <b>0.25</b></li><li>dt = 0.3으로 6시간 계산하면 값이 <b>97</b>까지 치솟음 — 0과 1 사이여야 하는데 터진 것</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> 빼는 4는 &#x27;내 몫을 네 이웃에게 나눠 주는 양&#x27;이었군요. dt가 크면 가진 것보다 더 많이 나눠 줘서 음수가 생기고, 그게 커지면서 터지는 거고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="가운데부터 거리에 따른 찬 정도. 뒤쪽은 가득 차 있고 앞쪽 경계가 오른쪽으로 일정한 속도로 이동한다">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="250" x2="820" y2="250" stroke="#c9d3dd"/><line x1="60" y1="60" x2="60" y2="250" stroke="#c9d3dd"/>
+<text x="40" y="66" text-anchor="end" font-size="14" fill="#5b6878">1</text><text x="40" y="254" text-anchor="end" font-size="14" fill="#5b6878">0</text>
+<path d="M60 62 L300 62 C360 62 380 248 440 249 L820 250" fill="none" stroke="#c9d3dd" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M60 62 L480 62 C540 62 560 248 620 249 L820 250" fill="none" stroke="#2e9d6a" stroke-width="3.5"/>
+<path d="M380 150 L540 150" stroke="#e2577f" stroke-width="2.5" marker-end="url(#ar7)"/>
+<defs><marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2577f"/></marker></defs>
+<text x="420" y="140" font-size="15" fill="#1b2430">속도 2√(rD)</text>
+<text x="120" y="50" font-size="14" fill="#5b6878">뒤: 가득 참 (u = 1)</text>
+<text x="640" y="236" font-size="14" fill="#5b6878">앞: 빈 칸 (u = 0)</text>
+<text x="300" y="282" font-size="14" fill="#5b6878">점선 = 조금 전,  초록 = 지금</text>
+<text x="770" y="275" text-anchor="end" font-size="14" fill="#5b6878">가운데에서 거리 →</text>
+</svg><figcaption>가운데에서 바깥으로 본 찬 정도. 모양은 그대로 둔 채 경계(고리)가 일정한 속도 2√(rD)로 바깥으로 밀려 나갑니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>D와 r을 1로 두고 고리 반지름 그래프를 보세요. 이제 dt를 0.3으로 올려 볼까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>dt를 크게 하면 한 번에 많이 계산하니 훨씬 빨리 끝납니다! 효율 최고!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>으악, 분홍 칸이 번쩍번쩍해! 찬 정도가 1을 넘고 음수가 되면서 접시가 깨졌어.</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>dt가 1 ÷ (4D) = 0.25를 넘으면 안 되는 거예요. D를 2로 올리면 기준이 0.125로 더 엄격해져요.</div></div></div>
+  <div id="anim" data-hint="r을 0으로 내리면(복제 없음) 고리가 퍼지지 않고 옅어지며, D를 0으로 내리면(떠돌기 없음) 가운데에만 머뭅니다." data-alt="둥글게 번지는 고리 — 반응-확산과 속도 2√(rD) 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?D=0.3&td=1.5">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch7.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch7.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="7장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>잔디밭에 클로버 한 포기가 자리 잡으면, 해마다 비슷한 폭만큼 둥글게 넓어집니다. 가장자리에서 퍼진 씨가 빈 땅에 자리 잡고, 그 자리가 다시 가장자리가 되기 때문입니다.</p></div><div><h3>현장에서는</h3><p>이 식은 1937년 피셔(Fisher)와 콜모고로프·페트로프스키·피스쿠노프(KPP)가 유리한 유전자가 퍼지는 속도를 설명하려고 연구했습니다. 생태학에서는 외래종이 퍼지는 속도, 미생물학에서는 배지 위 군집의 넓어짐을 같은 식으로 봅니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>이론 속도 2√(rD)는 칸이 아주 잘다고 볼 때의 값입니다. 칸 간격 1로 계산하면 1.7 정도로 느리게 나오고, 칸을 잘게 나눌수록 2에 다가갑니다. 또 여기서는 봇이 언제나 같은 세기로 떠돌고 복제한다고 봤습니다. 실제 생물은 먹이, 온도, 서로의 신호에 따라 움직임이 달라집니다.</p><p class="kicker" style="margin:6px 0 0">참고: Fisher, R. A. (1937) The wave of advance of advantageous genes, Annals of Eugenics 7, 355–369 · Kolmogorov, Petrovsky &amp; Piskunov (1937), Moscow Univ. Bull. Math. 1, 1–25</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch07_spread.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>np.roll(u, 1, 0) + … - 4 * u</code></td><td>네 이웃의 합 − 4u (떠돌기)</td></tr><tr><td><code>R * u * (1 - u)</code></td><td>칸 안에서 로지스틱 복제</td></tr><tr><td><code>u + dt * (D * lap + …)</code></td><td>dt만큼 시간을 넘기기</td></tr><tr><td><code>simulate(6, dt=0.3)</code></td><td>안정 조건을 어긴 비교 실험</td></tr></table>
+    <pre class="code"><code># 7장 반응-확산 — 떠돌기(이웃과 고르게 나누기) + 복제(로지스틱)로 둥글게 번지는 고리
+#   u ← u + dt × ( D × (네 이웃 합 − 4u) + r × u × (1 − u) )
+# 실행: python ch07_spread.py  →  ch07_spread.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+D, R, DT, SIZE = 1.0, 1.0, 0.2, 161               # 칸 간격 1, 접시 161 × 161칸
+
+def simulate(t_end, dt=DT):
+    u = np.zeros((SIZE, SIZE)); c = SIZE // 2
+    u[c - 1:c + 2, c - 1:c + 2] = 1.0              # 가운데 3×3칸에 봇을 놓고 시작
+    radius = []
+    for k in range(int(round(t_end / dt))):
+        lap = np.roll(u, 1, 0) + np.roll(u, -1, 0) + np.roll(u, 1, 1) + np.roll(u, -1, 1) - 4 * u
+        u = u + dt * (D * lap + R * u * (1 - u))
+        row = u[c, c:]
+        radius.append(int(np.argmax(row &lt; 0.5)) if row.min() &lt; 0.5 else SIZE // 2)   # 가운데 줄에서 0.5 아래로 떨어지는 칸
+    return u, np.array(radius)
+
+print(&quot;이론 고리 속도 2 × √(r × D) =&quot;, 2 * np.sqrt(R * D))
+u, rad = simulate(40)
+t20, t40 = int(20 / DT) - 1, int(40 / DT) - 1
+print(&quot;t=20 반지름&quot;, rad[t20], &quot;칸,  t=40 반지름&quot;, rad[t40], &quot;칸&quot;)
+print(&quot;측정 속도 =&quot;, round((rad[t40] - rad[t20]) / 20, 2), &quot;칸/시간&quot;)
+
+def speed_1d(dx):                                  # 칸을 더 잘게 나누면(1D 직선) 이론 속도 2에 가까워짐
+    dt = dx * dx / 5; u = np.zeros(int(100 / dx) + 1); u[:max(1, int(1 / dx))] = 1; rad = []
+    for k in range(int(round(50 / dt))):
+        lap = np.zeros_like(u); lap[1:-1] = u[2:] + u[:-2] - 2 * u[1:-1]; lap[0] = 2 * (u[1] - u[0])
+        u = u + dt * (D * lap / dx ** 2 + R * u * (1 - u)); rad.append(np.argmax(u &lt; 0.5) * dx)
+    return (rad[-1] - rad[int(round(30 / dt)) - 1]) / 20
+for dx in (1, 0.5, 0.25):
+    print(f&quot;칸 간격 {dx}: 측정 속도 {speed_1d(dx):.2f}&quot;)
+print(&quot;안정 조건: dt ≤ 1 ÷ (4D) =&quot;, 1 / (4 * D))
+bad, _ = simulate(6, dt=0.3)
+print(&quot;dt=0.3으로 6시간 뒤 가장 큰 값:&quot;, f&quot;{np.abs(bad).max():.1e}&quot;, &quot;(1을 넘으면 계산이 터진 것)&quot;)
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.imshow(u, cmap=&quot;magma&quot;, vmin=0, vmax=1); a1.set_title(&quot;t = 40: the edge (ring) keeps moving out&quot;); a1.axis(&quot;off&quot;)
+t = np.arange(1, len(rad) + 1) * DT
+a2.plot(t, rad, color=&quot;#2f7fb8&quot;, label=&quot;measured radius&quot;); a2.plot(t, 2 * t, &quot;--&quot;, color=&quot;#e0952f&quot;, label=&quot;slope 2 = 2*sqrt(rD)&quot;)
+a2.set_xlabel(&quot;Time&quot;); a2.set_title(&quot;Radius grows at a steady speed&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch07_spread.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">이론 고리 속도 2 × √(r × D) = 2.0
+t=20 반지름 30 칸,  t=40 반지름 64 칸
+측정 속도 = 1.7 칸/시간
+칸 간격 1: 측정 속도 1.70
+칸 간격 0.5: 측정 속도 1.90
+칸 간격 0.25: 측정 속도 1.94
+안정 조건: dt ≤ 1 ÷ (4D) = 0.25
+dt=0.3으로 6시간 뒤 가장 큰 값: 9.7e+01 (1을 넘으면 계산이 터진 것)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch07_spread.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch07_spread.webp" alt="둥글게 번지는 고리 — 반응-확산과 속도 2√(rD) 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch07_spread.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 2차원 반응-확산(피셔-KPP) 식을 계산하는 코드를 써 줘.
+- 161 × 161 격자, 칸 간격 1, D = 1, r = 1, dt = 0.2. 가운데 3 × 3칸을 1로, 나머지를 0으로 시작한다.
+- 매 단계 u ← u + dt × (D × (네 이웃 합 − 4u) + r × u × (1 − u)). 이웃은 np.roll로 구한다.
+- 가운데 줄에서 가운데부터 바깥으로 처음 u &lt; 0.5가 되는 칸까지의 거리를 반지름으로 기록한다.
+- 이론 속도 2√(rD), 시각 20과 40의 반지름, (반지름 차 ÷ 20) 측정 속도를 출력한다.
+- 1차원 직선에서 칸 간격 1, 0.5, 0.25로 측정 속도를 비교해 소수 둘째 자리까지 출력한다(dt = 칸 간격² ÷ 5).
+- 안정 조건 1 / (4D)와, dt = 0.3으로 6시간 계산했을 때 |u|의 최댓값을 출력한다.
+- 왼쪽에 t = 40의 u 그림, 오른쪽에 반지름과 기울기 2인 직선을 그린다. 그래프 글자는 영어로 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>안정 조건을 따지지 않고 dt를 크게 잡는지 — 값이 1을 넘거나 음수가 되면 계산이 터진 것입니다.</li><li>이웃 합에서 4u를 빼지 않거나 2u만 빼는지(1차원 식을 그대로 씀) — 그러면 봇이 저절로 늘어납니다.</li><li>격자 결과(약 1.7)를 이론값 2와 &#x27;안 맞으니 틀렸다&#x27;고 판단하는지 — 칸 크기 때문에 생기는 차이입니다. 칸을 잘게 나눠 다가가는지 보세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch07 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 2 × √(1 × 0.25) = 2 × 0.5 = 1입니다. 떠돌기가 4분의 1로 약해지면 속도는 절반이 됩니다." data-wrong="r × D를 먼저 구하고(0.25), 그 제곱근(0.5)에 2를 곱해 보세요."><b>질문 1. r = 1, D = 0.25라면 이론 고리 속도는 얼마일까요?</b><div class="opts"><button class="opt" data-ok="0">0.5</button><button class="opt" data-ok="1">1</button><button class="opt" data-ok="0">2</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 ÷ (4 × 2) = 0.125입니다. 떠돌기가 셀수록 한 번에 넘기는 시간을 더 짧게 해야 합니다." data-wrong="1 ÷ (4D)에 D = 2를 넣어 보세요."><b>질문 2. D = 2라면 안정 조건으로 dt는 얼마 이하여야 할까요?</b><div class="opts"><button class="opt" data-ok="0">0.25</button><button class="opt" data-ok="1">0.125</button><button class="opt" data-ok="0">0.5</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 떠돌기만 남아 4장의 √n 법칙대로 퍼지고, 새로 채워지지 않아 옅어집니다." data-wrong="7장 실험에서 r을 0으로 내려 보세요."><b>질문 3. 복제를 끄면(r = 0) 고리는 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">일정한 속도로 넓어진다</button><button class="opt" data-ok="1">옅어지며 √시간만큼 느리게 퍼진다</button><button class="opt" data-ok="0">더 빨리 넓어진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch07.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>봇 한 마리의 껍질에서 시작해 접시 전체로 번지는 고리까지 왔습니다. 이제 실전 연습장에서 이 일곱 가지 수학으로 가상의 실험실 문제를 풀어 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch06.html"><small>← 앞 장</small>6장 로지스틱</a><a class="next" href="practice/"><small>마지막 장 →</small>실전 연습장</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>반응-확산</dt><dd>제자리 변화(반응)와 이웃으로 퍼지기(확산)를 함께 계산하는 모형</dd><dt>피셔-KPP 식</dt><dd>확산 + 로지스틱 성장. 경계가 일정한 속도 2√(rD)로 나아감</dd><dt>안정 조건</dt><dd>격자 계산이 터지지 않으려면 dt ≤ (칸 간격)² ÷ (4D)</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 실제 병원체가 아닌 가상의 봇입니다</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch07.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="바이러스 봇의 껍질 뼈대인 정이십면체(삼각형 20개로 된 공)를 숫자 세 개로 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비">
+<meta property="og:description" content="바이러스 봇의 껍질 뼈대인 정이십면체(삼각형 20개로 된 공)를 숫자 세 개로 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["정이십면체", "황금비", "오일러 공식"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch01.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html" class=on>1 정이십면체</a><a href="ch02.html">2 측지 분할</a><a href="ch03.html">3 황금각 나선</a><a href="ch04.html">4 무작위 걸음</a><a href="ch05.html">5 두 배씩</a><a href="ch06.html">6 로지스틱</a><a href="ch07.html">7 반응-확산</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">바이러스 수학 연구실 · 1장</div>
+<h1>껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비</h1>
+<figure class="hero"><div class="todo" role="img" aria-label="그림 준비 중: 시아가 정삼각형 20개로 접은 종이 모형을 들고, 앞에 떠 있는 바이러스 봇의 껍질과 같은 모양인지 비교한다.">그림 준비 중</div><figcaption>시아가 정삼각형 20개로 접은 종이 모형을 들고, 앞에 떠 있는 바이러스 봇의 껍질과 같은 모양인지 비교한다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 바이러스 봇의 껍질 뼈대인 정이십면체(삼각형 20개로 된 공)를 숫자 세 개로 만듭니다.</li><li><b>왜 중요한가:</b> 같은 조각을 되풀이해 둥근 껍질을 만들면 설계도가 짧아집니다. 꼭짓점 12개만 정하면 나머지가 저절로 정해집니다.</li><li><b>현장에서는:</b> 축구공, 측지 돔 지붕, 3D 지구본 그물이 같은 뼈대에서 출발합니다. 실제 바이러스 껍질도 많은 수가 이 대칭을 가집니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="on">1 정이십면체</span><i>→</i><span class="">2 측지 분할</span><i>→</i><span class="">3 황금각 나선</span><i>→</i><span class="">4 무작위 걸음</span><i>→</i><span class="">5 두 배씩</span><i>→</i><span class="">6 로지스틱</span><i>→</i><span class="">7 반응-확산</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>시아 씨, 똑같은 정삼각형 조각만으로 공을 만들려면 몇 장이 필요할까요?</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>많으면 많을수록 둥글어지지 않을까요? 100장쯤이요?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>똑같은 정삼각형만 쓰고 꼭짓점마다 똑같이 만나게 하는 방법은 20장이 가장 많습니다. 오늘은 그 20장짜리 공의 꼭짓점을 숫자 세 개로 찍어 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 봇의 껍질을 점 하나하나 따로 정하면 설계도가 끝없이 길어집니다. 같은 조각을 되풀이하고 싶지만, 평평한 조각으로 둥근 공을 덮기는 어렵습니다.</p>
+      <p><b>앞 방법의 한계</b> — 정사각형 6장(정육면체)이나 정삼각형 8장(정팔면체)도 공처럼 닫히지만, 너무 각져서 구와 차이가 큽니다.</p>
+      <p><b>해법</b> — 모든 꼭짓점에서 정삼각형 5장이 만나게 하면 20장으로 닫힌 공이 됩니다. 꼭짓점 12개는 (0, ±1, ±φ)를 세 자리로 돌려 놓기만 하면 됩니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 같은 조각 20장과 &#x27;조각끼리 붙이는 규칙&#x27; 하나만 있으면 공이 저절로 조립됩니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> φ는 처음 봐요. 왜 하필 1.618 같은 어중간한 수가 나와요?</div></div>
+      <p class="school">학교 수학으로 보면: 근의 공식(φ² = φ + 1의 양수 해), 피타고라스 정리로 거리 구하기</p>
+      <div class="formula">φ = (1 + √5) ÷ 2 = 1.618<br>꼭짓점: (0, ±1, ±φ), (±1, ±φ, 0), (±φ, 0, ±1)  → 12개<br>꼭짓점 − 모서리 + 면 = 2</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>φ (파이)</b></td><td>황금비. 긴 변 ÷ 짧은 변이 φ인 직사각형은 정사각형을 잘라내도 같은 모양이 남음</td></tr><tr><td><b>(0, ±1, ±φ)</b></td><td>부호 두 개를 바꿔 4점, 자리를 세 번 돌려 12점</td></tr><tr><td><b>모서리 길이 2</b></td><td>가장 가까운 꼭짓점끼리 거리. 예: (0, 1, φ)와 (0, −1, φ)</td></tr><tr><td><b>오일러 공식</b></td><td>구멍 없는 다면체라면 꼭짓점 − 모서리 + 면이 언제나 2</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>φ = (1 + 2.236) ÷ 2 = <b>1.618</b></li><li>면 20장 × 변 3개 = 60, 모서리 하나를 두 면이 나눠 쓰니 60 ÷ 2 = <b>30</b></li><li>면 20장 × 꼭짓점 3개 = 60, 꼭짓점 하나에 다섯 면이 모이니 60 ÷ 5 = <b>12</b></li><li>12 − 30 + 20 = <b>2</b></li><li>(0, 1, φ)까지 거리 = √(1 + 2.618) = <b>1.902</b> → 반지름 1로 줄이면 (0, 0.526, <b>0.851</b>)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="시아"><div><b>시아</b> φ는 &#x27;정삼각형 5장이 한 꼭짓점에서 딱 맞게 모이는&#x27; 자리를 만드는 수였네요. 어중간한 게 아니라 꼭 필요한 수였어요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 한 꼭짓점에 정삼각형 다섯 장이 모인 그림, 오른쪽은 긴 변이 짧은 변의 1.618배인 황금 직사각형 세 장">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(200 150)">
+<polygon points="0,-110 104.6,-34 64.7,89 -64.7,89 -104.6,-34" fill="#eaf7f0" stroke="#2e9d6a" stroke-width="2"/>
+<g stroke="#2e9d6a" stroke-width="1.5"><line x1="0" y1="0" x2="0" y2="-110"/><line x1="0" y1="0" x2="104.6" y2="-34"/><line x1="0" y1="0" x2="64.7" y2="89"/><line x1="0" y1="0" x2="-64.7" y2="89"/><line x1="0" y1="0" x2="-104.6" y2="-34"/></g>
+<circle r="9" fill="#e0952f"/>
+<text x="0" y="132" text-anchor="middle" font-size="14" fill="#5b6878">꼭짓점마다 정삼각형 5장 → 12꼭짓점 × 5 ÷ 3 = 20장</text>
+</g>
+<g transform="translate(620 150)">
+<rect x="-40" y="-65" width="80" height="129" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<rect x="-65" y="-40" width="129" height="80" fill="none" stroke="#e2577f" stroke-width="3"/>
+<circle cx="-40" cy="-65" r="6" fill="#e0952f"/><circle cx="40" cy="-65" r="6" fill="#e0952f"/><circle cx="-40" cy="64" r="6" fill="#e0952f"/><circle cx="40" cy="64" r="6" fill="#e0952f"/>
+<text x="0" y="-80" text-anchor="middle" font-size="15" fill="#1b2430">짧은 변 2</text>
+<text x="56" y="4" font-size="15" fill="#1b2430">긴 변 2φ = 3.236</text>
+<text x="0" y="110" text-anchor="middle" font-size="14" fill="#5b6878">직사각형 세 장의 꼭짓점 4개씩 = 정이십면체 꼭짓점 12개</text>
+</g>
+</svg><figcaption>왼쪽: 한 꼭짓점에 정삼각형 다섯 장이 모입니다. 오른쪽: 서로 수직인 황금 직사각형 세 장의 꼭짓점을 모으면 정이십면체 꼭짓점 12개가 됩니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>실험 화면에서 &#x27;황금 직사각형 3장 보기&#x27;를 켜 보세요. 주황 점 12개가 어디에 있나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>직사각형 하나에 꼭짓점 4개, 세 장이니 4 × 3 = 12개! 딱 맞습니다!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>그럼 모서리도 직사각형 변을 세면 되는 거 아냐? 4 × 3 = 12개!</div></div><div class="say "><img src="img/cast/sia.webp" alt="시아" width="52" height="52"><div class="b"><span class="who">시아</span>아니에요. 직사각형 변은 껍질의 모서리가 아니에요. 분홍 꼭짓점에 모이는 선을 세어 보니 5개씩이고, 12 × 5 ÷ 2 = 30개예요.</div></div></div>
+  <div id="anim" data-hint="꼭짓점을 하나씩 짚으며 좌표에 0, 1, φ가 어떻게 섞여 있는지 보세요." data-alt="껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?freq=1&spikes=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="1장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>축구공은 정이십면체의 꼭짓점 12개를 잘라 낸 모양입니다. 검은 오각형 12개가 바로 그 꼭짓점 자리입니다.</p></div><div><h3>현장에서는</h3><p>건축의 측지 돔, 3D 게임의 구 그물, 지구 기후 모델의 격자가 정이십면체에서 출발합니다. 구조생물학에서는 많은 바이러스 껍질이 정이십면체 대칭을 가진다는 것이 1962년 캐스퍼와 클루그의 연구 이후 잘 알려져 있습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>여기서는 꼭짓점과 면의 개수와 위치만 봤습니다. 실제 바이러스 껍질은 단백질 조각이 모여 만들어지고, 모양이 정이십면체가 아닌 것(막대형, 불규칙형)도 많습니다. 이 봇은 수학을 보여 주려고 만든 가상의 모형입니다.</p><p class="kicker" style="margin:6px 0 0">참고: Caspar, D. L. D. &amp; Klug, A. (1962) Physical principles in the construction of regular viruses, Cold Spring Harbor Symposia on Quantitative Biology 27, 1–24</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch01_icosahedron.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>PHI = (1 + 5 ** 0.5) / 2</code></td><td>황금비 1.618</td></tr><tr><td><code>V += [(0, a, b), (a, b, 0), (b, 0, a)]</code></td><td>같은 세 수를 자리만 돌려 세 점씩 놓기</td></tr><tr><td><code>abs(d(i, j) - 2) &lt; 1e-9</code></td><td>거리가 2인 쌍만 모서리로 고르기</td></tr><tr><td><code>itertools.combinations(range(12), 3)</code></td><td>세 꼭짓점이 서로 모두 이어져 있으면 면</td></tr></table>
+    <pre class="code"><code># 1장 정이십면체 — 꼭짓점 (0, ±1, ±φ)과 그 순서 바꿈 12개로 만드는 껍질
+# 실행: python ch01_icosahedron.py  →  ch01_icosahedron.png
+import itertools
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False      # 그래프 글자는 영어(한글 글꼴이 없어도 보이게)
+
+PHI = (1 + 5 ** 0.5) / 2                         # 황금비 1.618…
+
+V = []
+for a in (-1, 1):
+    for b in (-PHI, PHI):
+        V += [(0, a, b), (a, b, 0), (b, 0, a)]   # 세 자리를 돌려 가며 놓기
+V = np.array(V)
+
+def d(i, j):
+    return np.linalg.norm(V[i] - V[j])
+
+E = [(i, j) for i, j in itertools.combinations(range(12), 2) if abs(d(i, j) - 2) &lt; 1e-9]       # 길이 2인 쌍 = 모서리
+F = [t for t in itertools.combinations(range(12), 3) if all(abs(d(a, b) - 2) &lt; 1e-9 for a, b in itertools.combinations(t, 2))]
+
+print(&quot;황금비 φ =&quot;, round(PHI, 3))
+print(&quot;꼭짓점 V =&quot;, len(V), &quot; 모서리 E =&quot;, len(E), &quot; 면 F =&quot;, len(F))
+print(&quot;오일러: V − E + F =&quot;, len(V) - len(E) + len(F))
+print(&quot;한 꼭짓점에 모이는 모서리:&quot;, sum(1 for e in E if 0 in e))
+print(&quot;꼭짓점 (0, 1, φ)까지 거리 =&quot;, round(float(np.linalg.norm([0, 1, PHI])), 3))
+top = np.array([0, 1, PHI]); u = top / np.linalg.norm(top)
+print(&quot;반지름 1로 줄인 꼭짓점 (0, 1, φ) →&quot;, tuple(round(float(x), 3) for x in u))
+
+fig = plt.figure(figsize=(9, 4.2), dpi=110)
+ax = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+for i, j in E:
+    ax.plot(*zip(V[i], V[j]), color=&quot;#2f7fb8&quot;, lw=1.2)
+ax.scatter(*V.T, color=&quot;#e0952f&quot;, s=40)
+ax.set_title(&quot;Icosahedron: 12 vertices, 30 edges, 20 faces&quot;); ax.set_box_aspect((1, 1, 1)); ax.axis(&quot;off&quot;)
+ax = fig.add_subplot(1, 2, 2)
+cols = [&quot;#2f7fb8&quot;, &quot;#e2577f&quot;]
+ax.add_patch(plt.Rectangle((-1, -PHI), 2, 2 * PHI, fill=False, ec=cols[0], lw=2))
+ax.add_patch(plt.Rectangle((-PHI, -1), 2 * PHI, 2, fill=False, ec=cols[1], lw=2))
+ax.text(0, 0, &quot;long : short\n= 1.618 : 1&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)
+ax.set_xlim(-2.2, 2.2); ax.set_ylim(-2.2, 2.2); ax.set_aspect(&quot;equal&quot;)
+ax.set_title(&quot;Each vertex is a corner of a golden rectangle&quot;); ax.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_icosahedron.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">황금비 φ = 1.618
+꼭짓점 V = 12  모서리 E = 30  면 F = 20
+오일러: V − E + F = 2
+한 꼭짓점에 모이는 모서리: 5
+꼭짓점 (0, 1, φ)까지 거리 = 1.902
+반지름 1로 줄인 꼭짓점 (0, 1, φ) → (0.0, 0.526, 0.851)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch01_icosahedron.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch01_icosahedron.webp" alt="껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch01_icosahedron.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 정이십면체를 만드는 코드를 써 줘.
+- 황금비 φ = (1 + √5) / 2.
+- 꼭짓점 12개는 (0, ±1, ±φ), (±1, ±φ, 0), (±φ, 0, ±1).
+- 두 꼭짓점 사이 거리가 2이면 모서리, 세 꼭짓점이 서로 모두 모서리로 이어지면 면으로 센다.
+- 꼭짓점·모서리·면 개수와 V − E + F 값을 출력한다.
+- 한 꼭짓점에 모이는 모서리 수, 꼭짓점 (0, 1, φ)까지의 거리, 반지름 1로 줄인 좌표를 소수 셋째 자리까지 출력한다.
+- 왼쪽에는 3D 철사 모형, 오른쪽에는 황금 직사각형 두 장을 그린다. 그래프 글자는 영어로 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>꼭짓점을 (±1, ±1, ±1) 같은 정육면체 좌표로 잘못 쓰는지 — 꼭짓점이 8개나 모서리 수가 30이 아니면 의심하세요.</li><li>모서리를 &#x27;가까운 순서로 5개&#x27; 같은 식으로 골라 중복으로 세는지 — 출력이 60이면 두 번 센 것입니다.</li><li>반지름 1로 줄인다면서 φ로 나누는지 — 길이 1.902로 나눠야 (0, 0.526, 0.851)이 나옵니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 20 × 3 = 60인데, 모서리 하나를 두 면이 나눠 쓰니 60 ÷ 2 = 30개입니다." data-wrong="면마다 변이 3개이지만, 한 모서리는 두 면이 함께 씁니다. 20 × 3을 2로 나눠 보세요."><b>질문 1. 정이십면체의 모서리는 몇 개일까요? (면 20장, 면마다 변 3개)</b><div class="opts"><button class="opt" data-ok="0">60개</button><button class="opt" data-ok="1">30개</button><button class="opt" data-ok="0">20개</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 다섯 장이 모입니다. 여섯 장이면 각이 360°가 되어 평평해집니다(60° × 6)." data-wrong="정삼각형 한 각은 60°입니다. 6장이 모이면 360°로 평평해져요."><b>질문 2. 정이십면체의 한 꼭짓점에는 정삼각형 몇 장이 모일까요?</b><div class="opts"><button class="opt" data-ok="0">3장</button><button class="opt" data-ok="1">5장</button><button class="opt" data-ok="0">6장</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1.618 ÷ 1.902 = 0.851입니다." data-wrong="φ를 거리 1.902로 나눠 보세요."><b>질문 3. 꼭짓점 (0, 1, φ)를 반지름 1로 줄이면 z 좌표는? (거리 1.902)</b><div class="opts"><button class="opt" data-ok="0">1.618</button><button class="opt" data-ok="1">0.851</button><button class="opt" data-ok="0">0.526</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>같은 조각 20장과 붙이는 규칙 하나면 공이 됩니다. 그런데 20장은 아직 꽤 각져 보이죠. 다음 장에서는 이 면을 잘게 쪼개 둥글게 만듭니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 처음으로</small>바이러스 수학 연구실</a><a class="next" href="ch02.html"><small>다음 장 →</small>2장 측지 분할</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>정이십면체</dt><dd>정삼각형 20장, 꼭짓점 12개, 모서리 30개로 된 닫힌 다면체</dd><dt>황금비</dt><dd>φ = (1 + √5) ÷ 2 ≈ 1.618. 정이십면체 꼭짓점 좌표에 들어 있는 수</dd><dt>오일러 공식</dt><dd>구멍 없는 다면체에서 꼭짓점 − 모서리 + 면 = 2</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 실제 병원체가 아닌 가상의 봇입니다</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg">
+<title>바이러스 봇 놀이터 · creature_math_04_virus</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; --amber:#e0952f; --coral:#e2577f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+  header { padding:22px 28px 10px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:-0.3px; }
+  header p { margin:6px 0 0; color:var(--sub); font-size:14px; }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 330px; gap:22px; padding:10px 28px 28px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; height:min(78vh, 860px); min-height:460px; border-radius:16px; overflow:hidden; background:#02060b; box-shadow:0 6px 24px rgba(10,30,50,.18); }
+  .stage canvas { display:block; cursor:grab; }
+  .status { margin-top:10px; font-family:'JetBrains Mono','D2Coding',ui-monospace,monospace; font-size:13px; color:var(--sub); display:flex; flex-wrap:wrap; gap:18px; }
+  .status b { color:var(--ink); font-weight:600; }
+  .status .live { color:var(--accent); }
+  .panel { border:1px solid var(--line); border-radius:14px; padding:16px 16px 10px; align-self:start; }
+  .panel h2 { font-size:15px; margin:0 0 4px; }
+  .panel h2 + p { margin:0 0 12px; font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .group { border-top:1px solid var(--line); padding:10px 0 4px; }
+  .group h3 { margin:0 0 6px; font-size:12.5px; color:var(--sub); font-weight:600; }
+  .row { margin:8px 0 10px; }
+  .row label { display:flex; justify-content:space-between; font-size:13px; }
+  .row label code { font-size:11.5px; color:var(--sub); margin-left:6px; }
+  .row label span.v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .row input[type=range] { width:100%; accent-color:var(--accent); }
+  .row small.hint { display:block; font-size:11.5px; color:var(--sub); line-height:1.45; margin-top:-2px; }
+  .row small.hint a { color:var(--accent); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
+  button { border:1px solid var(--line); background:#f7f9fb; color:var(--ink); border-radius:8px; padding:6px 10px; font:inherit; font-size:12.5px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  canvas#graph { width:100%; height:86px; display:block; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+  .hint { font-size:12px; color:var(--sub); line-height:1.5; margin:6px 0 0; }
+  footer { padding:0 28px 26px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three/build/three.module.js",
+  "three/addons/": "./js/vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>바이러스 봇 놀이터 <span style="font-weight:400;color:var(--sub);font-size:15px">· 숫자와 A·C·G·U로 만든 가상의 복제 봇</span></h1>
+  <p>실험 접시 속 봇 한 마리가 자기를 복제하며 늘어납니다. 실제 바이러스가 아니라 수학을 보여 주려고 만든 가상의 봇입니다. 마우스나 손가락으로 끌면 돌아가고, 휠이나 두 손가락으로 가까이 가면 껍질이 숫자, 스파이크 끝이 A·C·G·U 글자로 되어 있는 것이 보입니다. 값을 바꾸며(넓은 화면은 오른쪽, 폰은 아래) 수학이 모양과 증식을 어떻게 바꾸는지 확인해 보세요.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage"></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="panel">
+    <h2>값 바꿔 보기</h2>
+    <p>괄호 안 영문은 엔진(<code>js/virus-core.js</code>) 속 이름입니다.</p>
+
+    <div class="group">
+      <h3>보기</h3>
+      <div class="btns">
+        <button id="close">한 마리 가까이</button><button id="wide">접시 전체</button>
+        <button id="restart">1마리부터 다시</button><button id="pause">일시정지</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>껍질 · 1장 정이십면체 / 2장 측지 분할</h3>
+      <div class="row"><label>한 변을 쪼갠 칸 수<code>freq</code><span class="v" id="v-freq"></span></label><input type="range" id="freq" min="1" max="8" step="1"><small class="hint">1이면 꼭짓점 12개뿐, n이면 점이 10n²+2개 · <a href="ch01.html">1장</a> · <a href="ch02.html">2장</a></small></div>
+      <div class="row"><label><span><input type="checkbox" id="flat"> 구로 밀어내지 않기<code>flat</code></span></label><small class="hint">켜면 평평한 삼각형 20개 그대로라 각진 공이 됨 · <a href="ch02.html">2장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>스파이크 · 3장 황금각 나선</h3>
+      <div class="row"><label>스파이크 개수<code>spikes</code><span class="v" id="v-spikes"></span></label><input type="range" id="spikes" min="0" max="120" step="1"><small class="hint">늘려도 고르게 퍼지는지 보세요 · <a href="ch03.html">3장</a></small></div>
+      <div class="row"><label>한 개마다 도는 각도(°)<code>angle</code><span class="v" id="v-angle"></span></label><input type="range" id="angle" min="90" max="180" step="0.5"><small class="hint">137.5°(황금각)에서 가장 고름. 120°나 180°로 바꾸면 줄지어 몰림 · <a href="ch03.html">3장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>떠돌기 · 4장 무작위 걸음</h3>
+      <div class="row"><label>떠도는 세기<code>D</code><span class="v" id="v-D"></span></label><input type="range" id="D" min="0" max="0.5" step="0.005"><small class="hint">0이면 제자리에서 늘어나 덩어리가 됨, 올리면 넓게 흩어짐 · <a href="ch04.html">4장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>증식 · 5장 두 배씩 / 6장 접시의 한계</h3>
+      <canvas id="graph"></canvas>
+      <div class="row"><label>복제 간격(초)<code>td</code><span class="v" id="v-td"></span></label><input type="range" id="td" min="0.5" max="8" step="0.1"><small class="hint">이 시간마다 수가 두 배. 내리면 폭발적으로 빨라짐 · <a href="ch05.html">5장</a></small></div>
+      <div class="row"><label>접시가 품는 최대 수<code>K</code><span class="v" id="v-K"></span></label><input type="range" id="K" min="10" max="400" step="10"><small class="hint">수가 K에 가까워지면 복제가 느려짐 · <a href="ch06.html">6장</a></small></div>
+      <div class="row"><label><span><input type="checkbox" id="logistic"> 한계 켜기 r·(1 − N/K)<code>logistic</code></span></label><small class="hint">끄면 접시 크기와 상관없이 계속 두 배 (화면에는 최대 420마리까지만 그림) · <a href="ch06.html">6장</a></small></div>
+    </div>
+
+    <div class="group">
+      <h3>빛</h3>
+      <div class="row"><label>가장자리 빛 지수<code>fresnel</code><span class="v" id="v-fresnel"></span></label><input type="range" id="fresnel" min="0.5" max="6" step="0.1"><small class="hint">올리면 껍질의 맨 가장자리만 밝아짐</small></div>
+      <div class="row"><label>빛 번짐<code>glow</code><span class="v" id="v-glow"></span></label><input type="range" id="glow" min="0" max="2.5" step="0.05"><small class="hint">너무 올리면 화면이 하얗게 번짐</small></div>
+      <div class="btns"><button id="reset">처음 값으로</button></div>
+      <p class="hint">초파리처럼 값을 끝까지 밀어 보세요. 복제 간격을 0.5초로 내리고 한계를 끄면 접시가 순식간에 가득 찹니다.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  creature_math_04_virus · 글 · 안상선 ((주)M-Robo 대표) · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 그리기 Three.js (MIT) · 실제 병원체가 아닌 가상의 봇입니다
+</footer>
+
+<script type="module">
+import { Colony, DEFAULTS } from './js/virus-core.js';
+import { createView } from './js/virus-render.js';
+
+const Q = new URLSearchParams(location.search);
+const capture = Q.has('capture');
+const keys = ['freq', 'spikes', 'angle', 'D', 'td', 'K', 'fresnel', 'glow'];
+const checks = ['flat', 'logistic'];
+const preset = {};                     // 주소로 값 미리 정하기: playground.html?angle=120&td=1
+for (const k of [...keys, ...checks]) if (Q.has(k) && isFinite(+Q.get(k))) preset[k] = +Q.get(k);
+const colony = new Colony(preset, { count: +(Q.get('n') || 1) });
+const view = createView(document.getElementById('stage'), colony, { capture, pixelRatio: capture ? 1 : undefined });
+addEventListener('resize', view.resize);
+// 처음에는 카메라가 무리 크기에 맞춰 천천히 물러남. 손으로 돌리면 그때부터는 그대로 둠
+let auto = !Q.has('wide');
+view.controls.addEventListener('start', () => { auto = false; });
+function autoCam() {
+  if (!auto) return;
+  const want = Math.min(11, 1.7 + 0.6 * Math.sqrt(colony.n)), c = view.camera, tg = view.controls.target;
+  const d = Math.hypot(c.position.x - tg.x, c.position.z - tg.z), k = d + (want - d) * 0.03;   // 가로 거리만 맞춤
+  tg.y += (0.55 * Math.max(0, 1 - colony.n / 30) - tg.y) * 0.03;
+  view.look(k, k * 0.55, tg.x * 0.97, tg.z * 0.97, tg.y);
+}
+if (Q.has('wide')) view.look(12, 10, 0, 0, 0); else view.look(2.0, 1.1);
+
+const fmt = { freq: 0, spikes: 0, angle: 1, D: 3, td: 1, K: 0, fresnel: 1, glow: 2 };
+function syncUI() {
+  for (const k of keys) { document.getElementById(k).value = colony.p[k]; document.getElementById('v-' + k).textContent = (+colony.p[k]).toFixed(fmt[k]); }
+  for (const k of checks) document.getElementById(k).checked = !!colony.p[k];
+}
+for (const k of keys) document.getElementById(k).addEventListener('input', e => {
+  colony.p[k] = +e.target.value; document.getElementById('v-' + k).textContent = (+colony.p[k]).toFixed(fmt[k]);
+  if (k === 'freq' || k === 'spikes' || k === 'angle') view.attach();
+});
+for (const k of checks) document.getElementById(k).addEventListener('change', e => { colony.p[k] = e.target.checked ? 1 : 0; if (k === 'flat') view.attach(); });
+syncUI();
+
+let paused = false;
+document.getElementById('pause').onclick = e => { paused = !paused; e.target.textContent = paused ? '다시 움직이기' : '일시정지'; e.target.classList.toggle('on', paused); };
+document.getElementById('restart').onclick = () => { colony.start = 1; colony.reset(); auto = true; view.look(2.0, 1.1); };
+document.getElementById('close').onclick = () => { const b = colony.bots[0]; view.look(1.2, 0.25, b.x, b.z, b.y); };
+document.getElementById('wide').onclick = () => view.look(12, 10, 0, 0, 0);
+document.getElementById('reset').onclick = () => { Object.assign(colony.p, DEFAULTS); view.attach(); syncUI(); };
+
+// 수 그래프 (5·6장): 파랑 = 실제 수, 주황 점선 = 한계 없이 두 배씩일 때, 회색 = K
+const gc = document.getElementById('graph'), g = gc.getContext('2d');
+function drawGraph() {
+  const w = gc.clientWidth, h = gc.clientHeight, dpr = devicePixelRatio || 1;
+  if (gc.width !== w * dpr) { gc.width = w * dpr; gc.height = h * dpr; }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const H = colony.hist, p = colony.p, t1 = Math.max(10, colony.t), top = 10, bot = h - 16, pad = 8;
+  const ymax = Math.max(p.K * 1.15, ...H.map(x => x[1])) , X = t => pad + (t / t1) * (w - 2 * pad), Y = n => bot - Math.min(1, n / ymax) * (bot - top);
+  g.strokeStyle = '#c9d3dd'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(pad, Y(p.K)); g.lineTo(w - pad, Y(p.K)); g.stroke();
+  g.strokeStyle = '#e0952f'; g.beginPath();
+  for (let i = 0; i <= 100; i++) { const t = t1 * i / 100, n = colony.start * Math.pow(2, t / p.td); i ? g.lineTo(X(t), Y(n)) : g.moveTo(X(t), Y(n)); if (n > ymax) break; }
+  g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#2f7fb8'; g.lineWidth = 2; g.beginPath(); H.forEach(([t, n], i) => i ? g.lineTo(X(t), Y(n)) : g.moveTo(X(t), Y(n))); g.stroke(); g.lineWidth = 1;
+  g.fillStyle = '#5b6878'; g.font = '11px sans-serif';
+  g.fillText('파랑 = 실제 수 · 주황 = 계속 두 배 · 회색 = K', pad, h - 3);
+}
+
+const statusEl = document.getElementById('status');
+let fps = 30, last = performance.now();
+function status() {
+  const room = colony.p.logistic ? Math.max(0, 1 - colony.n / colony.p.K) : 1;
+  statusEl.innerHTML =
+    `<span>봇 <b>${colony.n}</b>마리</span>` +
+    `<span>글자 <b>${view.pointCount.toLocaleString()}</b> (한 마리 ${view.perBot})</span>` +
+    `<span>시각 <b>${colony.t.toFixed(1)}</b>초</span>` +
+    `<span>남은 자리 1 − N/K = <b>${room.toFixed(2)}</b></span>` +
+    `<span class="live">● ${paused ? '멈춤' : '움직이는 중'} · ${Math.round(fps)} fps</span>`;
+}
+
+const DT = 1 / 30; let acc = 0;
+function loop(now) {
+  const real = Math.min(0.1, (now - last) / 1000); last = now;
+  fps = fps * 0.95 + (1 / Math.max(real, 1e-3)) * 0.05;
+  if (!paused) { acc += real; while (acc >= DT) { colony.step(DT); acc -= DT; } }
+  autoCam(); view.render(); drawGraph(); status();
+  requestAnimationFrame(loop);
+}
+if (capture) {
+  window.VIRUS = { colony, view, autoCam, step(n = 1) { for (let i = 0; i < n; i++) colony.step(DT); }, render() { view.render(); drawGraph(); status(); } };
+  window.VIRUS.render();
+} else requestAnimationFrame(loop);
+</script>
+</body>
+</html>

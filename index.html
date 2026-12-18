@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이러스 수학 연구실 · creature_math_04_virus</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="바이러스 수학 연구실">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<meta property="og:description" content="숫자와 A·C·G·U로 만든 가상의 바이러스 봇 — 껍질부터 번지는 고리까지 수학 일곱 가지">
+<link rel="icon" href="img/favicon.svg">
+<meta name="description" content="정이십면체 껍질, 황금각 스파이크, 무작위 걸음, 지수·로지스틱 증식, 반응-확산 — 가상의 바이러스 봇으로 직접 바꿔 보며 확인하는 연구실 콘텐츠">
+<style>
+  :root { --ink:#1b2430; --sub:#5b6878; --line:#e3e8ee; --accent:#2f7fb8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; line-height:1.65; }
+  main { max-width:880px; margin:0 auto; padding:40px 24px 56px; }
+  .tag { font-size:13px; color:var(--sub); letter-spacing:.3px; }
+  h1 { font-size:30px; margin:6px 0 4px; letter-spacing:-.5px; }
+  .by { color:var(--sub); font-size:14px; margin:0 0 22px; }
+  .hero { display:block; border-radius:16px; overflow:hidden; box-shadow:0 8px 28px rgba(10,30,50,.18); }
+  .hero img { display:block; width:100%; }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 8px; }
+  .cta a { text-decoration:none; padding:11px 18px; border-radius:10px; font-weight:600; font-size:15px; }
+  .cta a.main { background:var(--ink); color:#fff; }
+  .cta a.sub { border:1px solid var(--line); color:var(--ink); }
+  h2 { font-size:18px; margin:34px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--sub); font-weight:600; font-size:13px; }
+  code { font-size:12.5px; background:#f3f6f9; padding:1px 5px; border-radius:4px; }
+  .soon { margin-top:28px; padding:14px 16px; border:1px dashed var(--line); border-radius:12px; color:var(--sub); font-size:14px; }
+  .cast { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  @media (max-width:640px){ .cast { grid-template-columns:1fr; } }
+  .cast figure { margin:0; }
+  .cast img { width:100%; display:block; border-radius:12px; border:1px solid var(--line); }
+  .cast figcaption { font-size:13px; color:var(--sub); margin-top:6px; line-height:1.5; }
+  .cast figcaption b { color:var(--ink); }
+  .shot { margin-top:14px; }
+  .shot img { width:100%; border-radius:12px; display:block; }
+  footer { margin-top:36px; font-size:12px; color:var(--sub); }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">creature_math_04 · 바이러스</div>
+  <h1>바이러스 수학 연구실</h1>
+  <p class="by">글 · 안상선 ((주)M-Robo 대표)</p>
+
+  <a class="hero" href="playground.html"><img src="img/preview_colony.webp" alt="3D 놀이터 화면: 숫자와 A·C·G·U 글자로 만든 바이러스 봇 무리가 실험 접시 위에 퍼져 있다"></a>
+
+  <div class="cta">
+    <a class="main" href="playground.html">3D 놀이터 열기</a>
+    <a class="sub" href="playground.html?wide=1&td=1">접시 전체로 열기</a>
+    <a class="sub" href="https://github.com/adminmrobo/creature_math_04_virus">저장소 보기</a>
+  </div>
+
+  <p>이 바이러스 봇은 껍질이 숫자 0~9, 꼭짓점 12개가 금색 '5', 스파이크 끝이 A·C·G·U 글자로 되어 있습니다. 실제 병원체가 아니라 수학을 보여 주려고 만든 가상의 복제 봇입니다. 실험 접시 위에서 떠돌며 자기를 복제하고, 접시가 차면 느려지며, 가장자리부터 둥글게 번져 나갑니다. 이 모든 것이 몇 줄의 수학으로 계산됩니다.</p>
+
+  <div class="three" style="border:1px solid var(--line);background:#f6f8fb;border-radius:14px;padding:18px 20px;margin:20px 0">
+    <h3 style="margin:0 0 8px;font-size:15px">처음 오신 분께 — 이 연구실을 3줄로</h3>
+    <ol style="margin:0;padding-left:20px">
+      <li><b>무엇을:</b> 가상의 바이러스 봇이 생기고(모양), 떠돌고(움직임), 늘어나는(증식) 원리를 일곱 장으로 나눠 봅니다.</li>
+      <li><b>왜 중요한가:</b> 대칭과 황금비, 무작위와 제곱근, 지수와 한계, 퍼짐의 속도 — '늘어나고 퍼지는 것'을 다루는 기본 수학이 모두 들어 있습니다.</li>
+      <li><b>현장에서는:</b> 건축 돔, 식물의 잎차례, 브라운 운동, 복리, 생태계의 확산 모형에서 같은 계산을 씁니다.</li>
+    </ol>
+    <p style="font-size:13px;color:var(--sub);margin:8px 0 0">코드와 수식을 몰라도 됩니다. 장마다 그림 → 움직이는 실험 → 숫자 한 번 → 파이썬 코드(접기) → 그 코드를 만드는 프롬프트 순서로 갑니다.</p>
+  </div>
+
+  <h2 id="toc">목차 — 바이러스 봇 속 수학 일곱 가지</h2>
+  <table>
+    <tr><th>장</th><th>제목</th><th>핵심 개념</th></tr><tr><td>1</td><td><a href="ch01.html">껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비</a></td><td>정이십면체</td></tr><tr><td>2</td><td><a href="ch02.html">각진 공을 둥글게 — 측지 분할과 10n² + 2</a></td><td>측지 분할</td></tr><tr><td>3</td><td><a href="ch03.html">스파이크를 고르게 꽂으려면 — 황금각 137.5°</a></td><td>황금각</td></tr><tr><td>4</td><td><a href="ch04.html">아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n</a></td><td>무작위 걸음</td></tr><tr><td>5</td><td><a href="ch05.html">두 배, 두 배, 또 두 배 — 지수 증가</a></td><td>지수 증가</td></tr><tr><td>6</td><td><a href="ch06.html">접시가 꽉 차면 — 로지스틱 성장과 S자 곡선</a></td><td>로지스틱 성장</td></tr><tr><td>7</td><td><a href="ch07.html">둥글게 번지는 고리 — 반응-확산과 속도 2√(rD)</a></td><td>반응-확산</td></tr>
+    <tr><td>수업 자료</td><td>장별 인쇄용 활동지 <a href="worksheet/ch01.html">1장</a> · <a href="worksheet/ch02.html">2장</a> · <a href="worksheet/ch03.html">3장</a> · <a href="worksheet/ch04.html">4장</a> · <a href="worksheet/ch05.html">5장</a> · <a href="worksheet/ch06.html">6장</a> · <a href="worksheet/ch07.html">7장</a> / <a href="https://github.com/adminmrobo/creature_math_04_virus/tree/main/python/notebooks">Colab 노트북</a> / <a href="python/check_ai.py">AI 코드 검사기</a></td><td>강의·과제</td></tr>
+    <tr><td>마지막 장</td><td><a href="practice/">실전 연습장 — 껍질 설계실 · 배양실 · 번짐 관찰실</a></td><td>종합 미션</td></tr>
+    <tr><td>놀이터</td><td><a href="playground.html">3D 놀이터 — 일곱 가지를 한꺼번에 바꿔 보기</a></td><td>종합</td></tr>
+  </table>
+  
+
+  <h2>바이러스 봇과 노는 연구실 식구</h2><p class="soon">연구실 식구 그림(설정 시트·표지·장면 4장)을 만드는 중입니다. 그림이 오면 이 자리에 들어갑니다.</p>
+
+  <h2>등장인물</h2>
+  <table>
+    <tr><td><b>박사</b></td><td>연구실 책임자이자 친절한 선생님. 장마다 질문으로 문을 엽니다.</td></tr>
+    <tr><td><b>주판봇</b></td><td>계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.</td></tr>
+    <tr><td><b>초파리</b></td><td>의심이 많습니다. "이걸 눌러 봐"로 실험을 망가뜨려 원리를 드러냅니다.</td></tr>
+    <tr><td><b>하루 · 시아 · 모아</b></td><td>조수들. 수식이 낯선 분 대신 질문하고, 실험 결과를 보고합니다.</td></tr>
+    <tr><td><b>바이러스 봇</b></td><td>이번 편의 주인공. 정이십면체 껍질과 고르게 꽂힌 스파이크를 가진 가상의 복제 봇입니다.</td></tr>
+  </table>
+
+  <h2>실제 놀이터 화면</h2>
+  <div class="cast">
+    <figure><a href="playground.html"><img src="img/preview_zoom.webp" alt="3D 놀이터에서 바이러스 봇 한 마리를 가까이 본 화면. 껍질은 숫자, 꼭짓점은 금색 5, 스파이크 끝은 A·C·G·U" loading="lazy"></a><figcaption><b>한 마리 가까이</b> — 껍질 숫자, 금색 꼭짓점 '5', 스파이크 끝 A·C·G·U</figcaption></figure>
+    <figure><a href="playground.html?wide=1&td=1"><img src="img/preview_colony.webp" alt="3D 놀이터에서 실험 접시 위에 퍼진 바이러스 봇 무리를 본 화면" loading="lazy"></a><figcaption><b>접시 전체</b> — 떠돌며 복제해 퍼진 무리</figcaption></figure>
+  </div>
+
+  <section id="kg" style="margin-top:36px">
+    <h2>지식 색인</h2>
+    <dl style="display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px"><dt>정이십면체</dt><dd>정삼각형 20장, 꼭짓점 12개, 모서리 30개로 된 닫힌 다면체 <a href="ch01.html">(1장)</a></dd>
+<dt>황금비</dt><dd>φ = (1 + √5) ÷ 2 ≈ 1.618. 정이십면체 꼭짓점 좌표에 들어 있는 수 <a href="ch01.html">(1장)</a></dd>
+<dt>오일러 공식</dt><dd>구멍 없는 다면체에서 꼭짓점 − 모서리 + 면 = 2 <a href="ch01.html">(1장)</a></dd>
+<dt>측지 분할</dt><dd>다면체의 면을 잘게 쪼개고 점을 구 위로 밀어내 둥근 그물을 만드는 방법 <a href="ch02.html">(2장)</a></dd>
+<dt>단위벡터</dt><dd>방향은 그대로 두고 길이를 1로 맞춘 벡터. 점 ÷ 점의 길이 <a href="ch02.html">(2장)</a></dd>
+<dt>10n² + 2</dt><dd>정이십면체를 n칸씩 쪼갰을 때 겹침 없이 센 점 개수 <a href="ch02.html">(2장)</a></dd>
+<dt>황금각</dt><dd>360° × (1 − 1/φ) ≈ 137.5°. 되풀이해 돌아도 앞 자리와 거의 겹치지 않는 각도 <a href="ch03.html">(3장)</a></dd>
+<dt>피보나치 구</dt><dd>높이는 같은 간격, 각도는 황금각씩 돌려 구 위에 점을 고르게 놓는 방법 <a href="ch03.html">(3장)</a></dd>
+<dt>잎차례</dt><dd>식물의 잎·씨앗이 일정한 각도로 돌아가며 놓이는 배열 <a href="ch03.html">(3장)</a></dd>
+<dt>무작위 걸음</dt><dd>걸음마다 방향을 무작위로 정해 움직이는 모형 <a href="ch04.html">(4장)</a></dd>
+<dt>제곱근 법칙</dt><dd>무작위 걸음의 대표 거리 = 걸음 길이 × √(걸음 수) <a href="ch04.html">(4장)</a></dd>
+<dt>확산 계수</dt><dd>단위 시간에 얼마나 넓게 퍼지는지를 나타내는 수 D <a href="ch04.html">(4장)</a></dd>
+<dt>지수 증가</dt><dd>같은 시간마다 같은 비율로 곱해져 늘어나는 변화. N = N₀ × 2^(t/T) <a href="ch05.html">(5장)</a></dd>
+<dt>배가 시간</dt><dd>수가 두 배가 되는 데 걸리는 시간 T <a href="ch05.html">(5장)</a></dd>
+<dt>로그</dt><dd>지수를 거꾸로 구하는 계산. log₂(1,024) = 10 <a href="ch05.html">(5장)</a></dd>
+<dt>로지스틱 성장</dt><dd>늘어나는 양에 남은 자리 비율 (1 − N/K)를 곱해 K에서 멈추는 S자 성장 <a href="ch06.html">(6장)</a></dd>
+<dt>수용 한계</dt><dd>환경이 품을 수 있는 최대 수 K <a href="ch06.html">(6장)</a></dd>
+<dt>점화식</dt><dd>앞의 값으로 다음 값을 구하는 식. N(k+1) = N(k) + r·N(k)·(1 − N(k)/K) <a href="ch06.html">(6장)</a></dd>
+<dt>반응-확산</dt><dd>제자리 변화(반응)와 이웃으로 퍼지기(확산)를 함께 계산하는 모형 <a href="ch07.html">(7장)</a></dd>
+<dt>피셔-KPP 식</dt><dd>확산 + 로지스틱 성장. 경계가 일정한 속도 2√(rD)로 나아감 <a href="ch07.html">(7장)</a></dd>
+<dt>안정 조건</dt><dd>격자 계산이 터지지 않으려면 dt ≤ (칸 간격)² ÷ (4D) <a href="ch07.html">(7장)</a></dd></dl>
+  </section>
+  <section id="export" style="margin-top:28px">
+    <h2>꾸러미 (온톨로지·서지)</h2>
+    <p style="font-size:14px">장·개념·관계(황금비 → 황금각, 지수 증가 → 로지스틱 성장, 무작위 걸음 + 로지스틱 → 반응-확산 등)와 참고 문헌을 JSON 하나로 묶었습니다. <a href="data/ontology.json" download>ontology.json 받기</a></p>
+  </section>
+
+  <footer>
+    글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표<br>
+    creature_math_04_virus · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 그리기 Three.js (MIT) · 바이러스 봇은 실제 병원체가 아닌 가상의 봇이며, 이 콘텐츠는 감염 예측 모형이 아닙니다 · 시리즈 앞 편: <a href="https://adminmrobo.github.io/creature_math_01_jellyfish/">해파리 수학 연구실</a>
+  </footer>
+</main>
+</body>
+</html>

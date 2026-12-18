@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="정이십면체의 삼각형 면을 n × n칸으로 쪼개고, 생긴 점을 구 위로 밀어내 둥근 껍질을 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="2장 각진 공을 둥글게 — 측지 분할과 10n² + 2">
+<meta property="og:description" content="정이십면체의 삼각형 면을 n × n칸으로 쪼개고, 생긴 점을 구 위로 밀어내 둥근 껍질을 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "각진 공을 둥글게 — 측지 분할과 10n² + 2", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["측지 분할", "단위벡터", "10n² + 2"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch02.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 정이십면체</a><a href="ch02.html" class=on>2 측지 분할</a><a href="ch03.html">3 황금각 나선</a><a href="ch04.html">4 무작위 걸음</a><a href="ch05.html">5 두 배씩</a><a href="ch06.html">6 로지스틱</a><a href="ch07.html">7 반응-확산</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">바이러스 수학 연구실 · 2장</div>
+<h1>각진 공을 둥글게 — 측지 분할과 10n² + 2</h1>
+<figure class="hero"><div class="todo" role="img" aria-label="그림 준비 중: 시아가 삼각형 20장짜리 종이 모형과 바이러스 봇을 비교한다. 봇의 껍질은 훨씬 촘촘한 점으로 되어 있다.">그림 준비 중</div><figcaption>시아가 삼각형 20장짜리 종이 모형과 바이러스 봇을 비교한다. 봇의 껍질은 훨씬 촘촘한 점으로 되어 있다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 정이십면체의 삼각형 면을 n × n칸으로 쪼개고, 생긴 점을 구 위로 밀어내 둥근 껍질을 만듭니다.</li><li><b>왜 중요한가:</b> 면을 쪼개기만 하면 여전히 평평한 조각 20장이라 각져 보입니다. 구 위로 밀어내는 한 단계가 있어야 둥글어집니다.</li><li><b>현장에서는:</b> 측지 돔 지붕, 축구공 설계, 3D 프로그램의 &#x27;구 만들기&#x27; 기능이 모두 이 방법을 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 정이십면체</span><i>→</i><span class="on">2 측지 분할</span><i>→</i><span class="">3 황금각 나선</span><i>→</i><span class="">4 무작위 걸음</span><i>→</i><span class="">5 두 배씩</span><i>→</i><span class="">6 로지스틱</span><i>→</i><span class="">7 반응-확산</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>하루 씨, 삼각형 20장짜리 공을 더 둥글게 하려면 어떻게 할까요?</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>삼각형을 더 작게 잘라서 많이 붙이면 될 것 같아요!</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>좋아요. 그런데 잘게 자르기만 하면 정말 둥글어질까요? 오늘은 &#x27;자르기&#x27; 다음에 꼭 필요한 한 단계를 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 삼각형 20장으로는 껍질이 각져 보이고, 스파이크를 꽂을 자리도 꼭짓점 12개뿐입니다.</p>
+      <p><b>앞 방법의 한계</b> — 면마다 점을 더 찍어도 그 점들은 평평한 면 위에 있습니다. 면 가운데 점은 공의 표면보다 안쪽으로 움푹 들어가 있습니다(거리 0.795).</p>
+      <p><b>해법</b> — ① 한 변을 n칸으로 나눠 면마다 작은 삼각형 n²개를 만들고 ② 모든 점을 가운데에서 거리 1이 되도록 바깥으로 밀어냅니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 풍선 속에 각진 철사 뼈대를 넣고 바람을 불면, 철사 위의 점들이 모두 풍선 표면으로 밀려 나가는 것과 같습니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 10n² + 2는 어디서 나온 식이에요? 외워야 해요?</div></div>
+      <p class="school">학교 수학으로 보면: 등차수열의 합(1 + 2 + … + (n+1)), 벡터를 길이로 나눠 단위벡터 만들기</p>
+      <div class="formula">면 위의 점 = (i·A + j·B + k·C) ÷ n,   i + j + k = n<br>구로 밀어내기: 점 ÷ (점의 길이)<br>점 = 10n² + 2,  작은 삼각형 = 20n²,  모서리 = 30n²</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>A, B, C</b></td><td>큰 삼각형의 세 꼭짓점</td></tr><tr><td><b>i, j, k</b></td><td>세 꼭짓점 쪽으로 몇 칸씩 기울었나. 합이 언제나 n</td></tr><tr><td><b>÷ 길이</b></td><td>방향은 그대로 두고 거리만 1로 맞추기 (구 위로 밀어내기)</td></tr><tr><td><b>10n² + 2</b></td><td>모서리·꼭짓점에서 겹치는 점을 하나로 합친 개수</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>n = 3이면 면 하나의 작은 삼각형 3² = 9개, 모두 20 × 9 = <b>180</b>개</li><li>모서리 = 작은 삼각형 180 × 3 ÷ 2 = <b>270</b>개</li><li>오일러 공식으로 점 = 2 + 모서리 − 면 = 2 + 270 − 180 = <b>92</b>개</li><li>식으로 확인: 10 × 3² + 2 = <b>92</b></li><li>평평한 면 가운데까지 거리 = <b>0.795</b> → 밀어내면 1</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="하루"><div><b>하루</b> 외울 필요가 없네요! 1장의 오일러 공식 하나로 점 개수가 바로 나와요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 한 변을 세 칸으로 나눈 삼각형, 오른쪽은 평평한 면 위의 점을 원 위로 밀어내는 화살표">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(60 30)">
+<polygon points="150,0 300,240 0,240" fill="#eaf7f0" stroke="#2e9d6a" stroke-width="2.5"/>
+<g stroke="#2e9d6a" stroke-width="1.2">
+<line x1="100" y1="80" x2="200" y2="80"/><line x1="50" y1="160" x2="250" y2="160"/>
+<line x1="100" y1="80" x2="200" y2="240"/><line x1="50" y1="160" x2="100" y2="240"/><line x1="200" y1="80" x2="100" y2="240"/><line x1="250" y1="160" x2="200" y2="240"/>
+</g>
+<g fill="#e0952f"><circle cx="150" cy="0" r="6"/><circle cx="300" cy="240" r="6"/><circle cx="0" cy="240" r="6"/></g>
+<g fill="#2f7fb8"><circle cx="100" cy="80" r="5"/><circle cx="200" cy="80" r="5"/><circle cx="50" cy="160" r="5"/><circle cx="150" cy="160" r="5"/><circle cx="250" cy="160" r="5"/><circle cx="100" cy="240" r="5"/><circle cx="200" cy="240" r="5"/></g>
+<text x="150" y="268" text-anchor="middle" font-size="14" fill="#5b6878">n = 3: 작은 삼각형 3² = 9개</text>
+</g>
+<g transform="translate(470 40)">
+<path d="M20 220 A180 180 0 0 1 340 220" fill="none" stroke="#2f7fb8" stroke-width="2.5"/>
+<line x1="20" y1="220" x2="340" y2="220" stroke="#2e9d6a" stroke-width="2.5"/>
+<line x1="180" y1="220" x2="180" y2="40" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<circle cx="180" cy="220" r="7" fill="#e0952f"/><circle cx="180" cy="60" r="7" fill="#2f7fb8"/>
+<path d="M180 210 L180 76" stroke="#e2577f" stroke-width="2.5" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2577f"/></marker></defs>
+<text x="196" y="150" font-size="15" fill="#1b2430">÷ 길이 (밀어내기)</text>
+<text x="196" y="236" font-size="14" fill="#5b6878">평평한 면 위: 거리 0.795</text>
+<text x="196" y="56" font-size="14" fill="#5b6878">공 표면: 거리 1</text>
+</g>
+</svg><figcaption>왼쪽: 한 변을 3칸으로 나누면 작은 삼각형 9개가 생깁니다. 오른쪽: 평평한 면 위의 점(주황)을 같은 방향으로 거리 1까지 밀어내면 공 표면(파랑)에 놓입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>n을 8까지 올려 보세요. 그다음 &#x27;구로 밀어내지 않기&#x27;를 켜 볼까요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>점이 642개나 됩니다! 점이 많으니 당연히 둥글겠죠!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>어? 밀어내기를 켜니까 점이 아무리 많아도 삼각형 20장 모양 그대로야. 주황 점이 면 가운데에 몰려 있어.</div></div><div class="say "><img src="img/cast/haru.webp" alt="하루" width="52" height="52"><div class="b"><span class="who">하루</span>점 개수가 아니라 &#x27;밀어내기&#x27;가 둥글게 만드는 거였어요.</div></div></div>
+  <div id="anim" data-hint="n을 1, 2, 3으로 올리며 점 개수가 12, 42, 92로 늘어나는지 확인하세요." data-alt="각진 공을 둥글게 — 측지 분할과 10n² + 2 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?freq=3&spikes=0">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="2장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>종이접기로 공을 접을 때, 삼각형을 잘게 접은 다음 안에 바람을 불어 넣으면 둥글게 부풀어 오릅니다. 접기는 &#x27;쪼개기&#x27;, 바람은 &#x27;밀어내기&#x27;입니다.</p></div><div><h3>현장에서는</h3><p>3D 프로그램에는 &#x27;정이십면체 구(icosphere)&#x27; 만들기 기능이 있어, 쪼갠 칸 수만 정하면 이 방법으로 둥근 그물을 만듭니다. 측지 돔 건축은 같은 원리로 길이가 몇 종류뿐인 막대로 큰 지붕을 짓습니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>밀어낸 뒤에는 작은 삼각형들의 크기가 조금씩 다릅니다(꼭짓점 근처가 조금 작음). 여기서는 그 차이를 고르게 맞추지 않고 그대로 두었습니다. 실제 바이러스 껍질의 조각 수를 정하는 이론(T 번호)은 이보다 더 다양한 쪼개기 방법을 다룹니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch02_geodesic.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>(i * V[a] + j * V[b] + k * V[c]) / n</code></td><td>큰 삼각형 안의 한 점 (세 꼭짓점을 i : j : k로 섞기)</td></tr><tr><td><code>pts[tuple(np.round(p, 6))]</code></td><td>모서리에서 겹치는 점은 하나로 합치기</td></tr><tr><td><code>p / np.linalg.norm(p)</code></td><td>구 위로 밀어내기 (길이로 나누기)</td></tr></table>
+    <pre class="code"><code># 2장 측지 분할 — 삼각형 면을 n×n 칸으로 쪼개고 구 위로 밀어내기
+# 실행: python ch02_geodesic.py  →  ch02_geodesic.png
+import itertools
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PHI = (1 + 5 ** 0.5) / 2
+V = np.array([p for a in (-1, 1) for b in (-PHI, PHI) for p in ((0, a, b), (a, b, 0), (b, 0, a))], float)
+F = [t for t in itertools.combinations(range(12), 3)
+     if all(abs(np.linalg.norm(V[a] - V[b]) - 2) &lt; 1e-9 for a, b in itertools.combinations(t, 2))]
+R0 = np.linalg.norm(V[0])                         # 꼭짓점까지 거리 1.902
+
+def geodesic(n, flat=False):
+    pts = {}
+    for a, b, c in F:
+        for i in range(n + 1):
+            for j in range(n + 1 - i):
+                k = n - i - j
+                p = (i * V[a] + j * V[b] + k * V[c]) / n / R0     # 면 위의 점 (꼭짓점까지 거리 1)
+                pts[tuple(np.round(p, 6))] = p if flat else p / np.linalg.norm(p)   # 구 위로 밀어내기
+    return np.array(list(pts.values()))
+
+for n in range(1, 7):
+    print(f&quot;n = {n}: 점 {len(geodesic(n))}개  (10 × {n}² + 2 = {10 * n * n + 2}),  작은 면 {20 * n * n}개,  모서리 {30 * n * n}개&quot;)
+c = (V[F[0][0]] + V[F[0][1]] + V[F[0][2]]) / 3 / R0
+print(&quot;평평한 면 가운데까지 거리 =&quot;, round(float(np.linalg.norm(c)), 3), &quot;→ 밀어내면 1&quot;)
+flat = np.linalg.norm(geodesic(4, flat=True), axis=1)
+print(&quot;n=4 평평할 때 거리 가장 작은 값 =&quot;, round(float(flat.min()), 3), &quot; 가장 큰 값 =&quot;, round(float(flat.max()), 3))
+
+fig = plt.figure(figsize=(9, 4.2), dpi=110)
+for k, (flatq, title) in enumerate(((True, &quot;n=4, flat faces&quot;), (False, &quot;n=4, pushed onto the sphere&quot;))):
+    ax = fig.add_subplot(1, 2, k + 1, projection=&quot;3d&quot;)
+    P = geodesic(4, flat=flatq)
+    ax.scatter(*P.T, c=np.linalg.norm(P, axis=1), cmap=&quot;viridis&quot;, s=10, vmin=0.79, vmax=1)
+    ax.set_title(title + f&quot;  ({len(P)} points)&quot;); ax.set_box_aspect((1, 1, 1)); ax.axis(&quot;off&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_geodesic.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">n = 1: 점 12개  (10 × 1² + 2 = 12),  작은 면 20개,  모서리 30개
+n = 2: 점 42개  (10 × 2² + 2 = 42),  작은 면 80개,  모서리 120개
+n = 3: 점 92개  (10 × 3² + 2 = 92),  작은 면 180개,  모서리 270개
+n = 4: 점 162개  (10 × 4² + 2 = 162),  작은 면 320개,  모서리 480개
+n = 5: 점 252개  (10 × 5² + 2 = 252),  작은 면 500개,  모서리 750개
+n = 6: 점 362개  (10 × 6² + 2 = 362),  작은 면 720개,  모서리 1080개
+평평한 면 가운데까지 거리 = 0.795 → 밀어내면 1
+n=4 평평할 때 거리 가장 작은 값 = 0.809  가장 큰 값 = 1.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch02_geodesic.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch02_geodesic.webp" alt="각진 공을 둥글게 — 측지 분할과 10n² + 2 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch02_geodesic.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 정이십면체를 측지 분할하는 코드를 써 줘.
+- 정이십면체 꼭짓점은 (0, ±1, ±φ)와 그 순환, φ = (1 + √5) / 2. 거리 2인 세 점이 면.
+- 면 (A, B, C)마다 i + j + k = n인 모든 (i, j, k)로 점 (iA + jB + kC) / n을 만든다.
+- 모든 점을 꼭짓점까지 거리(1.902)로 나눠, 꼭짓점이 반지름 1이 되게 한다.
+- 모서리에서 겹치는 점은 하나로 합친다.
+- flat=False이면 점을 길이로 나눠 구 위로 밀어내고, flat=True이면 그대로 둔다.
+- n = 1~6일 때 점 개수와 10n² + 2를 나란히 출력한다.
+- 평평한 면 가운데까지의 거리를 소수 셋째 자리까지 출력한다.
+- n = 4의 평평한 경우와 밀어낸 경우를 3D 산점도로 나란히 그린다. 그래프 글자는 영어로 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>겹치는 점을 합치지 않아 점이 면마다 따로 세어지는지 — n = 3에서 92가 아니라 200이 나오면 합치기를 빼먹은 것입니다.</li><li>밀어내기를 빼먹어 평평한 점을 그대로 쓰는지 — 모든 점의 거리가 1인지 확인하세요.</li><li>부동소수점 오차 때문에 같은 점을 다른 점으로 보는지 — 좌표를 반올림해서 비교해야 합니다.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 10 × 5² + 2 = 252개입니다." data-wrong="10 × n² + 2에 n = 5를 넣어 보세요. 마지막 + 2(꼭짓점 몫)를 잊지 마세요."><b>질문 1. 한 변을 5칸으로 쪼개면(n = 5) 껍질의 점은 몇 개일까요?</b><div class="opts"><button class="opt" data-ok="1">252개</button><button class="opt" data-ok="0">250개</button><button class="opt" data-ok="0">500개</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 면 하나에 2² = 4개, 20면이니 80개입니다." data-wrong="면 하나에 n²개씩 생기고, 면은 20개예요."><b>질문 2. n = 2로 쪼개면 작은 삼각형은 모두 몇 개일까요?</b><div class="opts"><button class="opt" data-ok="0">40개</button><button class="opt" data-ok="1">80개</button><button class="opt" data-ok="0">42개</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 면 가운데 점은 거리 0.795로 움푹 들어가 있어 각진 모양이 남습니다." data-wrong="2장 실험에서 &#x27;구로 밀어내지 않기&#x27;를 켜고 거리 범위를 보세요."><b>질문 3. &#x27;구로 밀어내기&#x27;를 빼면 어떻게 될까요?</b><div class="opts"><button class="opt" data-ok="0">점이 늘어난다</button><button class="opt" data-ok="1">점은 많아도 삼각형 20장 모양 그대로 각져 있다</button><button class="opt" data-ok="0">공이 더 커진다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>쪼개기와 밀어내기, 두 단계면 각진 공이 둥글어집니다. 다음 장에서는 이 둥근 껍질에 스파이크를 고르게 꽂는 법을 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← 앞 장</small>1장 정이십면체</a><a class="next" href="ch03.html"><small>다음 장 →</small>3장 황금각 나선</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>측지 분할</dt><dd>다면체의 면을 잘게 쪼개고 점을 구 위로 밀어내 둥근 그물을 만드는 방법</dd><dt>단위벡터</dt><dd>방향은 그대로 두고 길이를 1로 맞춘 벡터. 점 ÷ 점의 길이</dd><dt>10n² + 2</dt><dd>정이십면체를 n칸씩 쪼갰을 때 겹침 없이 센 점 개수</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 실제 병원체가 아닌 가상의 봇입니다</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>

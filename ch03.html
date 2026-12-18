@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 스파이크를 고르게 꽂으려면 — 황금각 137.5° · 바이러스 수학 연구실</title>
+<meta name="author" content="안상선 ((주)M-Robo 대표)">
+<meta name="description" content="봇의 공 모양 껍질 위에 스파이크 60개를 뭉치거나 비는 곳 없이 꽂습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3장 스파이크를 고르게 꽂으려면 — 황금각 137.5°">
+<meta property="og:description" content="봇의 공 모양 껍질 위에 스파이크 60개를 뭉치거나 비는 곳 없이 꽂습니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "스파이크를 고르게 꽂으려면 — 황금각 137.5°", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["황금각", "피보나치 구", "잎차례"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch03.html"}</script>
+</head>
+<body>
+<main>
+<nav class="topnav" aria-label="장 목록"><a href="index.html">처음</a><a href="ch01.html">1 정이십면체</a><a href="ch02.html">2 측지 분할</a><a href="ch03.html" class=on>3 황금각 나선</a><a href="ch04.html">4 무작위 걸음</a><a href="ch05.html">5 두 배씩</a><a href="ch06.html">6 로지스틱</a><a href="ch07.html">7 반응-확산</a><a href="practice/">마지막 장 연습장</a><a href="playground.html">놀이터</a></nav>
+<div class="kicker">바이러스 수학 연구실 · 3장</div>
+<h1>스파이크를 고르게 꽂으려면 — 황금각 137.5°</h1>
+<figure class="hero"><div class="todo" role="img" aria-label="그림 준비 중: 모아가 해바라기 한 송이를 들고, 씨앗의 나선 무늬와 바이러스 봇의 고르게 꽂힌 스파이크가 같은 규칙이라는 것을 가리킨다.">그림 준비 중</div><figcaption>모아가 해바라기 한 송이를 들고, 씨앗의 나선 무늬와 바이러스 봇의 고르게 꽂힌 스파이크가 같은 규칙이라는 것을 가리킨다.</figcaption></figure>
+
+<div class="three">
+  <h3>처음 오신 분께 — 이 장을 3줄로</h3>
+  <ol><li><b>무엇을:</b> 봇의 공 모양 껍질 위에 스파이크 60개를 뭉치거나 비는 곳 없이 꽂습니다.</li><li><b>왜 중요한가:</b> 격자처럼 줄 맞춰 꽂으면 극(꼭대기) 근처가 촘촘하고 가운데가 성깁니다. 개수가 바뀌어도 늘 고른 방법이 필요합니다.</li><li><b>현장에서는:</b> 해바라기 씨앗, 솔방울 비늘, 구 위에 센서나 조명을 고르게 배치하는 문제가 모두 같은 각도를 씁니다.</li></ol>
+  <p class="note">코드와 수식을 몰라도 됩니다. 파이썬 코드는 맨 아래 접기 상자에 있습니다.</p>
+  <div class="map" aria-label="전체 지도"><span class="">1 정이십면체</span><i>→</i><span class="">2 측지 분할</span><i>→</i><span class="on">3 황금각 나선</span><i>→</i><span class="">4 무작위 걸음</span><i>→</i><span class="">5 두 배씩</span><i>→</i><span class="">6 로지스틱</span><i>→</i><span class="">7 반응-확산</span></div>
+</div>
+<nav class="jump" aria-label="이 장 안에서 바로 가기"><a href="#situation">① 상황</a><a href="#why">② 왜</a><a href="#diagram">③ 그림</a><a href="#experiment">④ 실험</a><a href="#meaning">⑤ 뜻</a><a href="#python">⑥ 파이썬</a><a href="#prompt">⑦ 프롬프트</a><a href="#quiz">⑧ 질문</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 상황 — 오늘의 질문</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>모아 씨, 공 위에 핀 60개를 고르게 꽂으라고 하면 어떻게 하겠어요?</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>지구본처럼 위도마다 몇 개씩 줄 맞춰 꽂을 것 같아요.</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>그러면 북극 근처에 핀이 몰려요. 오늘은 &#x27;한 개 꽂고, 조금 내려가서, 137.5°만큼 돌고&#x27;를 되풀이하는 방법을 봅니다.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 왜 이 방법을 쓰나</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>왜 이 방법을 쓰나</h3>
+      <p><b>문제 상황</b> — 스파이크를 꽂는 자리가 한쪽에 몰리면 봇이 기울어 보이고, 빈 곳이 생기면 무늬가 어색합니다.</p>
+      <p><b>앞 방법의 한계</b> — 위도·경도 격자는 극으로 갈수록 점이 몰립니다. 2장의 측지 분할은 고르지만 점 개수가 12, 42, 92…처럼 정해진 수만 됩니다.</p>
+      <p><b>해법</b> — 높이는 위에서 아래로 같은 간격씩 내려가고, 하나 꽂을 때마다 137.5°씩 돕니다. 이 각도는 몇 바퀴를 돌아도 앞서 꽂은 자리와 거의 겹치지 않습니다.</p>
+      <div class="easy"><b>쉽게 말하면</b> 케이크 위에 딸기를 하나 올리고 접시를 조금 돌리는 일을 되풀이할 때, 가장 고르게 퍼지는 &#x27;돌리는 각도&#x27;가 137.5°입니다.</div>
+    </div>
+    <div class="box math">
+      <h3>수학 수식을 어려워하는 조수가 대신 물어봅니다</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 왜 하필 137.5°예요? 딱 떨어지는 120°나 180°가 더 좋지 않아요?</div></div>
+      <p class="school">학교 수학으로 보면: 원의 각도 360°, 무리수와 유리수, 1장의 황금비 φ</p>
+      <div class="formula">황금각 = 360° × (1 − 1/φ) = 137.5°<br>i번째 스파이크: 높이 y = 1 − 2(i + 0.5)/N,  반지름 r = √(1 − y²),  각도 = i × 137.5°</div>
+      <table class="parts"><tr><th>조각</th><th>읽는 법과 뜻</th></tr><tr><td><b>1 − 1/φ</b></td><td>0.382. 한 바퀴의 38.2%만큼 돈다는 뜻</td></tr><tr><td><b>y</b></td><td>위(1)에서 아래(−1)로 같은 간격씩 내려가는 높이</td></tr><tr><td><b>r = √(1 − y²)</b></td><td>그 높이에서 공 단면 원의 반지름 (피타고라스 정리)</td></tr><tr><td><b>고른 정도</b></td><td>가장 가까운 이웃까지 거리의 최솟값 ÷ 평균. 1이면 완전히 고름</td></tr></table>
+      <h3 style="margin-top:12px">숫자로 한 번 해 보기</h3>
+      <ul class="calc"><li>1/φ = 1 ÷ 1.618 = 0.618, 1 − 0.618 = 0.382</li><li>360° × 0.382 = <b>137.5°</b></li><li>1번째 137.5°, 2번째 275.0°, 3번째 412.5° − 360° = <b>52.5°</b> — 앞 자리 사이의 빈 곳으로 들어감</li><li>N = 60이면 맨 위 스파이크 높이 y = 1 − 1/60 = <b>0.983</b></li><li>60개를 꽂았을 때 고른 정도: 137.5°는 <b>0.933</b>, 120°는 0.760, 180°는 0.739</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="모아"><div><b>모아</b> 120°는 세 번 돌면 처음 자리로 돌아와서 세 줄로 몰리는 거군요. 137.5°는 절대 딱 맞아떨어지지 않아서 빈 곳을 찾아 들어가는 거고요.</div></div>
+    </div>
+  </div>
+  <p class="relax">여기서 한 번 멈춰도 괜찮아요. 위 계산은 아래 실험 패널과 파이썬 코드에서 똑같은 값으로 다시 나옵니다.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 그림으로 보기</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="왼쪽은 137.5도씩 돌며 놓인 처음 여덟 개 점, 오른쪽은 120도씩 돌아 세 줄로 몰린 점">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(215 140)">
+<circle r="110" fill="none" stroke="#e3e8ee"/>
+<g fill="#2e9d6a">
+<circle cx="-23.6" cy="-21.6" r="7"/><circle cx="3.9" cy="45.1" r="7"/><circle cx="33.7" cy="-44.0" r="7"/><circle cx="-63.0" cy="11.1" r="7"/><circle cx="60.3" cy="38.4" r="7"/><circle cx="-20.3" cy="-75.7" r="7"/><circle cx="-39.1" cy="75.1" r="7"/><circle cx="85.1" cy="-31.0" r="7"/>
+</g>
+<text x="-14.6" y="-29.6" font-size="15" fill="#1b2430">1</text><text x="12.9" y="37.1" font-size="15" fill="#1b2430">2</text><text x="42.7" y="-52.0" font-size="15" fill="#1b2430">3</text>
+<text x="0" y="140" text-anchor="middle" font-size="14" fill="#5b6878">137.5°씩: 새 점이 늘 빈 곳으로 들어감</text>
+</g>
+<g transform="translate(645 140)">
+<circle r="110" fill="none" stroke="#e3e8ee"/>
+<g fill="#e2577f">
+<circle cx="-16.0" cy="-27.7" r="7"/><circle cx="-22.6" cy="39.2" r="7"/><circle cx="55.4" cy="0.0" r="7"/><circle cx="-32.0" cy="-55.4" r="7"/><circle cx="-35.8" cy="62.0" r="7"/><circle cx="78.4" cy="0.0" r="7"/><circle cx="-42.3" cy="-73.3" r="7"/><circle cx="-45.3" cy="78.4" r="7"/>
+</g>
+<text x="-7.0" y="-35.7" font-size="15" fill="#1b2430">1</text><text x="-13.6" y="31.2" font-size="15" fill="#1b2430">2</text><text x="64.4" y="-8.0" font-size="15" fill="#1b2430">3</text>
+<text x="0" y="140" text-anchor="middle" font-size="14" fill="#5b6878">120°씩: 세 번이면 제자리 → 세 줄로 몰림</text>
+</g>
+</svg><figcaption>왼쪽: 137.5°씩 돌면 새 점이 앞서 놓인 점 사이의 빈 곳으로 들어갑니다. 오른쪽: 120°는 세 번 돌면 제자리라 점이 세 줄에만 놓입니다.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 직접 움직여 보기</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>각도를 137.5°에서 120°로 바꿔 보세요. 해바라기와 봇이 어떻게 변하나요?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="주판봇" width="52" height="52"><div class="b"><span class="who">주판봇</span>120°가 딱 떨어지니 계산이 깔끔합니다! 고른 정도도 분명 높겠지요!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="초파리" width="52" height="52"><div class="b"><span class="who">초파리</span>깔끔하긴 한데 씨앗이 바퀴살처럼 세 줄로 뻗었어. 스파이크도 세 줄로 몰렸고, 고른 정도가 빨간색이야.</div></div><div class="say "><img src="img/cast/moa.webp" alt="모아" width="52" height="52"><div class="b"><span class="who">모아</span>137.5°로 되돌리니 다시 해바라기 무늬가 돼요. 개수를 200개로 늘려도 고르게 퍼지고요.</div></div></div>
+  <div id="anim" data-hint="각도를 0.1°씩 움직여 보세요. 137.5°에서 조금만 벗어나도 해바라기에 바퀴살 무늬가 생깁니다." data-alt="스파이크를 고르게 꽂으려면 — 황금각 137.5° 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?spikes=60&angle=137.5">3D 놀이터에서 이 값 바꿔 보기 →</a>
+  <details class="fold"><summary>15초 쇼츠로 다시 보기 <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3장 15초 쇼츠: 질문, 실험 화면, 숫자 자막 세 개"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 이 숫자가 뜻하는 것</h2>
+  <div class="cols"><div><h3>일상으로 치면</h3><p>피자를 여러 번 나눠 먹을 때, 매번 &#x27;직전 조각에서 137.5°만큼 떨어진 곳&#x27;을 자르면 어느 순간 멈춰도 조각 크기가 비교적 고르게 남습니다.</p></div><div><h3>현장에서는</h3><p>식물학에서는 잎과 씨앗이 이 각도로 배열되는 현상을 잎차례(엽서)라고 부릅니다. 공학에서는 구 위에 안테나, 조명, 측정 지점을 고르게 놓을 때 이 &#x27;피보나치 구&#x27; 배치를 씁니다.</p></div></div>
+  <div class="limit"><h3>이 방법의 한계 — 여기서는 단순하게 봤어요</h3><p>고른 정도는 개수에 따라 조금씩 오르내립니다. 예를 들어 60개일 때는 137°가 137.5°보다 점수가 조금 더 높게 나옵니다. 황금각은 어떤 개수에서도 &#x27;꽤 고른&#x27; 배치를 보장하는 각도이지, 매번 가장 좋은 각도는 아닙니다.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 파이썬으로 같은 값 확인하기</h2>
+  <p>아래 코드는 이 장의 계산을 그대로 옮긴 것입니다. 실제로 실행한 출력과 그림을 함께 실었습니다.</p>
+  <details class="fold"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다) <span class="sub">python/ch03_spiral.py</span></summary><div class="in">
+    <table class="parts"><tr><th>코드 한 줄</th><th>뜻</th></tr><tr><td><code>GOLDEN = 360 * (1 - 1 / PHI)</code></td><td>황금각 137.5°</td></tr><tr><td><code>y = 1 - 2 * (i + 0.5) / N</code></td><td>위에서 아래로 같은 간격의 높이</td></tr><tr><td><code>th = np.radians(angle) * i</code></td><td>i번째는 angle × i만큼 돈 자리</td></tr><tr><td><code>nn.min() / nn.mean()</code></td><td>고른 정도 = 가장 가까운 이웃 거리의 최솟값 ÷ 평균</td></tr></table>
+    <pre class="code"><code># 3장 황금각 나선 — 137.5°씩 돌며 스파이크 60개를 구 위에 고르게 꽂기
+# 실행: python ch03_spiral.py  →  ch03_spiral.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PHI = (1 + 5 ** 0.5) / 2
+GOLDEN = 360 * (1 - 1 / PHI)                       # 황금각 137.507…°
+
+def spiral(N, angle):
+    i = np.arange(N)
+    y = 1 - 2 * (i + 0.5) / N                      # 위에서 아래로 같은 간격
+    r = np.sqrt(1 - y * y)
+    th = np.radians(angle) * i                     # 하나 꽂을 때마다 angle만큼 돌기
+    return np.stack([r * np.cos(th), y, r * np.sin(th)], 1)
+
+def evenness(P):
+    D = np.linalg.norm(P[:, None] - P[None], axis=2); np.fill_diagonal(D, 9)
+    nn = D.min(1)
+    return nn.min() / nn.mean()                    # 가장 가까운 이웃 거리: 최솟값 ÷ 평균 (1이면 완전히 고름)
+
+print(&quot;황금각 =&quot;, round(GOLDEN, 3), &quot;°&quot;)
+print(&quot;1번째 137.5°, 2번째&quot;, round(2 * GOLDEN % 360, 1), &quot;°, 3번째&quot;, round(3 * GOLDEN % 360, 1), &quot;°&quot;)
+for a in (GOLDEN, 120, 180, 90):
+    print(f&quot;각도 {a:.3f}° → 고른 정도 {evenness(spiral(60, a)):.3f}&quot;)
+
+fig, axs = plt.subplots(1, 3, figsize=(10, 3.6), dpi=110)
+for ax, a in zip(axs, (GOLDEN, 120, 180)):
+    P = spiral(60, a); front = P[:, 2] &gt; 0
+    ax.scatter(P[front, 0], P[front, 1], s=30, color=&quot;#2e9d6a&quot;); ax.scatter(P[~front, 0], P[~front, 1], s=12, color=&quot;#c9d3dd&quot;)
+    ax.set_title(f&quot;{a:.1f} deg: evenness {evenness(P):.2f}&quot;); ax.set_aspect(&quot;equal&quot;); ax.axis(&quot;off&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_spiral.png&quot;)
+</code></pre>
+    <h3>실행하면 나오는 출력</h3>
+    <div class="out">황금각 = 137.508 °
+1번째 137.5°, 2번째 275.0 °, 3번째 52.5 °
+각도 137.508° → 고른 정도 0.933
+각도 120.000° → 고른 정도 0.760
+각도 180.000° → 고른 정도 0.739
+각도 90.000° → 고른 정도 0.779</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch03_spiral.ipynb">Colab에서 바로 실행하기 (설치 없이) →</a></p>
+  <figure class="result"><img src="img/py/ch03_spiral.webp" alt="스파이크를 고르게 꽂으려면 — 황금각 137.5° 파이썬 실행 결과 그래프" loading="lazy"><figcaption class="kicker">python/ch03_spiral.py 실행 결과</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 이 코드를 AI에게 만들게 하려면</h2>
+  <div class="prompt"><h3>코드를 만드는 프롬프트</h3><button class="btn copy">프롬프트 복사</button><pre>파이썬(numpy, matplotlib)으로 구 위에 점 N개를 황금각 나선으로 놓는 코드를 써 줘.
+- 황금비 φ = (1 + √5) / 2, 황금각 = 360 × (1 − 1/φ)도.
+- i = 0 … N−1에 대해 y = 1 − 2(i + 0.5)/N, r = √(1 − y²), 각도 θ = i × angle (라디안으로 바꿔서).
+- 점 = (r cos θ, y, r sin θ).
+- 고른 정도 = (각 점에서 가장 가까운 다른 점까지 거리)의 최솟값 ÷ 평균.
+- 황금각을 소수 셋째 자리까지, 1·2·3번째 점의 각도(360으로 나눈 나머지)를 출력한다.
+- N = 60에서 각도 황금각, 120, 180, 90일 때 고른 정도를 소수 셋째 자리까지 출력한다.
+- 세 각도의 배치를 앞에서 본 그림으로 나란히 그린다. 그래프 글자는 영어로 쓴다.</pre></div>
+  <div class="aicheck"><h3>AI 판단 코너 — AI가 낸 코드에서 이것부터 확인하세요</h3><ol><li>도(°)를 라디안으로 바꾸지 않고 cos, sin에 넣는지 — 137.5를 그대로 넣으면 엉뚱한 배치가 됩니다.</li><li>높이를 −1에서 1까지 linspace로 잡아 양 끝 점이 극에 딱 붙는지 — (i + 0.5)로 반 칸 띄워야 합니다.</li><li>가장 가까운 이웃을 찾을 때 자기 자신(거리 0)을 빼지 않는지 — 고른 정도가 0으로 나오면 의심하세요.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">위 목록은 이런 코드를 만들 때 흔히 생기는 실수 유형입니다. 실제로 확인하려면 AI가 만든 코드를 <code>ai.py</code>로 저장하고 <a href="python/check_ai.py">check_ai.py</a>로 기준값과 대조하세요: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 확인 질문</h2>
+  <div class="quiz" data-right="맞아요. 3 × 137.5° = 412.5°, 한 바퀴(360°)를 빼면 52.5°입니다. 1번째(137.5°)와 2번째(275°) 사이의 빈 곳입니다." data-wrong="3 × 137.5°를 구한 뒤, 한 바퀴 360°를 빼 보세요."><b>질문 1. 황금각으로 돌 때, 3번째 스파이크는 몇 도 자리에 꽂힐까요? (360°로 나눈 나머지)</b><div class="opts"><button class="opt" data-ok="0">412.5°</button><button class="opt" data-ok="1">52.5°</button><button class="opt" data-ok="0">137.5°</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 − 1/φ = 0.382입니다. (61.8%를 반대 방향으로 도는 것과 같은 배치예요.)" data-wrong="1 − 1/φ = 1 − 0.618을 계산해 보세요."><b>질문 2. 한 바퀴의 몇 %를 돌면 황금각일까요?</b><div class="opts"><button class="opt" data-ok="1">약 38.2%</button><button class="opt" data-ok="0">약 61.8%</button><button class="opt" data-ok="0">50%</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 세 번 돌면 360°로 제자리라 세 갈래 줄에만 놓입니다. 고른 정도도 0.760으로 떨어집니다." data-wrong="120°를 세 번 더하면 몇 도인지 생각해 보세요."><b>질문 3. 돌리는 각도를 120°로 하면 스파이크가 어떻게 놓일까요?</b><div class="opts"><button class="opt" data-ok="1">세 줄로 몰린다</button><button class="opt" data-ok="0">더 고르게 퍼진다</button><button class="opt" data-ok="0">한 점에 모두 겹친다</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">인쇄용 활동지 (질문 3개 · 실험 기록표 · AI 결과 확인표 · 교사용 답) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="박사" width="52" height="52"><div class="b"><span class="who">박사</span>껍질과 스파이크로 봇 한 마리가 완성되었습니다. 다음 장부터는 봇이 접시 위에서 움직이기 시작합니다. 먼저 아무 방향으로나 떠도는 움직임부터 봅니다.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 앞 장</small>2장 측지 분할</a><a class="next" href="ch04.html"><small>다음 장 →</small>4장 무작위 걸음</a></div>
+
+<section id="kg" aria-label="지식 색인">
+  <h3>지식 색인</h3>
+  <dl><dt>황금각</dt><dd>360° × (1 − 1/φ) ≈ 137.5°. 되풀이해 돌아도 앞 자리와 거의 겹치지 않는 각도</dd><dt>피보나치 구</dt><dd>높이는 같은 간격, 각도는 황금각씩 돌려 구 위에 점을 고르게 놓는 방법</dd><dt>잎차례</dt><dd>식물의 잎·씨앗이 일정한 각도로 돌아가며 놓이는 배열</dd></dl>
+  <p class="kicker">모든 장의 개념과 관계는 <a href="index.html#export">처음 페이지의 꾸러미</a>에서 받을 수 있습니다.</p>
+</section>
+
+<footer class="foot">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">소개</a>) · (주)M-Robo 대표 · 그림: GPT 이미지 · 엔진 <a href="js/virus-core.js">virus-core.js</a> · 실제 병원체가 아닌 가상의 봇입니다</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+</body>
+</html>
