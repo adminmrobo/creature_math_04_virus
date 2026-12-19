@@ -6,6 +6,7 @@ import html, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chapters import CAST, CHAPTERS, MORE_QUIZ
+import toc_cards as TC
 
 SITE = "https://adminmrobo.github.io/creature_math_04_virus/"
 AUTHOR = "안상선"
@@ -307,6 +308,7 @@ STYLE = """<style>
   @media (max-width:640px){ .crew img { height:170px; } }
   .crew figcaption { font-size:13px; color:var(--sub); line-height:1.5; margin-top:6px; text-align:left; }
   .crew figcaption b { display:block; font-size:16px; color:inherit; text-align:center; margin-bottom:2px; color:#1b2430; }
+  /*TOC*/
   .cast { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
   @media (max-width:640px){ .cast { grid-template-columns:1fr; } }
   .cast figure { margin:0; }
@@ -338,6 +340,7 @@ CREW = [
 ]
 
 def index_page():
+    toc_cards = TC.cards_html(CHAPTERS, E)
     toc = "".join(f'<tr><td>{c["num"]}</td><td><a href="{c["slug"]}.html">{E(c["title"])}</a></td><td>{E(c["kg"][0][0])}</td></tr>' for c in CHAPTERS)
     ws = " · ".join(f'<a href="worksheet/{c["slug"]}.html">{c["num"]}장</a>' for c in CHAPTERS)
     kg = "\n".join(f'<dt>{E(a)}</dt><dd>{E(b)} <a href="{c["slug"]}.html">({c["num"]}장)</a></dd>' for c in CHAPTERS for a, b in c["kg"])
@@ -347,8 +350,8 @@ def index_page():
     scenes = [s for s in SCENES if have(s[0])]
     crew = "".join(
         f'<figure><img src="{img}" alt="{E(alt)}" loading="lazy"><figcaption><b>{E(name)}</b>{E(role)}</figcaption></figure>' for img, name, role, alt in CREW)
-    gallery = ('<h2>바이러스 봇과 노는 연구실 식구</h2><div class="crew">' + crew + '</div>' +
-               (('<div class="cast" style="margin-top:18px">' + "".join(
+    gallery = ('<h2>연구실 식구</h2><div class="crew">' + crew + '</div>' +
+               (('<h2>바이러스 봇 개발 및 테스트 과정</h2><div class="cast">' + "".join(
                    f'<figure><img src="{a}" alt="{E(d)}" loading="lazy"><figcaption><b>{E(b)}</b> — {E(c)}</figcaption></figure>' for a, b, c, d in scenes) + "</div>") if scenes else
                 '<p class="soon">식구들이 바이러스 봇과 노는 장면 그림(표지·장면 4장)은 만드는 중입니다. 그림이 오면 이 아래에 들어갑니다.</p>'))
     videos = ""
@@ -411,12 +414,8 @@ def index_page():
   </div>
 
   <h2 id="toc">목차 — 바이러스 봇 속 수학 일곱 가지</h2>
-  <table>
-    <tr><th>장</th><th>제목</th><th>핵심 개념</th></tr>{toc}
-    <tr><td>수업 자료</td><td>장별 인쇄용 활동지 {ws} / <a href="https://github.com/{REPO}/tree/main/python/notebooks">Colab 노트북</a> / <a href="python/check_ai.py">AI 코드 검사기</a></td><td>강의·과제</td></tr>
-    <tr><td>마지막 장</td><td><a href="practice/">실전 연습장 — 껍질 설계실 · 배양실 · 번짐 관찰실</a></td><td>종합 미션</td></tr>
-    <tr><td>놀이터</td><td><a href="playground.html">3D 놀이터 — 일곱 가지를 한꺼번에 바꿔 보기</a></td><td>종합</td></tr>
-  </table>
+  {toc_cards}
+  <p class="toc-more">수업 자료: 장별 인쇄용 활동지 {ws} / <a href="https://github.com/{REPO}/tree/main/python/notebooks">Colab 노트북</a> / <a href="python/check_ai.py">AI 코드 검사기</a></p>
   {videos}
 
   {gallery}
@@ -447,7 +446,7 @@ def index_page():
 """
 
 if __name__ == "__main__":
-    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f: f.write(index_page())
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f: f.write(index_page().replace("  /*TOC*/", TC.CSS))
     for c in CHAPTERS:
         with open(os.path.join(ROOT, c["slug"] + ".html"), "w", encoding="utf-8") as f: f.write(page(c))
         print("wrote", c["slug"] + ".html")
