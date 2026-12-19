@@ -305,7 +305,6 @@ STYLE = """<style>
   .crew figure { margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 10px 12px; text-align:center; }
   .crew img { width:100%; height:200px; object-fit:contain; display:block; }
   @media (max-width:640px){ .crew img { height:170px; } }
-  .crew figure:last-child img { object-fit:cover; border-radius:10px; background:#05101a; }
   .crew figcaption { font-size:13px; color:var(--sub); line-height:1.5; margin-top:6px; text-align:left; }
   .crew figcaption b { display:block; font-size:16px; color:inherit; text-align:center; margin-bottom:2px; color:#1b2430; }
   .cast { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
@@ -335,7 +334,7 @@ CREW = [
     ("img/cast/full/moa.webp", "모아", "조수. 실험을 직접 돌려 보고 결과를 보고합니다.", "밝은 갈색 긴 머리에 흰 프릴 머리띠를 한 모아 전신 그림"),
     ("img/cast/full/jupanbot.webp", "주판봇", "계산은 빠르지만 성급하게 확신합니다. 'AI가 낸 결과'를 맡습니다.", "화면 얼굴에 주판을 든 바퀴 달린 주판봇 그림"),
     ("img/cast/full/fruitfly.webp", "초파리", "의심이 많습니다. 일부러 한 줄을 빼먹어 원리를 드러냅니다.", "빨간 겹눈에 파란 헬멧, 흰 가운을 걸친 초파리 픽셀 그림"),
-    ("img/preview_zoom.webp", "바이러스 봇", "이번 편의 주인공. 정이십면체 껍질과 스파이크를 가진 가상의 복제 봇(실제 병이 아님).", "숫자와 A·C·G·U 글자로 만든 바이러스 봇 한 마리"),
+    ("img/cast/full/virusbot.webp", "바이러스 봇", "이번 편의 주인공. 정이십면체 껍질과 스파이크를 가진 가상의 복제 봇(실제 병이 아님).", "민트색 정이십면체 껍질에 금색 꼭짓점과 보라색 스파이크가 달린 바이러스 봇 설정 그림"),
 ]
 
 def index_page():
