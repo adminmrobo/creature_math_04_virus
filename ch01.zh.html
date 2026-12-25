@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1章 为什么外壳是20个三角形——正二十面体与黄金比 · 病毒数学实验室</title>
+<meta name="author" content="Ahn Sangsun（M-Robo 公司 CEO）">
+<meta name="description" content="用三个数字构造病毒机器人外壳骨架的正二十面体（由20个三角形组成的球体）。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="第 1 章 外壳为什么是 20 个三角形？——正二十面体与黄金比">
+<meta property="og:description" content="用三个数字构造病毒机器人外壳骨架的正二十面体（由20个三角形组成的球体）。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["정이십면체", "황금비", "오일러 공식"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="第1章 为什么外壳是20个三角形——正二十面体与黄金比 · 病毒数学实验室">
+<meta name="dc.title" content="第1章 为什么外壳是20个三角形——正二十面体与黄金比 · 病毒数学实验室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="病毒数学实验室 · creature_math_04_virus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录"><a href="index.html">首页</a><a href="ch01.html" class=on>1 正二十面体</a><a href="ch02.html">2 测地线分割</a><a href="ch03.html">3 黄金角螺线</a><a href="ch04.html">4 随机游走</a><a href="ch05.html">5 两倍增长</a><a href="ch06.html">6 逻辑斯蒂</a><a href="ch07.html">7 反应-扩散</a><a href="practice/">最后一章练习场</a><a href="playground.html">游乐场</a></nav>
+<div class="kicker">病毒数学实验室 · 第1章</div>
+<h1>外壳为什么是20个三角形——正二十面体与黄金比</h1>
+<figure class="hero"><img src="img/scene_01_sia_icosa.webp" alt="西娅拿着用20个正三角形折成的纸模型，与眼前悬浮的病毒机器人外壳比较形状是否相同。" width="1200" height="675"><figcaption>西娅拿着用20个正三角形折成的纸模型，与眼前悬浮的病毒机器人外壳比较形状是否相同。</figcaption></figure>
+
+<div class="three">
+  <h3>初次阅读的读者——本章三句话</h3>
+  <ol><li><b>要做什么：</b>用三个数字构造病毒机器人外壳骨架的正二十面体（由20个三角形组成的球体）。</li><li><b>为什么重要：</b>用同样的小块重复搭出圆形外壳，设计图会变短。只要确定12个顶点，其余部分自然确定。</li><li><b>在现场：</b>足球、测地线穹顶屋顶、3D 地球仪的网格都从同一骨架出发。许多真实病毒的外壳也具有这种对称性。</li></ol>
+  <p class="note">不需要懂代码和公式。Python 代码在最下方的折叠框中。</p>
+  <div class="map" aria-label="整体地图"><span class="on">1 正二十面体</span><i>→</i><span class="">2 测地线分割</span><i>→</i><span class="">3 黄金角螺线</span><i>→</i><span class="">4 随机游走</span><i>→</i><span class="">5 两倍增长</span><i>→</i><span class="">6 逻辑斯蒂</span><i>→</i><span class="">7 反应-扩散</span></div>
+</div>
+<nav class="jump" aria-label="本章内快速导航"><a href="#situation">① 情境</a><a href="#why">② 原因</a><a href="#diagram">③ 图示</a><a href="#experiment">④ 实验</a><a href="#meaning">⑤ 含义</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ 提示词</a><a href="#quiz">⑧ 测验</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 情境——今天的问题</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>西娅，要用完全相同的正三角形做出一个球，需要多少块？</div></div><div class="say "><img src="img/cast/sia.webp" alt="茉雅" width="52" height="52"><div class="b"><span class="who">西娅</span>越多是不是越圆？大概要100块吧？</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>只用完全相同的正三角形，并且让每个顶点处的拼接都相同，最多只能是20块。今天我们就用三个数字来标出这个20块球体的顶点。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② 为什么用这种方法</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>为什么用这种方法</h3>
+      <p><b>问题情境</b>——如果把机器人外壳的每个点都单独确定，设计图会无限变长。想重复使用同一种小块，但平面的小块很难铺成圆球。</p>
+      <p><b>之前方法的局限</b>——正方形6块（正六面体）或正三角形8块（正八面体）也能闭合成球形，但棱角太明显，与球体差距很大。</p>
+      <p><b>解决方法</b>——让每个顶点都有5个正三角形相交，就能用20块闭合成球体。12个顶点只需把 (0, ±1, ±φ) 在三个位置上轮换摆放即可。</p>
+      <div class="easy"><b>简单地说</b>只要有相同的20块小块和一条“小块之间怎么拼”的规则，球体就会自动组装起来。</div>
+    </div>
+    <div class="box math">
+      <h3>不擅长数学公式的助手替大家提问</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="茉雅"><div><b>西娅</b>我第一次见到 φ。为什么偏偏是 1.618 这种不整齐的数？</div></div>
+      <p class="school">用学校数学来看：一元二次方程的根（φ² = φ + 1 的正根），用勾股定理求距离</p>
+      <div class="formula">φ = (1 + √5) ÷ 2 = 1.618<br>顶点：(0, ±1, ±φ), (±1, ±φ, 0), (±φ, 0, ±1)  → 12个<br>顶点 − 棱 + 面 = 2</div>
+      <table class="parts"><tr><th>小块</th><th>阅读方法与含义</th></tr><tr><td><b>φ（phi）</b></td><td>黄金比。长边 ÷ 短边等于 φ 的矩形，切去一个正方形后剩下的部分仍是相同形状</td></tr><tr><td><b>(0, ±1, ±φ)</b></td><td>交换两个符号得到4个点，再轮换三个位置得到12个点</td></tr><tr><td><b>棱长 2</b></td><td>最近两个顶点之间的距离。例：(0, 1, φ) 与 (0, −1, φ)</td></tr><tr><td><b>欧拉公式</b></td><td>没有孔洞的多面体，顶点 − 棱 + 面 始终等于 2</td></tr></table>
+      <h3 style="margin-top:12px">用数字算一遍</h3>
+      <ul class="calc"><li>φ = (1 + 2.236) ÷ 2 = <b>1.618</b></li><li>面20个 × 边3条 = 60，每条棱被两个面共用，60 ÷ 2 = <b>30</b></li><li>面20个 × 顶点3个 = 60，每个顶点有五个面汇聚，60 ÷ 5 = <b>12</b></li><li>12 − 30 + 20 = <b>2</b></li><li>到 (0, 1, φ) 的距离 = √(1 + 2.618) = <b>1.902</b> → 缩小到半径1得到 (0, 0.526, <b>0.851</b>)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="茉雅"><div><b>西娅</b>原来 φ 是让“5个正三角形恰好在一个顶点相接”的那个位置所需的数字，并不是随便的数，而是必需的。</div></div>
+    </div>
+  </div>
+  <p class="relax">这里停下来也没关系。上面的计算会在下面的实验面板和 Python 代码中以相同的数值再次出现。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 用图形来看</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="左图：一个顶点汇聚5个正三角形；右图：长边为短边1.618倍的三个黄金矩形">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(200 150)">
+<polygon points="0,-110 104.6,-34 64.7,89 -64.7,89 -104.6,-34" fill="#eaf7f0" stroke="#2e9d6a" stroke-width="2"/>
+<g stroke="#2e9d6a" stroke-width="1.5"><line x1="0" y1="0" x2="0" y2="-110"/><line x1="0" y1="0" x2="104.6" y2="-34"/><line x1="0" y1="0" x2="64.7" y2="89"/><line x1="0" y1="0" x2="-64.7" y2="89"/><line x1="0" y1="0" x2="-104.6" y2="-34"/></g>
+<circle r="9" fill="#e0952f"/>
+<text x="0" y="132" text-anchor="middle" font-size="14" fill="#5b6878">每个顶点5个正三角形 → 12个顶点 × 5 ÷ 3 = 20块</text>
+</g>
+<g transform="translate(620 150)">
+<rect x="-40" y="-65" width="80" height="129" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<rect x="-65" y="-40" width="129" height="80" fill="none" stroke="#e2577f" stroke-width="3"/>
+<circle cx="-40" cy="-65" r="6" fill="#e0952f"/><circle cx="40" cy="-65" r="6" fill="#e0952f"/><circle cx="-40" cy="64" r="6" fill="#e0952f"/><circle cx="40" cy="64" r="6" fill="#e0952f"/>
+<text x="0" y="-80" text-anchor="middle" font-size="15" fill="#1b2430">短边 2</text>
+<text x="56" y="4" font-size="15" fill="#1b2430">长边 2φ = 3.236</text>
+<text x="0" y="110" text-anchor="middle" font-size="14" fill="#5b6878">三个矩形各4个顶点 = 正二十面体的12个顶点</text>
+</g>
+</svg><figcaption>左：一个顶点汇聚五个正三角形。右：把三个互相垂直的黄金矩形的顶点汇总，就得到正二十面体的12个顶点。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 亲手操作</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>在实验画面中打开“显示三个黄金矩形”。橙色的12个点在哪里？</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="算盘宝" width="52" height="52"><div class="b"><span class="who">算盘宝</span>每个矩形4个顶点，三个矩形就是4 × 3 = 12个！全押这边，正确！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="果蝇" width="52" height="52"><div class="b"><span class="who">果蝇研究员</span>那棱是不是也可以数矩形的边？4 × 3 = 12个！</div></div><div class="say "><img src="img/cast/sia.webp" alt="茉雅" width="52" height="52"><div class="b"><span class="who">西娅</span>不对。矩形的边不是外壳的棱。我数了汇聚到粉色顶点的线，每个顶点是5条，12 × 5 ÷ 2 = 30条。</div></div></div>
+  <div id="anim" data-hint="꼭짓점을 하나씩 짚으며 좌표에 0, 1, φ가 어떻게 섞여 있는지 보세요." data-alt="껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?freq=1&spikes=0">在3D游乐场里改变这些数值 →</a>
+  <details class="fold"><summary>用15秒短视频再看一遍 <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="第1章15秒短视频：问题、实验画面、三个数字字幕"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ 这些数字意味着什么</h2>
+  <div class="cols"><div><h3>用日常来比喻</h3><p>足球是把正二十面体的12个顶点切掉后形成的形状。黑色五边形的12块正是那些顶点的位置。</p></div><div><h3>在现场</h3><p>建筑中的测地线穹顶、3D 游戏中的球面网格、地球气候模型的网格都从正二十面体出发。结构生物学中，许多病毒外壳具有正二十面体对称性，这一点自1962年卡斯帕与克鲁格的研究以来广为人知。</p></div></div>
+  <div class="limit"><h3>这种方法的局限——这里做了简化</h3><p>这里只看了顶点和面的数量与位置。真实的病毒外壳由蛋白质小块组装而成，许多外壳并非正二十面体（如杆状、不规则形）。这个机器人只是为了展示数学而设计的虚拟模型。</p><p class="kicker" style="margin:6px 0 0">参考：Caspar, D. L. D. &amp; Klug, A. (1962) Physical principles in the construction of regular viruses, Cold Spring Harbor Symposia on Quantitative Biology 27, 1–24</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ 用 Python 验证同样的数值</h2>
+  <p>下面的代码照搬了本章的计算。附上了实际运行的输出和图形。</p>
+  <details class="fold"><summary>用课程的 Python 代码查看（不懂也没关系） <span class="sub">python/ch01_icosahedron.py</span></summary><div class="in">
+    <table class="parts"><tr><th>代码一行</th><th>含义</th></tr><tr><td><code>PHI = (1 + 5 ** 0.5) / 2</code></td><td>黄金比 1.618</td></tr><tr><td><code>V += [(0, a, b), (a, b, 0), (b, 0, a)]</code></td><td>把同样的三个数字轮换位置，各取三个点</td></tr><tr><td><code>abs(d(i, j) - 2) &lt; 1e-9</code></td><td>只选距离为2的点对作为棱</td></tr><tr><td><code>itertools.combinations(range(12), 3)</code></td><td>如果三个顶点两两相连，就是一个面</td></tr></table>
+    <pre class="code"><code># 第1章 正二十面体——用顶点 (0, ±1, ±φ) 及其轮换的12个点构造外壳
+# 运行：python ch01_icosahedron.py  →  ch01_icosahedron.png
+import itertools
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False      # 图中文字使用英文（即使没有中文字体也能显示）
+
+PHI = (1 + 5 ** 0.5) / 2                         # 黄金比 1.618…
+
+V = []
+for a in (-1, 1):
+    for b in (-PHI, PHI):
+        V += [(0, a, b), (a, b, 0), (b, 0, a)]   # 轮换三个位置摆放
+V = np.array(V)
+
+def d(i, j):
+    return np.linalg.norm(V[i] - V[j])
+
+E = [(i, j) for i, j in itertools.combinations(range(12), 2) if abs(d(i, j) - 2) &lt; 1e-9]       # 长度为2的点对 = 棱
+F = [t for t in itertools.combinations(range(12), 3) if all(abs(d(a, b) - 2) &lt; 1e-9 for a, b in itertools.combinations(t, 2))]
+
+print(&quot;黄金比 φ =&quot;, round(PHI, 3))
+print(&quot;顶点 V =&quot;, len(V), &quot; 棱 E =&quot;, len(E), &quot; 面 F =&quot;, len(F))
+print(&quot;欧拉：V − E + F =&quot;, len(V) - len(E) + len(F))
+print(&quot;汇聚到一个顶点的棱数：&quot;, sum(1 for e in E if 0 in e))
+print(&quot;到顶点 (0, 1, φ) 的距离 =&quot;, round(float(np.linalg.norm([0, 1, PHI])), 3))
+top = np.array([0, 1, PHI]); u = top / np.linalg.norm(top)
+print(&quot;缩小到半径1的顶点 (0, 1, φ) →&quot;, tuple(round(float(x), 3) for x in u))
+
+fig = plt.figure(figsize=(9, 4.2), dpi=110)
+ax = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+for i, j in E:
+    ax.plot(*zip(V[i], V[j]), color=&quot;#2f7fb8&quot;, lw=1.2)
+ax.scatter(*V.T, color=&quot;#e0952f&quot;, s=40)
+ax.set_title(&quot;Icosahedron: 12 vertices, 30 edges, 20 faces&quot;); ax.set_box_aspect((1, 1, 1)); ax.axis(&quot;off&quot;)
+ax = fig.add_subplot(1, 2, 2)
+cols = [&quot;#2f7fb8&quot;, &quot;#e2577f&quot;]
+ax.add_patch(plt.Rectangle((-1, -PHI), 2, 2 * PHI, fill=False, ec=cols[0], lw=2))
+ax.add_patch(plt.Rectangle((-PHI, -1), 2 * PHI, 2, fill=False, ec=cols[1], lw=2))
+ax.text(0, 0, &quot;long : short\n= 1.618 : 1&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)
+ax.set_xlim(-2.2, 2.2); ax.set_ylim(-2.2, 2.2); ax.set_aspect(&quot;equal&quot;)
+ax.set_title(&quot;Each vertex is a corner of a golden rectangle&quot;); ax.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_icosahedron.png&quot;)
+</code></pre>
+    <h3>运行后输出的结果</h3>
+    <div class="out">黄金比 φ = 1.618
+顶点 V = 12  棱 E = 30  面 F = 20
+欧拉：V − E + F = 2
+汇聚到一个顶点的棱数：5
+到顶点 (0, 1, φ) 的距离 = 1.902
+缩小到半径1的顶点 (0, 1, φ) → (0.0, 0.526, 0.851)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch01_icosahedron.ipynb">在 Colab 中直接运行（无需安装）→</a></p>
+  <figure class="result"><img src="img/py/ch01_icosahedron.webp" alt="外壳为什么是20个三角形——正二十面体与黄金比 Python 运行结果图" loading="lazy"><figcaption class="kicker">python/ch01_icosahedron.py 运行结果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ 如果想让 AI 生成这段代码</h2>
+  <div class="prompt"><h3>生成代码的提示词</h3><button class="btn copy">复制提示词</button><pre>请用 Python（numpy、matplotlib）编写生成正二十面体的代码。
+- 黄金比 φ = (1 + √5) / 2。
+- 12个顶点为 (0, ±1, ±φ)、(±1, ±φ, 0)、(±φ, 0, ±1)。
+- 两个顶点之间距离为2则视为棱；三个顶点两两以棱相连则视为面。
+- 输出顶点、棱、面的数量以及 V − E + F 的值。
+- 输出汇聚到一个顶点的棱数、到顶点 (0, 1, φ) 的距离，以及缩小到半径1后的坐标（保留三位小数）。
+- 左图绘制3D 线框模型，右图绘制两个黄金矩形。图中文字用英文。</pre></div>
+  <div class="aicheck"><h3>AI 判断专区——先检查 AI 生成的代码这几点</h3><ol><li>是否错误地把顶点写成 (±1, ±1, ±1) 这类正方体坐标——如果顶点只有8个或棱数不是30，应当怀疑。</li><li>是否把棱“按距离从近到远取5个”这样重复计数——如果输出为60，说明计数了两次。</li><li>声称缩小到半径1却除以 φ——应当除以长度1.902，才能得到 (0, 0.526, 0.851)。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">以上列表是编写此类代码时常见的错误类型。要实际检查，请把 AI 生成的代码保存为 <code>ai.py</code>，再用 <a href="python/check_ai.py">check_ai.py</a> 与标准值对照：<code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 检测题</h2>
+  <div class="quiz" data-right="맞아요. 20 × 3 = 60인데, 모서리 하나를 두 면이 나눠 쓰니 60 ÷ 2 = 30개입니다." data-wrong="면마다 변이 3개이지만, 한 모서리는 두 면이 함께 씁니다. 20 × 3을 2로 나눠 보세요."><b>问题1. 正二十面体有多少条棱？（面20个，每个面3条边）</b><div class="opts"><button class="opt" data-ok="0">60条</button><button class="opt" data-ok="1">30条</button><button class="opt" data-ok="0">20条</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 다섯 장이 모입니다. 여섯 장이면 각이 360°가 되어 평평해집니다(60° × 6)." data-wrong="정삼각형 한 각은 60°입니다. 6장이 모이면 360°로 평평해져요."><b>问题2. 正二十面体的一个顶点上汇聚了多少个正三角形？</b><div class="opts"><button class="opt" data-ok="0">3个</button><button class="opt" data-ok="1">5个</button><button class="opt" data-ok="0">6个</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1.618 ÷ 1.902 = 0.851입니다." data-wrong="φ를 거리 1.902로 나눠 보세요."><b>问题3. 把顶点 (0, 1, φ) 缩小到半径1后，z 坐标是多少？（距离为 1.902）</b><div class="opts"><button class="opt" data-ok="0">1.618</button><button class="opt" data-ok="1">0.851</button><button class="opt" data-ok="0">0.526</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">可打印的活动单（3道题 · 实验记录表 · AI 结果核对表 · 教师答案）→</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>20块相同的小块加上一条拼接规则就能组成球体。不过20块看起来还是很有棱角。下一章我们把这些面切得更细，让它变圆。</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← 返回首页</small>病毒数学实验室</a><a class="next" href="ch02.html"><small>下一章 →</small>第2章 测地线分割</a></div>
+
+<section id="kg" aria-label="知识索引">
+  <h3>知识索引</h3>
+  <dl><dt>正二十面体</dt><dd>由20个正三角形、12个顶点、30条棱组成的闭合多面体</dd><dt>黄金比</dt><dd>φ = (1 + √5) ÷ 2 ≈ 1.618。正二十面体顶点坐标中包含的数</dd><dt>欧拉公式</dt><dd>没有孔洞的多面体中，顶点 − 棱 + 面 = 2</dd></dl>
+  <p class="kicker">每一章的概念与关系可以在<a href="index.html#export">首页的资料包</a>中获取。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/segmentation", "type": "Concept", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch01", "anchor": "#quiz", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:theory/euler-formula", "type": "Theory", "label": {"ko": "오일러 공식", "en": "Euler's formula", "zh": "欧拉公式"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다."}}, {"id": "lab:concept/attitude", "type": "Concept", "label": {"ko": "자세", "en": "Attitude (orientation)"}, "page": "ch01", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 어느 쪽을 보고 얼마나 기울었는지."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/segmentation", "type": "Topic", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/segmentation", "p": "lab:broader", "o": "lab:topic/segmentation", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:theory/euler-formula", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/attitude", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#situation", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"바이러스 수학 연구실 · creature_math_04_virus","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/norm"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/segmentation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/segmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/segmentation"}],"skos:broader":[{"@id":"lab:topic/segmentation"}]},{"@id":"lab:theory/euler-formula","@type":["lab:Theory","skos:Concept"],"skos:prefLabel":[{"@value":"오일러 공식","@language":"ko"},{"@value":"Euler's formula","@language":"en"}],"skos:definition":[{"@value":"연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/attitude","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자세","@language":"ko"},{"@value":"Attitude (orientation)","@language":"en"}],"skos:definition":[{"@value":"물체가 어느 쪽을 보고 얼마나 기울었는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/segmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "第1章 为什么外壳是20个三角形——正二十面体与黄金比 · 病毒数学实验室", "number": "01", "series": "病毒数学实验室 · creature_math_04_virus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/prompt", "lab:concept/norm", "lab:term/judgment", "lab:concept/segmentation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_04_virus/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "title_ko": "1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실", "series_ko": "바이러스 수학 연구실 · creature_math_04_virus", "suggestedCitation_ko": "안상선 (2026). 1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "language": ["zh"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文字 · Ahn Sangsun（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 公司 CEO · 插图：GPT 图像 · 引擎 <a href="js/virus-core.js">virus-core.js</a> · 这是虚构的机器人，不是真实病原体</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

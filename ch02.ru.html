@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 2. Округляем угловатый шар — геодезическое деление и 10n² + 2 · Лаборатория вирусной математики</title>
+<meta name="author" content="Ан Сансун (генеральный директор M-Robo)">
+<meta name="description" content="Делим треугольные грани икосаэдра на n × n клеток и выталкиваем новые точки на поверхность шара, получая круглую оболочку.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 2. Угловатый шар делаем круглым — геодезическое деление и 10n² + 2">
+<meta property="og:description" content="Делим треугольные грани икосаэдра на n × n клеток и выталкиваем новые точки на поверхность шара, получая круглую оболочку.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "각진 공을 둥글게 — 측지 분할과 10n² + 2", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["측지 분할", "단위벡터", "10n² + 2"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Глава 2. Округляем угловатый шар — геодезическое деление и 10n² + 2 · Лаборатория вирусной математики">
+<meta name="dc.title" content="Глава 2. Округляем угловатый шар — геодезическое деление и 10n² + 2 · Лаборатория вирусной математики">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория вирусной математики · creature_math_04_virus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Главная</a><a href="ch01.html">1 Икосаэдр</a><a href="ch02.html" class=on>2 Геодезическое деление</a><a href="ch03.html">3 Золотая спираль</a><a href="ch04.html">4 Случайное блуждание</a><a href="ch05.html">5 Удвоения</a><a href="ch06.html">6 Логистический рост</a><a href="ch07.html">7 Реакция-диффузия</a><a href="practice/">Практикум последней главы</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория вирусной математики · глава 2</div>
+<h1>Округляем угловатый шар — геодезическое деление и 10n² + 2</h1>
+<figure class="hero"><img src="img/scene_01_sia_icosa.webp" alt="Сия сравнивает бумажную модель из 20 треугольников с ботом-вирусом. Оболочка бота состоит из гораздо более плотных точек." width="1200" height="675"><figcaption>Сия сравнивает бумажную модель из 20 треугольников с ботом-вирусом. Оболочка бота состоит из гораздо более плотных точек.</figcaption></figure>
+
+<div class="three">
+  <h3>Для тех, кто впервые — эта глава в трёх строках</h3>
+  <ol><li><b>Что делаем:</b> делим треугольные грани икосаэдра на клетки n × n и выталкиваем новые точки на поверхность шара, получая круглую оболочку.</li><li><b>Зачем это важно:</b> если только дробить грани, всё равно останутся 20 плоских кусочков, и шар будет угловатым. Нужен шаг выталкивания на сферу, чтобы он стал круглым.</li><li><b>На практике:</b> купола геодезических построек, дизайн футбольного мяча и функция «создать сферу» в 3D-программах используют этот же метод.</li></ol>
+  <p class="note">Код и формулы знать не обязательно. Код на Python — в свёрнутом блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="">1 Икосаэдр</span><i>→</i><span class="on">2 Геодезическое деление</span><i>→</i><span class="">3 Золотая спираль</span><i>→</i><span class="">4 Случайное блуждание</span><i>→</i><span class="">5 Удвоения</span><i>→</i><span class="">6 Логистический рост</span><i>→</i><span class="">7 Реакция-диффузия</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Зачем</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Опыт</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Хару, как сделать шар из 20 треугольников ещё круглее?</div></div><div class="say "><img src="img/cast/haru.webp" alt="Хару" width="52" height="52"><div class="b"><span class="who">Хару</span>Нарезать треугольники меньше и наклеить больше — наверное, получится!</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Верно. Но одно только нарезание точно сделает шар круглым? Сегодня смотрим один шаг, который нужен после «нарезания».</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Зачем именно этот способ</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Зачем именно этот способ</h3>
+      <p><b>Проблема</b> — 20 треугольников дают угловатую оболочку, а места для шипов всего 12 вершин.</p>
+      <p><b>Ограничение прошлого способа</b> — если добавить точки внутри каждой грани, они всё равно лежат на плоскости. Точки в центре граней уходят внутрь, не достигая поверхности шара (расстояние 0.795).</p>
+      <p><b>Решение</b> — ① делим каждое ребро на n частей, и в каждой грани появляется n² маленьких треугольников; ② все точки выталкиваем от центра до расстояния 1.</p>
+      <div class="easy"><b>Проще говоря</b> это как поместить угловатый проволочный каркас внутрь воздушного шара: при накачке точки каркаса уходят к поверхности шара.</div>
+    </div>
+    <div class="box math">
+      <h3>Помощник, которому трудны формулы, спрашивает за нас</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="Хару"><div><b>Хару</b> Откуда формула 10n² + 2? Её нужно заучивать?</div></div>
+      <p class="school">Школьной математикой: сумма арифметической прогрессии 1 + 2 + … + (n+1), делим вектор на длину, чтобы получить единичный вектор</p>
+      <div class="formula">Точка на грани = (i·A + j·B + k·C) ÷ n,   i + j + k = n<br>Выталкивание на шар: точка ÷ (длина точки)<br>точки = 10n² + 2,  маленькие треугольники = 20n²,  рёбра = 30n²</div>
+      <table class="parts"><tr><th>Кусочек</th><th>Как читать и что значит</th></tr><tr><td><b>A, B, C</b></td><td>Три вершины большого треугольника</td></tr><tr><td><b>i, j, k</b></td><td>На сколько клеток сдвинулись к каждой из трёх вершин. Сумма всегда равна n</td></tr><tr><td><b>÷ длина</b></td><td>Направление сохраняем, длину делаем 1 (выталкивание на шар)</td></tr><tr><td><b>10n² + 2</b></td><td>Количество точек после слияния совпадающих на рёбрах и вершинах</td></tr></table>
+      <h3 style="margin-top:12px">Один раз посчитаем с числами</h3>
+      <ul class="calc"><li>n = 3: маленьких треугольников в одной грани 3² = 9, всего 20 × 9 = <b>180</b></li><li>Рёбра = маленькие треугольники 180 × 3 ÷ 2 = <b>270</b></li><li>По формуле Эйлера точки = 2 + рёбра − грани = 2 + 270 − 180 = <b>92</b></li><li>Проверка формулой: 10 × 3² + 2 = <b>92</b></li><li>Расстояние до центра плоской грани = <b>0.795</b> → при выталкивании получаем 1</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="Хару"><div><b>Хару</b> Заучивать не нужно! Формула Эйлера из первой главы сразу даёт число точек.</div></div>
+    </div>
+  </div>
+  <p class="relax">Здесь можно и остановиться. Эти вычисления в панели опыта ниже и в коде Python дают те же значения.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Смотрим на схеме</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Слева — треугольник, где одна сторона поделена на три части; справа — стрелки, выталкивающие точки плоской грани на окружность">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(60 30)">
+<polygon points="150,0 300,240 0,240" fill="#eaf7f0" stroke="#2e9d6a" stroke-width="2.5"/>
+<g stroke="#2e9d6a" stroke-width="1.2">
+<line x1="100" y1="80" x2="200" y2="80"/><line x1="50" y1="160" x2="250" y2="160"/>
+<line x1="100" y1="80" x2="200" y2="240"/><line x1="50" y1="160" x2="100" y2="240"/><line x1="200" y1="80" x2="100" y2="240"/><line x1="250" y1="160" x2="200" y2="240"/>
+</g>
+<g fill="#e0952f"><circle cx="150" cy="0" r="6"/><circle cx="300" cy="240" r="6"/><circle cx="0" cy="240" r="6"/></g>
+<g fill="#2f7fb8"><circle cx="100" cy="80" r="5"/><circle cx="200" cy="80" r="5"/><circle cx="50" cy="160" r="5"/><circle cx="150" cy="160" r="5"/><circle cx="250" cy="160" r="5"/><circle cx="100" cy="240" r="5"/><circle cx="200" cy="240" r="5"/></g>
+<text x="150" y="268" text-anchor="middle" font-size="14" fill="#5b6878">n = 3: маленьких треугольников 3² = 9</text>
+</g>
+<g transform="translate(470 40)">
+<path d="M20 220 A180 180 0 0 1 340 220" fill="none" stroke="#2f7fb8" stroke-width="2.5"/>
+<line x1="20" y1="220" x2="340" y2="220" stroke="#2e9d6a" stroke-width="2.5"/>
+<line x1="180" y1="220" x2="180" y2="40" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<circle cx="180" cy="220" r="7" fill="#e0952f"/><circle cx="180" cy="60" r="7" fill="#2f7fb8"/>
+<path d="M180 210 L180 76" stroke="#e2577f" stroke-width="2.5" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2577f"/></marker></defs>
+<text x="196" y="150" font-size="15" fill="#1b2430">÷ длина (выталкивание)</text>
+<text x="196" y="236" font-size="14" fill="#5b6878">На плоской грани: расстояние 0.795</text>
+<text x="196" y="56" font-size="14" fill="#5b6878">Поверхность шара: расстояние 1</text>
+</g>
+</svg><figcaption>Слева: если сторону разбить на три части, получаем 9 маленьких треугольников. Справа: точки плоской грани (оранжевые) выталкиваем в том же направлении до расстояния 1, и они ложатся на поверхность шара (синяя).</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Двигаем сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Поднимите n до 8. Потом включите «не выталкивать на шар» — что будет?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>Точек уже 642! Точек так много, значит, он точно круглый!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Исследователь-дрозофила</span>Эй? Когда выталкивание включено, точек может быть сколько угодно, но форма остаётся 20 треугольников. Оранжевые точки собрались в центре граней.</div></div><div class="say "><img src="img/cast/haru.webp" alt="Хару" width="52" height="52"><div class="b"><span class="who">Хару</span>Округляет не количество точек, а «выталкивание».</div></div></div>
+  <div id="anim" data-hint="n을 1, 2, 3으로 올리며 점 개수가 12, 42, 92로 늘어나는지 확인하세요." data-alt="각진 공을 둥글게 — 측지 분할과 10n² + 2 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?freq=3&spikes=0">Поменять эти значения на 3D-площадке →</a>
+  <details class="fold"><summary>Посмотреть короткий ролик на 15 секунд <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Ролик главы 2 на 15 секунд: вопрос, экран опыта, три числа в подписях"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что значат эти числа</h2>
+  <div class="cols"><div><h3>В быту</h3><p>При складывании шара из бумаги сначала складывают треугольники на мелкие части, потом надувают внутрь — и шар выпирает. Складывание — это «нарезание», надувание — «выталкивание».</p></div><div><h3>На практике</h3><p>В 3D-программах есть функция «икосферы» (icosphere): задаёте число делений — и получаете круглую сетку этим методом. Геодезический купол строят по тому же принципу: большой купол из нескольких видов одинаковых стержней.</p></div></div>
+  <div class="limit"><h3>Ограничения этого способа — здесь всё упрощено</h3><p>После выталкивания маленькие треугольники немного различаются по размеру (у вершин они чуть меньше). Здесь мы не выравнивали эту разницу. Теория, определяющая число кусочков оболочки реального вируса (число T), рассматривает более разнообразные способы деления.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверяем те же значения на Python</h2>
+  <p>Ниже — код, который повторяет вычисления этой главы. Вместе с ним приведены выполненный вывод и рисунок.</p>
+  <details class="fold"><summary>Код из пособия на Python (знать необязательно) <span class="sub">python/ch02_geodesic.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Строка кода</th><th>Смысл</th></tr><tr><td><code>(i * V[a] + j * V[b] + k * V[c]) / n</code></td><td>Точка внутри большого треугольника (смешивание трёх вершин в пропорции i : j : k)</td></tr><tr><td><code>pts[tuple(np.round(p, 6))]</code></td><td>Совпадающие на рёбрах точки объединяем в одну</td></tr><tr><td><code>p / np.linalg.norm(p)</code></td><td>Выталкивание на сферу (деление на длину)</td></tr></table>
+    <pre class="code"><code># Глава 2. Геодезическое разбиение — разбиваем грани треугольника на сетку n×n и выталкиваем на сферу
+# Запуск: python ch02_geodesic.py  →  ch02_geodesic.png
+import itertools
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PHI = (1 + 5 ** 0.5) / 2
+V = np.array([p for a in (-1, 1) for b in (-PHI, PHI) for p in ((0, a, b), (a, b, 0), (b, 0, a))], float)
+F = [t for t in itertools.combinations(range(12), 3)
+     if all(abs(np.linalg.norm(V[a] - V[b]) - 2) &lt; 1e-9 for a, b in itertools.combinations(t, 2))]
+R0 = np.linalg.norm(V[0])                         # расстояние до вершины 1.902
+
+def geodesic(n, flat=False):
+    pts = {}
+    for a, b, c in F:
+        for i in range(n + 1):
+            for j in range(n + 1 - i):
+                k = n - i - j
+                p = (i * V[a] + j * V[b] + k * V[c]) / n / R0     # точка на грани (расстояние до вершины 1)
+                pts[tuple(np.round(p, 6))] = p if flat else p / np.linalg.norm(p)   # выталкиваем на сферу
+    return np.array(list(pts.values()))
+
+for n in range(1, 7):
+    print(f&quot;n = {n}: точек {len(geodesic(n))} (10 × {n}² + 2 = {10 * n * n + 2}), малых граней {20 * n * n}, рёбер {30 * n * n}&quot;)
+c = (V[F[0][0]] + V[F[0][1]] + V[F[0][2]]) / 3 / R0
+print(&quot;Расстояние до центра плоской грани =&quot;, round(float(np.linalg.norm(c)), 3), &quot;→ после выталкивания 1&quot;)
+flat = np.linalg.norm(geodesic(4, flat=True), axis=1)
+print(&quot;n=4 плоские: наименьшее расстояние =&quot;, round(float(flat.min()), 3), &quot; наибольшее =&quot;, round(float(flat.max()), 3))
+
+fig = plt.figure(figsize=(9, 4.2), dpi=110)
+for k, (flatq, title) in enumerate(((True, &quot;n=4, flat faces&quot;), (False, &quot;n=4, pushed onto the sphere&quot;))):
+    ax = fig.add_subplot(1, 2, k + 1, projection=&quot;3d&quot;)
+    P = geodesic(4, flat=flatq)
+    ax.scatter(*P.T, c=np.linalg.norm(P, axis=1), cmap=&quot;viridis&quot;, s=10, vmin=0.79, vmax=1)
+    ax.set_title(title + f&quot;  ({len(P)} points)&quot;); ax.set_box_aspect((1, 1, 1)); ax.axis(&quot;off&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_geodesic.png&quot;)
+</code></pre>
+    <h3>Вывод после запуска</h3>
+    <div class="out">n = 1: точек 12 (10 × 1² + 2 = 12), малых граней 20, рёбер 30
+n = 2: точек 42 (10 × 2² + 2 = 42), малых граней 80, рёбер 120
+n = 3: точек 92 (10 × 3² + 2 = 92), малых граней 180, рёбер 270
+n = 4: точек 162 (10 × 4² + 2 = 162), малых граней 320, рёбер 480
+n = 5: точек 252 (10 × 5² + 2 = 252), малых граней 500, рёбер 750
+n = 6: точек 362 (10 × 6² + 2 = 362), малых граней 720, рёбер 1080
+Расстояние до центра плоской грани = 0.795 → после выталкивания 1
+n=4 плоские: наименьшее расстояние = 0.809  наибольшее = 1.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch02_geodesic.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch02_geodesic.webp" alt="Сделаем угловатый шар круглым — геодезическое разбиение и 10n² + 2" loading="lazy"><figcaption class="kicker">Результат запуска python/ch02_geodesic.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Если хотите, чтобы ИИ написал этот код</h2>
+  <div class="prompt"><h3>Промпт для генерации кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши на Python (numpy, matplotlib) код, который делает геодезическое разбиение правильного икосаэдра.
+- Вершины икосаэдра — (0, ±1, ±φ) и её циклические перестановки, φ = (1 + √5) / 2. Гранями являются тройки вершин на расстоянии 2.
+- Для каждой грани (A, B, C) создай точки (iA + jB + kC) / n по всем (i, j, k), где i + j + k = n.
+- Раздели все точки на расстояние до вершины (1.902), чтобы вершины имели радиус 1.
+- Совпадающие точки на рёбрах объедини в одну.
+- При flat=False выталкивай точки на сферу делением на длину, при flat=True оставь как есть.
+- Для n = 1…6 выведи количество точек и рядом 10n² + 2.
+- Выведи расстояние до центра плоской грани с тремя знаками после запятой.
+- Нарисуй 3D-диаграмму рассеяния для n = 4 в плоском и выталкнутом вариантах рядом. Подписи на графике — по-английски.</pre></div>
+  <div class="aicheck"><h3>Раздел проверки ИИ — сначала проверьте это в коде, который выдал ИИ</h3><ol><li>Не забыли ли объединить совпадающие точки — иначе точки считаются отдельно для каждой грани. Если для n = 3 выходит 200 вместо 92, объединение пропущено.</li><li>Не пропущено ли выталкивание — тогда остаются плоские точки. Проверьте, что расстояние всех точек равно 1.</li><li>Не принимаются ли из-за погрешности вычислений с плавающей точкой одинаковые точки за разные — для сравнения координаты нужно округлять.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить на деле, сохраните код, написанный ИИ, как <code>ai.py</code> и сверьте эталонные значения с помощью <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Проверочные вопросы</h2>
+  <div class="quiz" data-right="맞아요. 10 × 5² + 2 = 252개입니다." data-wrong="10 × n² + 2에 n = 5를 넣어 보세요. 마지막 + 2(꼭짓점 몫)를 잊지 마세요."><b>Вопрос 1. Если сторону разбить на 5 отрезков (n = 5), сколько точек будет на оболочке?</b><div class="opts"><button class="opt" data-ok="1">252</button><button class="opt" data-ok="0">250</button><button class="opt" data-ok="0">500</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 면 하나에 2² = 4개, 20면이니 80개입니다." data-wrong="면 하나에 n²개씩 생기고, 면은 20개예요."><b>Вопрос 2. Если разбить при n = 2, сколько всего получится маленьких треугольников?</b><div class="opts"><button class="opt" data-ok="0">40</button><button class="opt" data-ok="1">80</button><button class="opt" data-ok="0">42</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 면 가운데 점은 거리 0.795로 움푹 들어가 있어 각진 모양이 남습니다." data-wrong="2장 실험에서 &#x27;구로 밀어내지 않기&#x27;를 켜고 거리 범위를 보세요."><b>Вопрос 3. Что будет, если убрать «выталкивание на сферу»?</b><div class="opts"><button class="opt" data-ok="0">Точек станет больше</button><button class="opt" data-ok="1">Точек много, но форма остаётся угловатой, как 20 треугольников</button><button class="opt" data-ok="0">Шар станет больше</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Печатный рабочий лист (3 вопроса · таблица опытов · таблица проверки ответов ИИ · ответы для учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Разбиение и выталкивание — два шага, и угловатый шар становится круглым. В следующей главе посмотрим, как равномерно воткнуть шипы в эту округлую оболочку.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← Предыдущая глава</small>1. Икосаэдр</a><a class="next" href="ch03.html"><small>Следующая глава →</small>3. Золотой угол</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Геодезическое разбиение</dt><dd>Метод: грани многогранника дробят на мелкие части, а точки выталкивают на сферу, получая круглую сетку</dd><dt>Единичный вектор</dt><dd>Вектор с сохранённым направлением и длиной, приведённой к 1. Точка ÷ длина точки</dd><dt>10n² + 2</dt><dd>Число точек, полученное при разбиении каждой стороны икосаэдра на n частей без совпадений</dd></dl>
+  <p class="kicker">Понятия и связи всех глав можно получить в <a href="index.html#export">наборе на главной странице</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/geodesic", "type": "Concept", "label": {"ko": "측지선", "en": "Geodesic"}, "page": "ch02", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "진행 방향 화살표의 공변미분이 0인 길. 휘어진 면 위에서 가장 곧은 길."}}, {"id": "lab:concept/segmentation", "type": "Concept", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch02", "anchor": "#python", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch02", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/spike", "type": "Concept", "label": {"ko": "스파이크", "en": "Spike (action potential)"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ai", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "뉴런 막의 전압이 문턱을 넘을 때 나가는 크기가 일정한 전기 펄스."}}, {"id": "lab:theory/euler-formula", "type": "Theory", "label": {"ko": "오일러 공식", "en": "Euler's formula", "ru": "Формула Эйлера"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/segmentation", "type": "Topic", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/biological-neuron", "type": "Topic", "label": {"ko": "생물 뉴런과 스파이크", "en": "Biological neurons and spikes"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/geodesic", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/segmentation", "p": "lab:broader", "o": "lab:topic/segmentation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spike", "p": "lab:broader", "o": "lab:topic/biological-neuron", "anchor": "#why", "confidence": "medium"}, {"s": "lab:theory/euler-formula", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"바이러스 수학 연구실 · creature_math_04_virus","schema:about":[{"@id":"lab:concept/geodesic"},{"@id":"lab:concept/segmentation"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/geodesic","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"측지선","@language":"ko"},{"@value":"Geodesic","@language":"en"}],"skos:definition":[{"@value":"진행 방향 화살표의 공변미분이 0인 길. 휘어진 면 위에서 가장 곧은 길.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/segmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/segmentation"}],"skos:broader":[{"@id":"lab:topic/segmentation"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/spike","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"스파이크","@language":"ko"},{"@value":"Spike (action potential)","@language":"en"}],"skos:definition":[{"@value":"뉴런 막의 전압이 문턱을 넘을 때 나가는 크기가 일정한 전기 펄스.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/biological-neuron"}],"skos:broader":[{"@id":"lab:topic/biological-neuron"}]},{"@id":"lab:theory/euler-formula","@type":["lab:Theory","skos:Concept"],"skos:prefLabel":[{"@value":"오일러 공식","@language":"ko"},{"@value":"Euler's formula","@language":"en"}],"skos:definition":[{"@value":"연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/segmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/biological-neuron","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생물 뉴런과 스파이크","@language":"ko"},{"@value":"Biological neurons and spikes","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Глава 2. Округляем угловатый шар — геодезическое деление и 10n² + 2 · Лаборатория вирусной математики", "number": "02", "series": "Лаборатория вирусной математики · creature_math_04_virus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/geodesic", "lab:concept/segmentation", "lab:concept/norm", "lab:concept/prompt", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_04_virus/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "title_ko": "2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실", "series_ko": "바이러스 수학 연구실 · creature_math_04_virus", "suggestedCitation_ko": "안상선 (2026). 2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "language": ["ru"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · иллюстрации: GPT Image · движок <a href="js/virus-core.js">virus-core.js</a> · бот — условный, это не настоящий патоген</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

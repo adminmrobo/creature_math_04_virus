@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch04.html", "en": "ch04.en.html", "zh": "ch04.zh.html", "ja": "ch04.ja.html", "uz": "ch04.uz.html", "ru": "ch04.ru.html", "vi": "ch04.vi.html"}, "cur": "ru", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глава 4. Как далеко уйдёт, если блуждать куда попало — случайное блуждание и √n · Лаборатория математики вирусов</title>
+<meta name="author" content="Ан Сансун (генеральный директор M-Robo)">
+<meta name="description" content="Считаем, насколько в среднем удалится бот через n шагов, если каждый шаг делает в произвольном направлении.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Глава 4. Насколько далеко уйдёт блуждающий бот — случайное блуждание и √n">
+<meta property="og:description" content="Считаем, насколько в среднем удалится бот через n шагов, если каждый шаг делает в произвольном направлении.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["무작위 걸음", "제곱근 법칙", "확산 계수"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch04.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Глава 4. Как далеко уйдёт, если блуждать куда попало — случайное блуждание и √n · Лаборатория математики вирусов">
+<meta name="dc.title" content="Глава 4. Как далеко уйдёт, если блуждать куда попало — случайное блуждание и √n · Лаборатория математики вирусов">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Лаборатория вирусной математики · creature_math_04_virus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch04.html"><link rel="alternate" hreflang="en" href="ch04.en.html"><link rel="alternate" hreflang="zh-CN" href="ch04.zh.html"><link rel="alternate" hreflang="ja" href="ch04.ja.html"><link rel="alternate" hreflang="uz" href="ch04.uz.html"><link rel="alternate" hreflang="ru" href="ch04.ru.html"><link rel="alternate" hreflang="vi" href="ch04.vi.html"><link rel="alternate" hreflang="x-default" href="ch04.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Список глав"><a href="index.html">Начало</a><a href="ch01.html">1 Икосаэдр</a><a href="ch02.html">2 Геодезическое разбиение</a><a href="ch03.html">3 Золотой угол</a><a href="ch04.html" class=on>4 Случайное блуждание</a><a href="ch05.html">5 Удвоения</a><a href="ch06.html">6 Логистический рост</a><a href="ch07.html">7 Реакция-диффузия</a><a href="practice/">Практикум последней главы</a><a href="playground.html">Площадка</a></nav>
+<div class="kicker">Лаборатория математики вирусов · Глава 4</div>
+<h1>Как далеко уйдёт, если блуждать куда попало — случайное блуждание и √n</h1>
+<figure class="hero"><img src="img/scene_04_ring_spread.webp" alt="Дрозофила бродит зигзагом по большой экспериментальной чашке, а Доктор измеряет линейкой кольцо из ботов." width="1200" height="675"><figcaption>Дрозофила бродит зигзагом по большой экспериментальной чашке, а Доктор измеряет линейкой кольцо из ботов.</figcaption></figure>
+
+<div class="three">
+  <h3>Для тех, кто впервые — эта глава в трёх строках</h3>
+  <ol><li><b>Что делаем:</b> считаем, насколько в среднем удалится бот через n шагов, если каждый шаг делает в произвольном направлении.</li><li><b>Зачем это важно:</b> каждое направление непредсказуемо, но при большом количестве наблюдений появляется прочное правило: «отходит на √n».</li><li><b>На производстве:</b> расплывание капли чернил в воде, броуновское движение пыльцы, модели колебаний курса акций — всё начинается с одного и того же правила.</li></ol>
+  <p class="note">Код и формулы знать не обязательно. Код на Python — в свёрнутом блоке внизу.</p>
+  <div class="map" aria-label="Общая карта"><span class="">1 Икосаэдр</span><i>→</i><span class="">2 Геодезическое разбиение</span><i>→</i><span class="">3 Золотой угол</span><i>→</i><span class="on">4 Случайное блуждание</span><i>→</i><span class="">5 Удвоения</span><i>→</i><span class="">6 Логистический рост</span><i>→</i><span class="">7 Реакция-диффузия</span></div>
+</div>
+<nav class="jump" aria-label="Быстрые переходы внутри главы"><a href="#situation">① Ситуация</a><a href="#why">② Зачем</a><a href="#diagram">③ Схема</a><a href="#experiment">④ Опыт</a><a href="#meaning">⑤ Смысл</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Промпт</a><a href="#quiz">⑧ Вопросы</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Ситуация — вопрос дня</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Дрозофила, если с закрытыми глазами делать по 100 шагов в произвольном направлении, насколько ты уйдёшь от старта?</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Дрозофила</span>100 шагов — значит, на 100! Или я останусь на месте и будет 0?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Ни то ни другое. Сегодня разберём, почему ответ именно 10.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Зачем именно этот способ</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Зачем именно этот способ</h3>
+      <p><b>Ситуация</b> — хочу, чтобы бот слегка блуждал по чашке Петри. Но чтобы выбрать размер чашки и камеру, нужно знать, насколько он разойдётся через несколько секунд.</p>
+      <p><b>Ограничение прежнего метода</b> — путь одного бота случаен, его не предскажешь. «Среднее положение» всегда близко к старту (0) и не показывает, насколько разбрелись боты.</p>
+      <p><b>Решение</b> — усредняем не положение, а «квадрат удалённости». Каждый шаг в среднем увеличивает квадрат расстояния на L², поэтому после n шагов типичное расстояние равно L × √n.</p>
+      <div class="easy"><b>Проще говоря</b> шаги вперёд и назад гасят друг друга, поэтому расстояние удваивается только тогда, когда число шагов увеличивается вчетверо.</div>
+    </div>
+    <div class="box math">
+      <h3>Помощник, которому трудны формулы, спрашивает за нас</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="Сена"><div><b>Сия</b> «корень из среднего квадрата»? Почему просто не усреднить расстояние?</div></div>
+      <p class="school">Школьная математика: теорема Пифагора, квадратный корень, среднее</p>
+      <div class="formula">Средний квадрат расстояния после n шагов = n × L²<br>Типичное расстояние = √(средний квадрат расстояния) = L × √n<br>Одна строка движка: шаг по x и y: √(2·D·dt) × (случайное число со средним 0, стандартным отклонением 1)</div>
+      <table class="parts"><tr><th>Кусочек</th><th>Как читать и что значит</th></tr><tr><td><b>L</b></td><td>Длина одного шага</td></tr><tr><td><b>n</b></td><td>Число шагов</td></tr><tr><td><b>√n</b></td><td>При 4× шагов расстояние 2×, при 100× шагов — 10×</td></tr><tr><td><b>D</b></td><td>Коэффициент блуждания (диффузии). Чем больше, тем шире разбредаются боты за то же время</td></tr></table>
+      <h3 style="margin-top:12px">Один раз посчитаем с числами</h3>
+      <ul class="calc"><li>Новый шаг идёт в направлении, не связанном с прошлым → средний квадрат растёт только на L² за шаг</li><li>L = 1, n = 100: средний квадрат расстояния = 100 × 1² = 100</li><li>Типичное расстояние = √100 = <b>10</b>  (если идти прямо — 100)</li><li>n = 400 → √400 = <b>20</b> — шагов в 4 раза больше, расстояние в 2 раза</li><li>Если провести опыт с 2 000 ботами, после 100 шагов получим <b>10.0</b>, после 400 шагов — <b>20.0</b></li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="Сена"><div><b>Сия</b> Расстояние не бывает отрицательным, и направления смешиваются, поэтому, если возвести в квадрат и сложить, всё аккуратно складывается. Пифагор снова здесь.</div></div>
+    </div>
+  </div>
+  <p class="relax">Здесь можно и остановиться. Эти вычисления в панели опыта ниже и в коде Python дают те же значения.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ Смотрим на схеме</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Слева — путь, пройденный прямо; справа — зигзаг, из-за которого бот остаётся близко к старту">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(40 150)">
+<line x1="0" y1="0" x2="330" y2="0" stroke="#e0952f" stroke-width="3"/>
+<circle r="7" fill="#1b2430"/><circle cx="330" r="7" fill="#e0952f"/>
+<text x="0" y="-22" font-size="15" fill="#1b2430">Прямо 10 шагов → расстояние 10</text>
+</g>
+<g transform="translate(600 150)">
+<circle r="105" fill="none" stroke="#e0952f" stroke-dasharray="5 5"/>
+<polyline points="0,0 30,-8 22,22 -6,30 10,58 40,48 36,80 6,70 -20,92 -10,62 -38,72" fill="none" stroke="#2e9d6a" stroke-width="2.5"/>
+<circle r="7" fill="#1b2430"/><circle cx="-38" cy="72" r="7" fill="#2e9d6a"/>
+<text x="-150" y="-120" font-size="15" fill="#1b2430">Случайные 10 шагов → типичное расстояние √10 = 3.2</text>
+<text x="-120" y="140" font-size="14" fill="#5b6878">Пунктирный круг: при 100 шагах радиус 10</text>
+</g>
+</svg><figcaption>Если идти прямо, расстояние растёт на число шагов; при случайном блуждании соседние шаги гасят друг друга, и расстояние растёт только на √(число шагов).</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Двигаем сами</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>300 ботов одновременно вышли из центра. Сравните синюю линию и оранжевую пунктирную.</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="АбаБот" width="52" height="52"><div class="b"><span class="who">АбаБот</span>При 100 шагах средняя дистанция точно 100! Считается быстро!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Дрозофила" width="52" height="52"><div class="b"><span class="who">Дрозофила</span>Если включить «все идут прямо», АбаБот прав. А если выключить — за 100 шагов всего около 10.</div></div><div class="say "><img src="img/cast/sia.webp" alt="Сена" width="52" height="52"><div class="b"><span class="who">Сия</span>Если длину шага сделать 2, расстояние точно удвоится. От длины шага — пропорционально, от числа шагов — через корень.</div></div></div>
+  <div id="anim" data-hint="&#x27;처음으로&#x27;를 눌러 다시 출발시키고, 25걸음·100걸음·400걸음에서 거리가 5·10·20이 되는지 보세요." data-alt="아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?D=0.2">Поменять эти значения в 3D-площадке →</a>
+  <details class="fold"><summary>Посмотреть короткое видео на 15 секунд <span class="sub">video/shorts/short_ch4.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch4.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Короткое видео главы 4 (15 секунд): вопрос, экран опыта, три цифровых подписи"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ Что значат эти числа</h2>
+  <div class="cols"><div><h3>В быту</h3><p>Человек, который бесцельно толкается на людной площади, даже через час ходьбы не уходит далеко от старта. Поэтому капля молока в кофе перемешивается так медленно.</p></div><div><h3>На практике</h3><p>В 1905 году Эйнштейн объяснил этим правилом дрожание пылинок в воде — броуновское движение. Сегодня та же математика используется для расчёта скорости распространения лекарства в тканях, движения зарядов в полупроводниках и моделей колебаний цен в финансах.</p></div></div>
+  <div class="limit"><h3>Ограничения этого способа — здесь всё упрощено</h3><p>Здесь мы упрощённо считаем, что направление каждого шага заново случайно и боты не сталкиваются. Реальные частицы немного «помнят» прежнее направление (инерция) или отталкиваются друг от друга. У стенки чашки бот отражается, поэтому вблизи стенки правило √n не выполняется.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Проверяем те же значения на Python</h2>
+  <p>Ниже — код, который повторяет вычисления этой главы. Вместе с ним приведены выполненный вывод и рисунок.</p>
+  <details class="fold"><summary>Если посмотреть на Python-код из учебного пособия (знать его не обязательно) <span class="sub">python/ch04_randomwalk.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Строка кода</th><th>Смысл</th></tr><tr><td><code>rng.uniform(0, 2 * np.pi, (BOTS, STEPS))</code></td><td>Для каждого бота и каждого шага — одно произвольное направление</td></tr><tr><td><code>np.cumsum(np.cos(ang), 1)</code></td><td>Складываем шаги по порядку и получаем положение</td></tr><tr><td><code>np.sqrt((x ** 2 + y ** 2).mean(0))</code></td><td>Усредняем квадраты расстояний и берём квадратный корень</td></tr></table>
+    <pre class="code"><code># Глава 4. Случайное блуждание — при n шагах длиной 1 в произвольных направлениях расстояние в среднем равно √n
+# Запуск: python ch04_randomwalk.py  →  ch04_randomwalk.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+rng = np.random.default_rng(4)                     # Одинаковое зерно → всегда одинаковый результат
+BOTS, STEPS = 2000, 400
+ang = rng.uniform(0, 2 * np.pi, (BOTS, STEPS))
+x = np.cumsum(np.cos(ang), 1); y = np.cumsum(np.sin(ang), 1)
+rms = np.sqrt((x ** 2 + y ** 2).mean(0))           # Корень из среднего квадрата (типичное расстояние)
+
+for n in (1, 4, 100, 400):
+    print(f&quot;{n} шагов: теория √{n} = {n ** 0.5:.1f},  2000 ботов фактически {rms[n - 1]:.1f}&quot;)
+print(&quot;100 шагов прямо — 100, случайно — около&quot;, round(float(rms[99]), 1))
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+for k in range(6):
+    a1.plot(x[k, :100], y[k, :100], lw=1)
+a1.add_patch(plt.Circle((0, 0), 10, fill=False, ls=&quot;--&quot;, ec=&quot;#e0952f&quot;))
+a1.set_aspect(&quot;equal&quot;); a1.set_title(&quot;6 bots, 100 steps; dashed circle r = 10&quot;); a1.grid(alpha=.3)
+n = np.arange(1, STEPS + 1)
+a2.plot(n, rms, color=&quot;#2f7fb8&quot;, label=&quot;measured (2000 bots)&quot;); a2.plot(n, np.sqrt(n), &quot;--&quot;, color=&quot;#e0952f&quot;, label=&quot;sqrt(n)&quot;)
+a2.set_xlabel(&quot;Steps n&quot;); a2.set_title(&quot;Typical distance grows like sqrt(n)&quot;); a2.legend(); a2.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch04_randomwalk.png&quot;)
+</code></pre>
+    <h3>Вывод после запуска</h3>
+    <div class="out">1 шаг: теория √1 = 1.0,  2000 ботов фактически 1.0
+4 шага: теория √4 = 2.0,  2000 ботов фактически 2.0
+100 шагов: теория √100 = 10.0,  2000 ботов фактически 10.0
+400 шагов: теория √400 = 20.0,  2000 ботов фактически 20.0
+100 шагов прямо — 100, случайно — около 10.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch04_randomwalk.ipynb">Запустить сразу в Colab (без установки) →</a></p>
+  <figure class="result"><img src="img/py/ch04_randomwalk.webp" alt="Как далеко уйдёт тот, кто бродит наугад — случайное блуждание и √n. График результата Python-кода" loading="lazy"><figcaption class="kicker">Результат запуска python/ch04_randomwalk.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ Если хотите, чтобы ИИ написал этот код</h2>
+  <div class="prompt"><h3>Промпт для генерации кода</h3><button class="btn copy">Скопировать промпт</button><pre>Напиши код на Python (numpy, matplotlib), моделирующий двумерное случайное блуждание.
+- Зафиксируй зерно генератора (np.random.default_rng(4)).
+- 2000 ботов стартуют из начала координат и делают по 400 шагов. Длина шага 1, направление равномерно из 0–2π.
+- Для каждого числа шагов n вычисли «корень из среднего квадрата расстояния».
+- Для n = 1, 4, 100, 400 выведи теоретическое √n и фактическое значение с одним знаком после запятой рядом.
+- Слева нарисуй пути 6 ботов за 100 шагов и окружность радиуса 10, справа — фактические значения и кривую √n. Подписи на графике пиши по-английски.</pre></div>
+  <div class="aicheck"><h3>Раздел проверки ИИ — сначала проверьте это в коде, который выдал ИИ</h3><ol><li>Не возводите в квадрат, а просто усредняете ли расстояния — тогда выйдет около 8.9, немного меньше 10.</li><li>Двигаете ли x и y отдельно на −1 или +1 — тогда длина шага станет √2. Если при 100 шагах получилось 14.1, значит, ошибка.</li><li>Не путаете ли среднее положение (почти 0) с «степенью разброса»? Нужно смотреть на средний квадрат расстояния, а не на среднее положение.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">Список выше — типичные ошибки при написании такого кода. Чтобы проверить на деле, сохраните код, созданный ИИ, как <code>ai.py</code> и сверьте с эталонными значениями через <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch04 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Проверочные вопросы</h2>
+  <div class="quiz" data-right="맞아요. √400 = 20입니다. 걸음은 100걸음의 4배지만 거리는 2배뿐입니다." data-wrong="대표 거리는 걸음 길이 × √(걸음 수)입니다. √400을 구해 보세요."><b>Вопрос 1. Если с шагом длины 1 пройти 400 случайных шагов, каково примерно типичное расстояние?</b><div class="opts"><button class="opt" data-ok="0">400</button><button class="opt" data-ok="1">20</button><button class="opt" data-ok="0">0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2 × √100 = 20입니다. 걸음 길이에는 그대로 비례합니다." data-wrong="걸음 길이 × √(걸음 수)를 계산해 보세요."><b>Вопрос 2. Если длину шага сделать 2 и пройти 100 шагов, каково типичное расстояние?</b><div class="opts"><button class="opt" data-ok="0">10</button><button class="opt" data-ok="1">20</button><button class="opt" data-ok="0">200</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. √n이 3배가 되려면 n은 3² = 9배가 되어야 합니다." data-wrong="√n을 3배로 만드는 n의 배수를 찾아보세요."><b>Вопрос 3. Чтобы типичное расстояние выросло с 10 до 30 (в 3 раза), во сколько раз нужно больше шагов?</b><div class="opts"><button class="opt" data-ok="0">В 3 раза</button><button class="opt" data-ok="1">В 9 раз</button><button class="opt" data-ok="0">В 30 раз</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch04.html">Распечатываемый рабочий лист (3 вопроса · таблица записей опыта · таблица проверки ответа ИИ · ответы для учителя) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Доктор" width="52" height="52"><div class="b"><span class="who">Доктор</span>Блуждающий бот разбредается на расстояние, пропорциональное корню из времени. Но этот бот не только блуждает, он ещё и размножается. В следующей главе мы увидим число, которое удваивается.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch03.html"><small>← Предыдущая глава</small>Глава 3. Спираль золотого угла</a><a class="next" href="ch05.html"><small>Следующая глава →</small>Глава 5. По два</a></div>
+
+<section id="kg" aria-label="Указатель знаний">
+  <h3>Указатель знаний</h3>
+  <dl><dt>Случайное блуждание</dt><dd>Модель, в которой на каждом шаге направление выбирается наугад</dd><dt>Закон квадратного корня</dt><dd>Типичное расстояние случайного блуждания = длина шага × √(число шагов)</dd><dt>Коэффициент диффузии</dt><dd>Число, показывающее, насколько широко разбредаются частицы за единицу времени, D</dd></dl>
+  <p class="kicker">Понятия и связи всех глав можно получить в <a href="index.html#export">наборе на главной странице</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch04", "nodes": [{"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch04", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch04", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/segmentation", "type": "Concept", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch04", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch04", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/segmentation", "type": "Topic", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch04", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch04", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/segmentation", "p": "lab:broader", "o": "lab:topic/segmentation", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#why", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/04","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"4장 아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n · 바이러스 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"바이러스 수학 연구실 · creature_math_04_virus","schema:about":[{"@id":"lab:concept/mean"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/segmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/segmentation"}],"skos:broader":[{"@id":"lab:topic/segmentation"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/segmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch04","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Глава 4. Как далеко уйдёт, если блуждать куда попало — случайное блуждание и √n · Лаборатория математики вирусов", "number": "04", "series": "Лаборатория вирусной математики · creature_math_04_virus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/mean", "lab:concept/norm", "lab:concept/prompt", "lab:term/judgment", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_04_virus/ch04.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 4장 아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "title_ko": "4장 아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n · 바이러스 수학 연구실", "series_ko": "바이러스 수학 연구실 · creature_math_04_virus", "suggestedCitation_ko": "안상선 (2026). 4장 아무렇게나 떠돌면 얼마나 멀리 갈까 — 무작위 걸음과 √n · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "language": ["ru"], "translationOf": "ch04.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Текст · Ан Сансун (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">о себе</a>) · генеральный директор M-Robo · иллюстрации: GPT Image · движок <a href="js/virus-core.js">virus-core.js</a> · бот — условный, это не настоящий патоген</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch04.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch03.html", "en": "ch03.en.html", "zh": "ch03.zh.html", "ja": "ch03.ja.html", "uz": "ch03.uz.html", "ru": "ch03.ru.html", "vi": "ch03.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3章 トゲを均等に刺すには — 黄金角 137.5° · ウイルス数学研究室</title>
+<meta name="author" content="アン・サンソン（(株)M-Robo 代表）">
+<meta name="description" content="ボットの球形の殻の上に、トゲ60本を固まりも空きもなく刺します。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="3章 トゲを均等に刺すには — 黄金角 137.5°">
+<meta property="og:description" content="ボットの球形の殻の上に、トゲ60本を固まりも空きもなく刺します。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "스파이크를 고르게 꽂으려면 — 황금각 137.5°", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["황금각", "피보나치 구", "잎차례"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch03.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="3章 トゲを均等に刺すには — 黄金角 137.5° · ウイルス数学研究室">
+<meta name="dc.title" content="3章 トゲを均等に刺すには — 黄金角 137.5° · ウイルス数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ウイルス数学研究室 · creature_math_04_virus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch03.html"><link rel="alternate" hreflang="en" href="ch03.en.html"><link rel="alternate" hreflang="zh-CN" href="ch03.zh.html"><link rel="alternate" hreflang="ja" href="ch03.ja.html"><link rel="alternate" hreflang="uz" href="ch03.uz.html"><link rel="alternate" hreflang="ru" href="ch03.ru.html"><link rel="alternate" hreflang="vi" href="ch03.vi.html"><link rel="alternate" hreflang="x-default" href="ch03.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の目次"><a href="index.html">トップ</a><a href="ch01.html">1 正二十面体</a><a href="ch02.html">2 測地線分割</a><a href="ch03.html" class=on>3 黄金角の螺旋</a><a href="ch04.html">4 ランダムウォーク</a><a href="ch05.html">5 倍々に</a><a href="ch06.html">6 ロジスティック</a><a href="ch07.html">7 反応拡散</a><a href="practice/">最終章の練習場</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">ウイルス数学研究室 · 3章</div>
+<h1>トゲを均等に刺すには — 黄金角 137.5°</h1>
+<figure class="hero"><img src="img/scene_02_moa_spikes.webp" alt="モアがヒマワリを1本持ち、種の螺旋模様とウイルスボットの均等に刺さったトゲが同じ規則だと指し示している。" width="1200" height="675"><figcaption>モアがヒマワリを1本持ち、種の螺旋模様とウイルスボットの均等に刺さったトゲが同じ規則だと指し示している。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何をするか:</b> ボットの球形の殻の上に、トゲ60本を固まりも空きもなく刺します。</li><li><b>なぜ大事か:</b> 格子のように列をそろえて刺すと、極（てっぺん）の近くは密集し、真ん中はまばらになります。個数が変わっても、いつも均等になる方法が必要です。</li><li><b>現場では:</b> ヒマワリの種、松ぼっくりの鱗片、球の上にセンサーや照明を均等に配置する問題は、どれも同じ角度を使います。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 正二十面体</span><i>→</i><span class="">2 測地線分割</span><i>→</i><span class="on">3 黄金角の螺旋</span><i>→</i><span class="">4 ランダムウォーク</span><i>→</i><span class="">5 倍々に</span><i>→</i><span class="">6 ロジスティック</span><i>→</i><span class="">7 反応拡散</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>モアさん、球の上に60本のピンを均等に刺すとしたら、どうしますか？</div></div><div class="say "><img src="img/cast/moa.webp" alt="モア" width="52" height="52"><div class="b"><span class="who">モア</span>地球儀のように緯度ごとに何本かずつ、列をそろえて刺すと思います。</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>それだと北極の近くにピンが集まってしまいます。今日は「1本刺して、少し下がって、137.5°回す」をくり返す方法を見ます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — トゲを刺す場所が一か所に偏ると、ボットは傾いて見え、空きができると模様がぎこちなくなります。</p>
+      <p><b>前の方法の限界</b> — 緯度・経度の格子は、極に近づくほど点が密集します。2章の測地線分割は均等ですが、点の数は 12, 42, 92… のように決まった数しかとれません。</p>
+      <p><b>解決策</b> — 高さは上から下へ同じ間隔で下がり、1本刺すたびに 137.5° 回ります。この角度は何周回っても、前に刺した位置とほとんど重なりません。</p>
+      <div class="easy"><b>簡単に言うと</b> ケーキの上にイチゴを1つのせて、お皿を少し回すことをくり返すとき、いちばん均等に広がる「回す角度」が 137.5° です。</div>
+    </div>
+    <div class="box math">
+      <h3>数学の式が苦手な助手が代わりに質問します</h3>
+      <div class="qa"><img src="img/cast/moa.webp" alt="モア"><div><b>モア</b> どうして、よりによって137.5°なんですか？ きっちり割り切れる120°や180°のほうがいいんじゃないですか？</div></div>
+      <p class="school">学校の数学で見ると: 円の角度 360°、無理数と有理数、1章の黄金比 φ</p>
+      <div class="formula">黄金角 = 360° × (1 − 1/φ) = 137.5°<br>i 番目のトゲ: 高さ y = 1 − 2(i + 0.5)/N、半径 r = √(1 − y²)、角度 = i × 137.5°</div>
+      <table class="parts"><tr><th>パーツ</th><th>読み方と意味</th></tr><tr><td><b>1 − 1/φ</b></td><td>0.382。一周の 38.2% だけ回るという意味</td></tr><tr><td><b>y</b></td><td>上（1）から下（−1）まで同じ間隔で下がる高さ</td></tr><tr><td><b>r = √(1 − y²)</b></td><td>その高さでの球の断面円の半径（ピタゴラスの定理）</td></tr><tr><td><b>均等さの度合い</b></td><td>最も近い隣の点までの距離の最小値 ÷ 平均。1 なら完全に均等</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>1/φ = 1 ÷ 1.618 = 0.618, 1 − 0.618 = 0.382</li><li>360° × 0.382 = <b>137.5°</b></li><li>1 回目 137.5°、2 回目 275.0°、3 回目 412.5° − 360° = <b>52.5°</b> — 前の位置の間の空きに入る</li><li>N = 60 なら、いちばん上のトゲの高さは y = 1 − 1/60 = <b>0.983</b></li><li>60 本刺したときの均等さ: 137.5° は <b>0.933</b>、120° は 0.760、180° は 0.739</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/moa.webp" alt="モア"><div><b>モア</b> 120° だと3回回ると元の位置に戻るから、3本の列に集まってしまうんですね。137.5° は決してぴったり重ならないから、空きを探して入っていくのですね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードでも同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="左は137.5度ずつ回って置かれた最初の8点、右は120度ずつ回って3本の列に集まった点">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(215 140)">
+<circle r="110" fill="none" stroke="#e3e8ee"/>
+<g fill="#2e9d6a">
+<circle cx="-23.6" cy="-21.6" r="7"/><circle cx="3.9" cy="45.1" r="7"/><circle cx="33.7" cy="-44.0" r="7"/><circle cx="-63.0" cy="11.1" r="7"/><circle cx="60.3" cy="38.4" r="7"/><circle cx="-20.3" cy="-75.7" r="7"/><circle cx="-39.1" cy="75.1" r="7"/><circle cx="85.1" cy="-31.0" r="7"/>
+</g>
+<text x="-14.6" y="-29.6" font-size="15" fill="#1b2430">1</text><text x="12.9" y="37.1" font-size="15" fill="#1b2430">2</text><text x="42.7" y="-52.0" font-size="15" fill="#1b2430">3</text>
+<text x="0" y="140" text-anchor="middle" font-size="14" fill="#5b6878">137.5°ずつ: 新しい点がいつも空きに入る</text>
+</g>
+<g transform="translate(645 140)">
+<circle r="110" fill="none" stroke="#e3e8ee"/>
+<g fill="#e2577f">
+<circle cx="-16.0" cy="-27.7" r="7"/><circle cx="-22.6" cy="39.2" r="7"/><circle cx="55.4" cy="0.0" r="7"/><circle cx="-32.0" cy="-55.4" r="7"/><circle cx="-35.8" cy="62.0" r="7"/><circle cx="78.4" cy="0.0" r="7"/><circle cx="-42.3" cy="-73.3" r="7"/><circle cx="-45.3" cy="78.4" r="7"/>
+</g>
+<text x="-7.0" y="-35.7" font-size="15" fill="#1b2430">1</text><text x="-13.6" y="31.2" font-size="15" fill="#1b2430">2</text><text x="64.4" y="-8.0" font-size="15" fill="#1b2430">3</text>
+<text x="0" y="140" text-anchor="middle" font-size="14" fill="#5b6878">120°ずつ: 3回で元に戻る → 3本の列に集まる</text>
+</g>
+</svg><figcaption>左: 137.5°ずつ回すと、新しい点が既にある点の間の空きに入ります。右: 120°は3回回ると元に戻るので、点は3本の列にしか並びません。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>回す角度を 137.5° から 120° に変えてみてください。ヒマワリとボットはどう変わりますか？</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>120° はきれいに割り切れるので計算がすっきりします！均等さも間違いなく高いでしょう！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>すっきりはしてるけど、種が車輪のスポークみたいに3本の列に伸びてるよ。トゲも3本の列に集まって、均等さが赤になってる。</div></div><div class="say "><img src="img/cast/moa.webp" alt="モア" width="52" height="52"><div class="b"><span class="who">モア</span>137.5° に戻すと、またヒマワリの模様になりました。200 個に増やしても、均等に広がります。</div></div></div>
+  <div id="anim" data-hint="각도를 0.1°씩 움직여 보세요. 137.5°에서 조금만 벗어나도 해바라기에 바퀴살 무늬가 생깁니다." data-alt="스파이크를 고르게 꽂으려면 — 황금각 137.5° 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?spikes=60&angle=137.5">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch3.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch3.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="3章の15秒ショート: 質問、実験画面、数字字幕の3場面"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>ピザを何度も分けて食べるとき、そのたびに「直前のひと切れから 137.5° 離れた場所」を切ると、いつ止めても切れ端の大きさがそこそこ均等に残ります。</p></div><div><h3>現場では</h3><p>植物学では、葉や種がこの角度で並ぶ現象を葉序（ようじょ）と呼びます。工学では、球の上にアンテナ、照明、測定点を均等に配置するとき、この「フィボナッチ球」の配置を使います。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化して見ました</h3><p>均等さの度合いは、個数によって少しずつ上下します。たとえば60個のときは、137°が137.5°より少しだけ高い点数になります。黄金角は、どの個数でも「かなり均等な」配置を保証する角度であって、いつも一番よい角度というわけではありません。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図も一緒に載せています。</p>
+  <details class="fold"><summary>教材のPythonコードで見ると（わからなくても大丈夫です） <span class="sub">python/ch03_spiral.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>GOLDEN = 360 * (1 - 1 / PHI)</code></td><td>黄金角 137.5°</td></tr><tr><td><code>y = 1 - 2 * (i + 0.5) / N</code></td><td>上から下へ同じ間隔の高さ</td></tr><tr><td><code>th = np.radians(angle) * i</code></td><td>i 番目は angle × i だけ回った位置</td></tr><tr><td><code>nn.min() / nn.mean()</code></td><td>均等さ = 最も近い隣の距離の最小値 ÷ 平均</td></tr></table>
+    <pre class="code"><code># 第3章 黄金角の螺旋 — 137.5°ずつ回しながら、トゲ60本を球の上に均等に刺す
+# 実行: python ch03_spiral.py  →  ch03_spiral.png
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PHI = (1 + 5 ** 0.5) / 2
+GOLDEN = 360 * (1 - 1 / PHI)                       # 黄金角 137.507…°
+
+def spiral(N, angle):
+    i = np.arange(N)
+    y = 1 - 2 * (i + 0.5) / N                      # 上から下へ同じ間隔
+    r = np.sqrt(1 - y * y)
+    th = np.radians(angle) * i                     # 1本刺すたびに angle だけ回す
+    return np.stack([r * np.cos(th), y, r * np.sin(th)], 1)
+
+def evenness(P):
+    D = np.linalg.norm(P[:, None] - P[None], axis=2); np.fill_diagonal(D, 9)
+    nn = D.min(1)
+    return nn.min() / nn.mean()                    # 最も近い隣の距離: 最小値 ÷ 平均 (1 なら完全に均等)
+
+print(&quot;黄金角 =&quot;, round(GOLDEN, 3), &quot;°&quot;)
+print(&quot;1回目 137.5°、2回目&quot;, round(2 * GOLDEN % 360, 1), &quot;°、3回目&quot;, round(3 * GOLDEN % 360, 1), &quot;°&quot;)
+for a in (GOLDEN, 120, 180, 90):
+    print(f&quot;角度 {a:.3f}° → 均等さ {evenness(spiral(60, a)):.3f}&quot;)
+
+fig, axs = plt.subplots(1, 3, figsize=(10, 3.6), dpi=110)
+for ax, a in zip(axs, (GOLDEN, 120, 180)):
+    P = spiral(60, a); front = P[:, 2] &gt; 0
+    ax.scatter(P[front, 0], P[front, 1], s=30, color=&quot;#2e9d6a&quot;); ax.scatter(P[~front, 0], P[~front, 1], s=12, color=&quot;#c9d3dd&quot;)
+    ax.set_title(f&quot;{a:.1f} deg: evenness {evenness(P):.2f}&quot;); ax.set_aspect(&quot;equal&quot;); ax.axis(&quot;off&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch03_spiral.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">黄金角 = 137.508 °
+1回目 137.5°、2回目 275.0 °、3回目 52.5 °
+角度 137.508° → 均等さ 0.933
+角度 120.000° → 均等さ 0.760
+角度 180.000° → 均等さ 0.739
+角度 90.000° → 均等さ 0.779</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch03_spiral.ipynb">Colabですぐ実行する (インストール不要) →</a></p>
+  <figure class="result"><img src="img/py/ch03_spiral.webp" alt="トゲを均等に刺すには — 黄金角 137.5° Pythonの実行結果グラフ" loading="lazy"><figcaption class="kicker">python/ch03_spiral.py の実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Pythonのnumpyとmatplotlibで、球の上に N 個の点を黄金角の螺旋で配置するコードを書いてください。
+- 黄金比 φ = (1 + √5) / 2、黄金角 = 360 × (1 − 1/φ) 度。
+- i = 0 … N−1 について y = 1 − 2(i + 0.5)/N、r = √(1 − y²)、角度 θ = i × angle（ラジアンに変換）。
+- 点 = (r cos θ, y, r sin θ)。
+- 均等さ = （各点から最も近い別の点までの距離）の最小値 ÷ 平均。
+- 黄金角を小数第3位まで、1・2・3番目の点の角度（360で割った余り）を出力する。
+- N = 60 で、角度を黄金角・120・180・90 にしたときの均等さを小数第3位まで出力する。
+- 3つの角度の配置を、正面から見た図として並べて描く。グラフの文字は英語で書く。</pre></div>
+  <div class="aicheck"><h3>AIの判定コーナー — AIが出したコードでまずこれを確認してください</h3><ol><li>度（°）をラジアンに変換せずに cos, sin に入れていないか — 137.5 をそのまま入れると、まったく違う配置になります。</li><li>高さを −1 から 1 まで linspace で取り、両端の点が極にぴったり付いていないか — (i + 0.5) で半マス分ずらす必要があります。</li><li>最も近い隣を探すとき、自分自身（距離0）を除いていないか — 均等さが 0 と出たら疑ってください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上の一覧は、こうしたコードを作るときによく起きる間違いの種類です。実際に確かめるには、AIが作ったコードを <code>ai.py</code> として保存し、<a href="python/check_ai.py">check_ai.py</a> で基準値と照合してください: <code>python check_ai.py ch03 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 3 × 137.5° = 412.5°, 한 바퀴(360°)를 빼면 52.5°입니다. 1번째(137.5°)와 2번째(275°) 사이의 빈 곳입니다." data-wrong="3 × 137.5°를 구한 뒤, 한 바퀴 360°를 빼 보세요."><b>質問1. 黄金角で回すと、3番目のトゲは何度の位置に刺さるでしょう？（360°で割った余り）</b><div class="opts"><button class="opt" data-ok="0">412.5°</button><button class="opt" data-ok="1">52.5°</button><button class="opt" data-ok="0">137.5°</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1 − 1/φ = 0.382입니다. (61.8%를 반대 방향으로 도는 것과 같은 배치예요.)" data-wrong="1 − 1/φ = 1 − 0.618을 계산해 보세요."><b>質問2. 一周の何%を回すと黄金角になるでしょう？</b><div class="opts"><button class="opt" data-ok="1">約 38.2%</button><button class="opt" data-ok="0">約 61.8%</button><button class="opt" data-ok="0">50%</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 세 번 돌면 360°로 제자리라 세 갈래 줄에만 놓입니다. 고른 정도도 0.760으로 떨어집니다." data-wrong="120°를 세 번 더하면 몇 도인지 생각해 보세요."><b>質問3. 回す角度を 120° にすると、トゲはどう並ぶでしょう？</b><div class="opts"><button class="opt" data-ok="1">3本の列に集まる</button><button class="opt" data-ok="0">より均等に広がる</button><button class="opt" data-ok="0">1点にすべて重なる</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch03.html">印刷用の活動シート (質問3つ・実験記録表・AI結果確認表・教師用の答え) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>殻とトゲで、ボットが一体完成しました。次の章からは、ボットが皿の上で動き始めます。まずは、どの方向へともなく漂う動きから見ていきます。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch02.html"><small>← 前の章</small>2章 測地線分割</a><a class="next" href="ch04.html"><small>次の章 →</small>4章 ランダムウォーク</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>黄金角</dt><dd>360° × (1 − 1/φ) ≈ 137.5°。何回くり返して回しても、前の位置とほとんど重ならない角度</dd><dt>フィボナッチ球</dt><dd>高さは同じ間隔、角度は黄金角ずつ回して、球の上に点を均等に置く方法</dd><dt>葉序</dt><dd>植物の葉や種が一定の角度で回りながら並ぶ配列</dd></dl>
+  <p class="kicker">すべての章の概念と関係は、<a href="index.html#export">はじめのページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch03", "nodes": [{"id": "lab:concept/spike", "type": "Concept", "label": {"ko": "스파이크", "en": "Spike (action potential)"}, "page": "ch03", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "뉴런 막의 전압이 문턱을 넘을 때 나가는 크기가 일정한 전기 펄스."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/batch", "type": "Concept", "label": {"ko": "배치", "en": "Batch (mini-batch)"}, "page": "ch03", "anchor": "#meaning", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "n을 한 번 고칠 때 함께 보는 데이터 묶음."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/segmentation", "type": "Concept", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch03", "anchor": "#why", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch03", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "ch03", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "art", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄."}}, {"id": "lab:concept/array-axis", "type": "Concept", "label": {"ko": "축(axis)", "en": "Axis"}, "page": "ch03", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다."}}, {"id": "lab:topic/biological-neuron", "type": "Topic", "label": {"ko": "생물 뉴런과 스파이크", "en": "Biological neurons and spikes"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/sgd-minibatch", "type": "Topic", "label": {"ko": "확률적 경사하강·미니배치", "en": "SGD and mini-batches"}, "page": "ch03", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/segmentation", "type": "Topic", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch03", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch03", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "ch03", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/spike", "p": "lab:broader", "o": "lab:topic/biological-neuron", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/batch", "p": "lab:broader", "o": "lab:topic/sgd-minibatch", "anchor": "#meaning", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/segmentation", "p": "lab:broader", "o": "lab:topic/segmentation", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/array-axis", "p": "lab:prerequisiteOf", "o": "lab:concept/mean", "anchor": "#python", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/03","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"3장 스파이크를 고르게 꽂으려면 — 황금각 137.5° · 바이러스 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"바이러스 수학 연구실 · creature_math_04_virus","schema:about":[{"@id":"lab:concept/spike"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/batch"},{"@id":"lab:concept/token"},{"@id":"lab:concept/segmentation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/spike","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"스파이크","@language":"ko"},{"@value":"Spike (action potential)","@language":"en"}],"skos:definition":[{"@value":"뉴런 막의 전압이 문턱을 넘을 때 나가는 크기가 일정한 전기 펄스.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/biological-neuron"}],"skos:broader":[{"@id":"lab:topic/biological-neuron"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/batch","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"배치","@language":"ko"},{"@value":"Batch (mini-batch)","@language":"en"}],"skos:definition":[{"@value":"n을 한 번 고칠 때 함께 보는 데이터 묶음.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#meaning","lab:broader":[{"@id":"lab:topic/sgd-minibatch"}],"skos:broader":[{"@id":"lab:topic/sgd-minibatch"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/segmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/segmentation"}],"skos:broader":[{"@id":"lab:topic/segmentation"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch03","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:concept/array-axis","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"축(axis)","@language":"ko"},{"@value":"Axis","@language":"en"}],"skos:definition":[{"@value":"배열의 방향. 요약 함수에서 axis는 '사라지는 축'을 고른다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#python","lab:prerequisiteOf":[{"@id":"lab:concept/mean"}]},{"@id":"lab:topic/biological-neuron","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생물 뉴런과 스파이크","@language":"ko"},{"@value":"Biological neurons and spikes","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/sgd-minibatch","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률적 경사하강·미니배치","@language":"ko"},{"@value":"SGD and mini-batches","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/segmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch03","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "3章 トゲを均等に刺すには — 黄金角 137.5° · ウイルス数学研究室", "number": "03", "series": "ウイルス数学研究室 · creature_math_04_virus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/spike", "lab:concept/prompt", "lab:concept/batch", "lab:concept/token", "lab:concept/segmentation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_04_virus/ch03.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 3장 스파이크를 고르게 꽂으려면 — 황금각 137.5° · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "title_ko": "3장 스파이크를 고르게 꽂으려면 — 황금각 137.5° · 바이러스 수학 연구실", "series_ko": "바이러스 수학 연구실 · creature_math_04_virus", "suggestedCitation_ko": "안상선 (2026). 3장 스파이크를 고르게 꽂으려면 — 황금각 137.5° · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "language": ["ja"], "translationOf": "ch03.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· (株)M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/virus-core.js">virus-core.js</a> · 実在の病原体ではなく仮想のボットです</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch03.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

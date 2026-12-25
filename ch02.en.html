@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch02.html", "en": "ch02.en.html", "zh": "ch02.zh.html", "ja": "ch02.ja.html", "uz": "ch02.uz.html", "ru": "ch02.ru.html", "vi": "ch02.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Rounding the angular ball — geodesic subdivision and 10n² + 2 · Virus Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="We divide each triangular face of the icosahedron into an n × n grid, then push the new points out onto the sphere to form a round shell.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chapter 2 Rounding the faceted ball — geodesic subdivision and 10n² + 2">
+<meta property="og:description" content="We divide each triangular face of the icosahedron into an n × n grid, then push the new points out onto the sphere to form a round shell.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "각진 공을 둥글게 — 측지 분할과 10n² + 2", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["측지 분할", "단위벡터", "10n² + 2"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch02.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 2: Rounding the angular ball — geodesic subdivision and 10n² + 2 · Virus Math Lab">
+<meta name="dc.title" content="Chapter 2: Rounding the angular ball — geodesic subdivision and 10n² + 2 · Virus Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Virus Math Lab · creature_math_04_virus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch02.html"><link rel="alternate" hreflang="en" href="ch02.en.html"><link rel="alternate" hreflang="zh-CN" href="ch02.zh.html"><link rel="alternate" hreflang="ja" href="ch02.ja.html"><link rel="alternate" hreflang="uz" href="ch02.uz.html"><link rel="alternate" hreflang="ru" href="ch02.ru.html"><link rel="alternate" hreflang="vi" href="ch02.vi.html"><link rel="alternate" hreflang="x-default" href="ch02.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html">1 Icosahedron</a><a href="ch02.html" class=on>2 Geodesic subdivision</a><a href="ch03.html">3 Golden-angle spiral</a><a href="ch04.html">4 Random walk</a><a href="ch05.html">5 Doubling</a><a href="ch06.html">6 Logistic</a><a href="ch07.html">7 Reaction-diffusion</a><a href="practice/">Final chapter practice room</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Virus Math Lab · Chapter 2</div>
+<h1>Rounding the angular ball — geodesic subdivision and 10n² + 2</h1>
+<figure class="hero"><img src="img/scene_01_sia_icosa.webp" alt="Sia compares a 20-triangle paper model with the virus bot. The bot's shell is made of far denser points." width="1200" height="675"><figcaption>Sia compares a 20-triangle paper model with the virus bot. The bot's shell is made of far denser points.</figcaption></figure>
+
+<div class="three">
+  <h3>New here? This chapter in three lines</h3>
+  <ol><li><b>What:</b> We divide each triangular face of the icosahedron into an n × n grid, then push the new points out onto the sphere to form a round shell.</li><li><b>Why it matters:</b> Just subdividing the faces still leaves 20 flat pieces, which look angular. A step that pushes the points out onto the sphere is needed to make it round.</li><li><b>On the shop floor:</b> Geodesic dome roofs, soccer ball design, and the 'make a sphere' feature in 3D software all use this method.</li></ol>
+  <p class="note">You don't need to know code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="">1 Icosahedron</span><i>→</i><span class="on">2 Geodesic subdivision</span><i>→</i><span class="">3 Golden-angle spiral</span><i>→</i><span class="">4 Random walk</span><i>→</i><span class="">5 Doubling</span><i>→</i><span class="">6 Logistic</span><i>→</i><span class="">7 Reaction-diffusion</span></div>
+</div>
+<nav class="jump" aria-label="Jump links in this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Haru, how would you make the 20-triangle ball rounder?</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>I think if we cut the triangles smaller and stick on more of them!</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Good. But will just cutting finer really make it round? Today we look at the one step that's essential after 'cutting'.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>The problem</b> — With 20 triangles the shell still looks angular, and there are only 12 corners to attach spikes to.</p>
+      <p><b>Limits of the earlier approach</b> — Even if you add more points on each face, they still lie on the flat face. The points in the middle of a face sit inside the surface of the ball (distance 0.795).</p>
+      <p><b>The solution</b> — ① Divide each side into n parts, making n² small triangles per face, and ② push every point outward so it lies at distance 1 from the center.</p>
+      <div class="easy"><b>Put simply</b> — It's like putting an angular wire frame inside a balloon and blowing air: the points on the wire all get pushed out to the balloon's surface.</div>
+    </div>
+    <div class="box math">
+      <h3>A helper who struggles with math formulas asks for you</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> Where does the formula 10n² + 2 come from? Do I have to memorize it?</div></div>
+      <p class="school">In school math: the sum of an arithmetic series (1 + 2 + … + (n+1)), making a unit vector by dividing a vector by its length</p>
+      <div class="formula">Point on a face = (i·A + j·B + k·C) ÷ n,   i + j + k = n<br>Push onto the sphere: point ÷ (length of point)<br>Points = 10n² + 2,  small triangles = 20n²,  edges = 30n²</div>
+      <table class="parts"><tr><th>Piece</th><th>How to read it</th></tr><tr><td><b>A, B, C</b></td><td>The big triangle's three corners</td></tr><tr><td><b>i, j, k</b></td><td>How many steps it leans toward each of the three corners. The sum is always n</td></tr><tr><td><b>÷ length</b></td><td>Keep the direction and set the distance to 1 (pushing onto the sphere)</td></tr><tr><td><b>10n² + 2</b></td><td>Number of points after merging the overlapping points on edges and corners into one</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>With n = 3, a face has 3² = 9 small triangles, and 20 × 9 = <b>180</b> in total</li><li>Edges = 180 small triangles × 3 ÷ 2 = <b>270</b></li><li>Using Euler's formula, points = 2 + edges − faces = 2 + 270 − 180 = <b>92</b></li><li>Check with the formula: 10 × 3² + 2 = <b>92</b></li><li>Distance to the middle of a flat face = <b>0.795</b> → pushed out to 1</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="Haru"><div><b>Haru</b> I don't need to memorize it! The Euler formula from Chapter 1 gives the number of points right away.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out again with the same values in the experiment panel below and in the Python code.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ See it in a diagram</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Left: a triangle with one side divided into three parts. Right: arrows pushing flat-face points out onto the circle">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(60 30)">
+<polygon points="150,0 300,240 0,240" fill="#eaf7f0" stroke="#2e9d6a" stroke-width="2.5"/>
+<g stroke="#2e9d6a" stroke-width="1.2">
+<line x1="100" y1="80" x2="200" y2="80"/><line x1="50" y1="160" x2="250" y2="160"/>
+<line x1="100" y1="80" x2="200" y2="240"/><line x1="50" y1="160" x2="100" y2="240"/><line x1="200" y1="80" x2="100" y2="240"/><line x1="250" y1="160" x2="200" y2="240"/>
+</g>
+<g fill="#e0952f"><circle cx="150" cy="0" r="6"/><circle cx="300" cy="240" r="6"/><circle cx="0" cy="240" r="6"/></g>
+<g fill="#2f7fb8"><circle cx="100" cy="80" r="5"/><circle cx="200" cy="80" r="5"/><circle cx="50" cy="160" r="5"/><circle cx="150" cy="160" r="5"/><circle cx="250" cy="160" r="5"/><circle cx="100" cy="240" r="5"/><circle cx="200" cy="240" r="5"/></g>
+<text x="150" y="268" text-anchor="middle" font-size="14" fill="#5b6878">n = 3: 3² = 9 small triangles</text>
+</g>
+<g transform="translate(470 40)">
+<path d="M20 220 A180 180 0 0 1 340 220" fill="none" stroke="#2f7fb8" stroke-width="2.5"/>
+<line x1="20" y1="220" x2="340" y2="220" stroke="#2e9d6a" stroke-width="2.5"/>
+<line x1="180" y1="220" x2="180" y2="40" stroke="#c9d3dd" stroke-dasharray="4 5"/>
+<circle cx="180" cy="220" r="7" fill="#e0952f"/><circle cx="180" cy="60" r="7" fill="#2f7fb8"/>
+<path d="M180 210 L180 76" stroke="#e2577f" stroke-width="2.5" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2577f"/></marker></defs>
+<text x="196" y="150" font-size="15" fill="#1b2430">÷ length (pushing out)</text>
+<text x="196" y="236" font-size="14" fill="#5b6878">On the flat face: distance 0.795</text>
+<text x="196" y="56" font-size="14" fill="#5b6878">Sphere surface: distance 1</text>
+</g>
+</svg><figcaption>Left: dividing a side into 3 parts makes 9 small triangles. Right: push a flat-face point (orange) outward in the same direction to distance 1, and it lands on the sphere surface (blue).</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Raise n up to 8. Then shall we turn on 'don't push onto the sphere'?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>There are 642 points! With that many points it must be round!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly Researcher</span>Huh? When I turn on pushing out, even with so many points it stays exactly the 20-triangle shape. The orange dots are piled in the middle of the faces.</div></div><div class="say "><img src="img/cast/haru.webp" alt="Haru" width="52" height="52"><div class="b"><span class="who">Haru</span>So it wasn't the number of points — it was the 'pushing out' that makes it round.</div></div></div>
+  <div id="anim" data-hint="n을 1, 2, 3으로 올리며 점 개수가 12, 42, 92로 늘어나는지 확인하세요." data-alt="각진 공을 둥글게 — 측지 분할과 10n² + 2 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?freq=3&spikes=0">Change these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch it again as a 15-second short <span class="sub">video/shorts/short_ch2.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch2.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 2 15-second short: a question, the experiment screen, three numbered captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>When folding a ball from paper, you fold the triangles finely and then blow air inside to puff it into a round shape. Folding is 'cutting', air is 'pushing out'.</p></div><div><h3>On the shop floor</h3><p>In 3D software there's a 'icosphere' feature: you just set the number of subdivisions and it makes a round mesh this way. Geodesic dome architecture uses the same principle to build large roofs with a few kinds of rod lengths.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>After pushing out, the small triangles differ slightly in size (those near the corners are a bit smaller). Here we leave that difference as is rather than evenly correcting it. The theory that determines the number of pieces in real virus shells (the T number) covers more varied ways of dividing than this.</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values in Python</h2>
+  <p>The code below copies this chapter's calculations as they are. The output and picture below were actually run.</p>
+  <details class="fold"><summary>Looking at the Python code from the textbook (you don't need to know it) <span class="sub">python/ch02_geodesic.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Line of code</th><th>Meaning</th></tr><tr><td><code>(i * V[a] + j * V[b] + k * V[c]) / n</code></td><td>A point inside the big triangle (blending the three corners in the ratio i : j : k)</td></tr><tr><td><code>pts[tuple(np.round(p, 6))]</code></td><td>Merge the points that overlap on the edges into one</td></tr><tr><td><code>p / np.linalg.norm(p)</code></td><td>Push onto the sphere (divide by length)</td></tr></table>
+    <pre class="code"><code># Chapter 2 geodesic subdivision: split each triangle face into an n×n grid and push the points out onto the sphere
+# Run: python ch02_geodesic.py  →  ch02_geodesic.png
+import itertools
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+PHI = (1 + 5 ** 0.5) / 2
+V = np.array([p for a in (-1, 1) for b in (-PHI, PHI) for p in ((0, a, b), (a, b, 0), (b, 0, a))], float)
+F = [t for t in itertools.combinations(range(12), 3)
+     if all(abs(np.linalg.norm(V[a] - V[b]) - 2) &lt; 1e-9 for a, b in itertools.combinations(t, 2))]
+R0 = np.linalg.norm(V[0])                         # distance to a vertex: 1.902
+
+def geodesic(n, flat=False):
+    pts = {}
+    for a, b, c in F:
+        for i in range(n + 1):
+            for j in range(n + 1 - i):
+                k = n - i - j
+                p = (i * V[a] + j * V[b] + k * V[c]) / n / R0     # point on the face (distance 1 to a vertex)
+                pts[tuple(np.round(p, 6))] = p if flat else p / np.linalg.norm(p)   # push out onto the sphere
+    return np.array(list(pts.values()))
+
+for n in range(1, 7):
+    print(f&quot;n = {n}: {len(geodesic(n))} points  (10 × {n}² + 2 = {10 * n * n + 2}),  {20 * n * n} small faces,  {30 * n * n} edges&quot;)
+c = (V[F[0][0]] + V[F[0][1]] + V[F[0][2]]) / 3 / R0
+print(&quot;distance to the center of a flat face =&quot;, round(float(np.linalg.norm(c)), 3), &quot;→ becomes 1 when pushed out&quot;)
+flat = np.linalg.norm(geodesic(4, flat=True), axis=1)
+print(&quot;n=4 flat: smallest distance =&quot;, round(float(flat.min()), 3), &quot; largest =&quot;, round(float(flat.max()), 3))
+
+fig = plt.figure(figsize=(9, 4.2), dpi=110)
+for k, (flatq, title) in enumerate(((True, &quot;n=4, flat faces&quot;), (False, &quot;n=4, pushed onto the sphere&quot;))):
+    ax = fig.add_subplot(1, 2, k + 1, projection=&quot;3d&quot;)
+    P = geodesic(4, flat=flatq)
+    ax.scatter(*P.T, c=np.linalg.norm(P, axis=1), cmap=&quot;viridis&quot;, s=10, vmin=0.79, vmax=1)
+    ax.set_title(title + f&quot;  ({len(P)} points)&quot;); ax.set_box_aspect((1, 1, 1)); ax.axis(&quot;off&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch02_geodesic.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">n = 1: points 12 (10 × 1² + 2 = 12),  small faces 20,  edges 30
+n = 2: points 42 (10 × 2² + 2 = 42),  small faces 80,  edges 120
+n = 3: points 92 (10 × 3² + 2 = 92),  small faces 180,  edges 270
+n = 4: points 162 (10 × 4² + 2 = 162),  small faces 320,  edges 480
+n = 5: points 252 (10 × 5² + 2 = 252),  small faces 500,  edges 750
+n = 6: points 362 (10 × 6² + 2 = 362),  small faces 720,  edges 1080
+distance to flat face center = 0.795 → becomes 1 when pushed
+n=4 flat smallest distance = 0.809  largest = 1.0</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch02_geodesic.ipynb">Run directly in Colab (no installation) →</a></p>
+  <figure class="result"><img src="img/py/ch02_geodesic.webp" alt="Making a faceted ball round — geodesic subdivision and 10n² + 2 Python output graph" loading="lazy"><figcaption class="kicker">python/ch02_geodesic.py output</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ If you want AI to write this code</h2>
+  <div class="prompt"><h3>Prompt for generating the code</h3><button class="btn copy">Copy prompt</button><pre>Write Python code (numpy, matplotlib) that performs geodesic subdivision of an icosahedron.
+- Icosahedron vertices are (0, ±1, ±φ) and its cyclic permutations, φ = (1 + √5) / 2. Faces are triples of points at distance 2.
+- For each face (A, B, C), create points (iA + jB + kC) / n for all (i, j, k) with i + j + k = n.
+- Divide all points by the distance to a vertex (1.902) so that vertices have radius 1.
+- Merge overlapping points along edges into one.
+- If flat=False, push points onto the sphere by dividing by their length; if flat=True, leave them as is.
+- For n = 1~6, print the point count next to 10n² + 2.
+- Print the distance to the flat face center to three decimal places.
+- Draw the flat and pushed cases for n = 4 side by side as 3D scatter plots. Write graph text in English.</pre></div>
+  <div class="aicheck"><h3>AI check corner — check these first in AI-written code</h3><ol><li>Whether overlapping points are merged — if n = 3 gives 200 instead of 92, you forgot to merge points and each face was counted separately.</li><li>Whether you forgot the push step and kept flat points — all point distances should be 1.</li><li>Whether floating-point error makes the same point look like different points — you should round coordinates before comparing.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows common mistakes when writing this kind of code. To check for real, save the AI-written code as <code>ai.py</code> and compare it against the reference values with <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch02 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 10 × 5² + 2 = 252개입니다." data-wrong="10 × n² + 2에 n = 5를 넣어 보세요. 마지막 + 2(꼭짓점 몫)를 잊지 마세요."><b>Question 1. If one edge is split into 5 segments (n = 5), how many points are on the shell?</b><div class="opts"><button class="opt" data-ok="1">252</button><button class="opt" data-ok="0">250</button><button class="opt" data-ok="0">500</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 면 하나에 2² = 4개, 20면이니 80개입니다." data-wrong="면 하나에 n²개씩 생기고, 면은 20개예요."><b>Question 2. With n = 2, how many small triangles are there in total?</b><div class="opts"><button class="opt" data-ok="0">40</button><button class="opt" data-ok="1">80</button><button class="opt" data-ok="0">42</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 면 가운데 점은 거리 0.795로 움푹 들어가 있어 각진 모양이 남습니다." data-wrong="2장 실험에서 &#x27;구로 밀어내지 않기&#x27;를 켜고 거리 범위를 보세요."><b>Question 3. What happens if you skip the &#x27;push onto the sphere&#x27; step?</b><div class="opts"><button class="opt" data-ok="0">The number of points increases</button><button class="opt" data-ok="1">Even with many points, it stays angular in the shape of the 20 triangles</button><button class="opt" data-ok="0">The ball gets bigger</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch02.html">Printable worksheet (3 questions · experiment log · AI result check · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>With splitting and pushing, these two steps round the faceted ball. In the next chapter, we see how to place spikes evenly on this round shell.</div></div></div>
+</section>
+
+<div class="pager"><a href="ch01.html"><small>← Previous</small>Chapter 1 Icosahedron</a><a class="next" href="ch03.html"><small>Next →</small>Chapter 3 Golden angle spiral</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Geodesic subdivision</dt><dd>A method of splitting the faces of a polyhedron into small pieces and pushing the points onto a sphere to make a round mesh</dd><dt>Unit vector</dt><dd>A vector kept in the same direction but scaled to length 1. Point ÷ length of point</dd><dt>10n² + 2</dt><dd>The number of points counted without overlap when an icosahedron is split into n segments per edge</dd></dl>
+  <p class="kicker">The concepts and relations for all chapters can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch02", "nodes": [{"id": "lab:concept/geodesic", "type": "Concept", "label": {"ko": "측지선", "en": "Geodesic"}, "page": "ch02", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["geom", "math", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "진행 방향 화살표의 공변미분이 0인 길. 휘어진 면 위에서 가장 곧은 길."}}, {"id": "lab:concept/segmentation", "type": "Concept", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch02", "anchor": "#python", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch02", "anchor": "#python", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch02", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/vector", "type": "Concept", "label": {"ko": "벡터", "en": "Vector"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "dl"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "숫자 한 줄. 데이터 한 행, 가중치, 임베딩"}}, {"id": "lab:concept/spike", "type": "Concept", "label": {"ko": "스파이크", "en": "Spike (action potential)"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ai", "neuro"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "뉴런 막의 전압이 문턱을 넘을 때 나가는 크기가 일정한 전기 펄스."}}, {"id": "lab:theory/euler-formula", "type": "Theory", "label": {"ko": "오일러 공식", "en": "Euler's formula"}, "page": "ch02", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다."}}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/segmentation", "type": "Topic", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/vector-spaces", "type": "Topic", "label": {"ko": "벡터공간", "en": "Vector spaces"}, "page": "ch02", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/biological-neuron", "type": "Topic", "label": {"ko": "생물 뉴런과 스파이크", "en": "Biological neurons and spikes"}, "page": "ch02", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch02", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/geodesic", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/segmentation", "p": "lab:broader", "o": "lab:topic/segmentation", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#python", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:broader", "o": "lab:topic/vector-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/spike", "p": "lab:broader", "o": "lab:topic/biological-neuron", "anchor": "#why", "confidence": "medium"}, {"s": "lab:theory/euler-formula", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/vector", "p": "lab:hasPart", "o": "lab:concept/norm", "anchor": "#why", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/02","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"바이러스 수학 연구실 · creature_math_04_virus","schema:about":[{"@id":"lab:concept/geodesic"},{"@id":"lab:concept/segmentation"},{"@id":"lab:concept/norm"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/geodesic","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"측지선","@language":"ko"},{"@value":"Geodesic","@language":"en"}],"skos:definition":[{"@value":"진행 방향 화살표의 공변미분이 0인 길. 휘어진 면 위에서 가장 곧은 길.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/segmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/segmentation"}],"skos:broader":[{"@id":"lab:topic/segmentation"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#python","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch02","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/vector","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"벡터","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"숫자 한 줄. 데이터 한 행, 가중치, 임베딩","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/vector-spaces"}],"skos:broader":[{"@id":"lab:topic/vector-spaces"}],"lab:hasPart":[{"@id":"lab:concept/norm"}]},{"@id":"lab:concept/spike","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"스파이크","@language":"ko"},{"@value":"Spike (action potential)","@language":"en"}],"skos:definition":[{"@value":"뉴런 막의 전압이 문턱을 넘을 때 나가는 크기가 일정한 전기 펄스.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/biological-neuron"}],"skos:broader":[{"@id":"lab:topic/biological-neuron"}]},{"@id":"lab:theory/euler-formula","@type":["lab:Theory","skos:Concept"],"skos:prefLabel":[{"@value":"오일러 공식","@language":"ko"},{"@value":"Euler's formula","@language":"en"}],"skos:definition":[{"@value":"연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/segmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/vector-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터공간","@language":"ko"},{"@value":"Vector spaces","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/biological-neuron","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"생물 뉴런과 스파이크","@language":"ko"},{"@value":"Biological neurons and spikes","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch02","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 2: Rounding the angular ball — geodesic subdivision and 10n² + 2 · Virus Math Lab", "number": "02", "series": "Virus Math Lab · creature_math_04_virus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/geodesic", "lab:concept/segmentation", "lab:concept/norm", "lab:concept/prompt", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_04_virus/ch02.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "title_ko": "2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실", "series_ko": "바이러스 수학 연구실 · creature_math_04_virus", "suggestedCitation_ko": "안상선 (2026). 2장 각진 공을 둥글게 — 측지 분할과 10n² + 2 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "language": ["en"], "translationOf": "ch02.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustration: GPT image · Engine <a href="js/virus-core.js">virus-core.js</a> · A fictional bot, not a real pathogen</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch02.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最后一章 · 实战练习场 · 病毒数学实验室</title>
+<meta name="author" content="Ahn Sangsun（M-Robo 公司 CEO）">
+<meta name="description" content="外壳设计室、培养室、扩散观察室——在虚拟实验室中亲自运营病毒虫数学的练习场">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="实战练习场 · 病毒数学实验室">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章节目录">
+  <a href="../index.html">首页</a><a href="../ch01.html">1 正二十面体</a><a href="../ch02.html">2 测地线划分</a><a href="../ch03.html">3 黄金角螺旋</a><a href="../ch04.html">4 随机游走</a><a href="../ch05.html">5 翻倍</a><a href="../ch06.html">6 逻辑斯蒂</a><a href="../ch07.html">7 反应-扩散</a><a class="on" href="./">最后一章练习场</a><a href="../playground.html">游乐场</a>
+</nav>
+<div class="kicker">病毒数学实验室 · 最后一章</div>
+<h1>实战练习场 — 用病毒虫数学经营实验室</h1>
+<p class="lead">在三个虚拟实验室中直接使用所学的计算。绿色框是不能改变的<b>环境条件</b>，蓝色框是由你决定的<b>决策</b>。任务只有在你亲自移动数值后才会判定。</p>
+
+<div class="tabs" role="tablist">
+  <a href="#shell" data-tab="shell">① 外壳设计室</a>
+  <a href="#culture" data-tab="culture">② 培养室</a>
+  <a href="#spread" data-tab="spread">③ 扩散观察室</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>三个场景共同提出的问题</h2>
+  <p>三处都是在看"公式告诉我们的值"与"实际计算出的值"的差异。外壳设计室中用 10n² + 2 直接找到所需的 n；培养室中翻倍公式不知道培养皿的上限，结果大幅偏离；扩散观察室中看到了理论速度 2√(rD) 与格点计算的差异，以及 dt 过大时计算本身会发散。环境变化后能否用同样的原理重新校准，这一习惯在判断 AI 给出的数字时同样适用。</p>
+  <p class="relax">本练习场中的数字是教学用示例。病毒虫是为展示数学而创作的虚构虫，并非预测真实病原体的增殖、扩散或感染的模型。请勿将其用作真实细胞或微生物培养或防疫判断的依据。模型已按各章说明做了简化（所有虫以相同间隔复制、整个培养皿共享一个极限 K、格距为 1 的格点计算）。</p>
+</div>
+
+<footer class="foot">文/安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">简介</a>）· M-Robo 有限公司代表 · 记录只保留在此标签页中，不会被保存。</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['博士', '../img/cast/doctor.webp', 'doctor'], bot: ['算盘宝', '../img/cast/jupanbot.webp', 'bot'], fly: ['果蝇', '../img/cast/fruitfly.webp', 'fly'],
+  haru: ['西娅', '../img/cast/haru.webp', ''], sia: ['茉雅', '../img/cast/sia.webp', ''], moa: ['莫雅', '../img/cast/moa.webp', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${ylabel} 图表"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 껍질 설계실 (1·2·3장) ──────────────────────────
+const PHI = (1 + Math.sqrt(5)) / 2;
+function spiral(N, deg) { const a = deg * Math.PI / 180, P = []; for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y); P.push([r * Math.cos(i * a), y, r * Math.sin(i * a)]); } return P; }
+function evenness(P) { const nn = P.map((p, i) => { let m = 9; P.forEach((q, j) => { if (i !== j) m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])); }); return m; }); const mean = nn.reduce((s, x) => s + x, 0) / nn.length; return Math.min(...nn) / mean; }
+const pts = n => 10 * n * n + 2;
+const nMin = need => { let n = 1; while (pts(n) < need) n++; return n; };
+const SHELL = {
+  id: 'shell', title: '① 外壳设计室', learn: [['../ch01.html', '第1章 正二十面体'], ['../ch02.html', '第2章 测地线划分'], ['../ch03.html', '第3章 黄金角']],
+  situation: '教具公司要制作病毒虫的组装模型。外壳的每个点都要装一个小零件，零件越多价格越高。在满足订单"装配点数不少于"的前提下，用最少的零件制作外壳，并且刺尖要均匀插好（均匀度 0.85 以上）。',
+  env: [{ k: 'need', label: '订单的装配点数（不少于）', min: 50, max: 800, step: 10, v: 200, d: 0 },
+        { k: 'N', label: '刺尖数量', min: 20, max: 150, step: 1, v: 60, d: 0 }],
+  dec: [{ k: 'n', label: '每边切分的格数 n', min: 1, max: 10, step: 1, v: 2, d: 0 },
+        { k: 'angle', label: '每个刺尖旋转的角度（°）', min: 100, max: 180, step: 0.1, v: 120, d: 1 }],
+  compute(v) {
+    const P = spiral(v.N, v.angle), ev = evenness(P), p = pts(v.n), best = nMin(v.need), parts = 20 * v.n * v.n;
+    const xs = [], ys = []; for (let n = 1; n <= 10; n++) { xs.push(n); ys.push(pts(n)); }
+    let front = `<svg viewBox="0 0 420 240" role="img" aria-label="正面所见的刺尖排列"><rect width="420" height="240" fill="#fff"/><circle cx="210" cy="120" r="105" fill="#f2faf5" stroke="#cfe9da"/>`;
+    P.forEach(q => { const z = q[2] > 0; front += `<circle cx="${(210 + q[0] * 105).toFixed(1)}" cy="${(120 - q[1] * 105).toFixed(1)}" r="${z ? 5 : 2.5}" fill="${z ? '#8a6fd1' : '#c9d3dd'}"/>`; });
+    front += `<text x="10" y="232" font-size="11" fill="#5b6878">紫 = 前侧刺尖，灰 = 后侧</text></svg>`;
+    return {
+      res: { ev, p, best, ok1: p >= v.need && v.n === best && ev >= 0.85 },
+      cards: [
+        { l: `外壳点数 10n² + 2（不少于 ${v.need}）`, v: p, good: p >= v.need },
+        { l: '剩余的点（越少零件越省）', v: Math.max(0, p - v.need), good: p >= v.need && v.n === best },
+        { l: '刺尖均匀度（0.85 以上）', v: ev.toFixed(3), good: ev >= 0.85 },
+        { l: '小三角板 20n²', v: parts + '章', good: v.n === best },
+      ],
+      g1: front, g1c: '结构：正面所见的刺尖。如果排成一线，就说明分布不均。',
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: 1, xmax: 10, ymin: 0, ymax: 1002, vlines: [{ x: best, c: '#2e9d6a', t: '最小的 n = ' + best }],
+        marks: [{ x: v.n, y: p, c: '#e2577f', t: '我的选择' }, { x: 1, y: v.need, c: '#e0952f', r: 4, t: '订单 ' + v.need }], xlabel: '格数 n', ylabel: '外壳点数' }),
+      g2c: `成果：点数随 n 变化为 10n² + 2。满足订单（${v.need}）的最小 n 是 ${best}（${pts(best)} 个点）。`,
+      talk: [
+        ['doctor', p < v.need ? `点数为 ${p}，比订单少 ${v.need - p} 个。请用 10n² + 2 算一算把 n 加 1 后会变成多少。` : v.n > best ? `订单已满足，但 n = ${best} 已经足够。多出的 ${p - v.need} 个点会浪费零件。` : `点数刚好满足。${ev >= 0.85 ? '스파이크도 고르게 꽂혔습니다.' : '이제 스파이크 각도를 보세요. 줄지어 몰려 있어요.'}`],
+        ['sia', `报告：n = ${v.n} 时点数为 10 × ${v.n}² + 2 = ${p} 个，把 ${v.N} 个刺尖每次旋转 ${(+v.angle).toFixed(1)}° 插入，均匀度为 ${ev.toFixed(3)}。`],
+        ['fly', Math.abs(v.angle - 137.5) < 1 ? '在 137.5° 时最均匀，那刺尖数量改变时还一样吗？移动绿色框试试。' : '120° 这样整齐的角度不是更干净吗？试着设为 120 看看。'],
+        ['bot', v.n >= 8 ? '点越多越高级！让我们把 n 设为 10 吧！' : '刺尖的角度随便设都行！只要数量对就好！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '用最少的零件满足订单', s: '点数不少于订单的最小 n，并且均匀度 0.85 以上', check: (v, r, st) => { const ok = r.ok1; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '陷阱观察：整齐的角度会排成一线', s: '把刺尖设为 100 个以上，将角度设为 120° 或 180°（±0.5°），观察均匀度跌破 0.8 的情况',
+      check: (v, r) => v.N >= 100 && (Math.abs(v.angle - 120) <= 0.5 || Math.abs(v.angle - 180) <= 0.5) && r.ev < 0.8 },
+    { t: '条件变化后：也能满足大订单', s: '把装配点数改为最初的 1.5 倍以上，再次找出最小的 n 并使均匀度达到 0.85 以上',
+      check: (v, r, st) => !!st.m1 && v.need >= st.m1.need * 1.5 - 1e-9 && r.ok1 },
+  ],
+};
+
+// ── 장면 ② 배양실 (5·6장) ─────────────────────────────────
+const logi = (t, N0, K, T) => K / (1 + (K / N0 - 1) * Math.exp(-Math.LN2 / T * t));
+const t90 = (N0, K, T) => (T / Math.LN2) * Math.log(9 * (K / N0 - 1));     // N = 0.9K가 되는 시각
+const CULTURE = {
+  id: 'culture', title: '② 培养室', learn: [['../ch05.html', '第5章 翻倍'], ['../ch06.html', '第6章 逻辑斯蒂']],
+  situation: '教学实验室用虚构的复制虫在培养皿中培养，用于课堂演示。培养皿达到 90% 以上时取出，画面效果最好，但如果等太久会浪费上课时间。请设定从达到 90% 起 30 分钟内取出的时刻。',
+  env: [{ k: 'K', label: '培养皿能容纳的最大数量 K', min: 300, max: 3000, step: 50, v: 1000, d: 0 },
+        { k: 'N0', label: '最初放入的数量', min: 1, max: 50, step: 1, v: 5, d: 0 }],
+  dec: [{ k: 'T', label: '复制间隔（分钟）— 通过培养温度调节', min: 10, max: 60, step: 1, v: 30, d: 0 },
+        { k: 'th', label: '取出时刻（分钟）', min: 0, max: 600, step: 5, v: 120, d: 0 }],
+  compute(v) {
+    const N = logi(v.th, v.N0, v.K, v.T), E = v.N0 * Math.pow(2, v.th / v.T), a90 = t90(v.N0, v.K, v.T), wait = v.th - a90;
+    const xs = [], yl = [], ye = []; for (let t = 0; t <= 600; t += 10) { xs.push(t); yl.push(logi(t, v.N0, v.K, v.T)); ye.push(v.N0 * Math.pow(2, t / v.T)); }
+    const Ts = [], A = []; for (let T = 10; T <= 60; T += 2) { Ts.push(T); A.push(t90(v.N0, v.K, T)); }
+    return {
+      res: { N, E, a90, wait, ok: N >= 0.9 * v.K - 1e-6 && wait <= 30 },
+      cards: [
+        { l: '取出时的占满比例 N ÷ K（0.9 以上）', v: (N / v.K).toFixed(3), good: N >= 0.9 * v.K - 1e-6 },
+        { l: '达到 90% 后等待的时间（30 分钟以内）', v: wait < 0 ? '尚未' : wait.toFixed(0) + '分钟', good: wait >= 0 && wait <= 30 },
+        { l: '倍', v: (E / N).toFixed(1) + '翻倍公式的预测 ÷ 实际', good: E / N < 1.5 },
+        { l: '达到90%的时刻', v: a90.toFixed(0) + '分钟', good: a90 <= 600 },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ye }, { c: '#2f7fb8', y: yl }], xmin: 0, xmax: 600, ymin: 0, ymax: v.K * 1.3, vlines: [{ x: Math.min(600, a90), c: '#2e9d6a', t: '90%' }],
+        bands: [[a90, a90 + 30]], marks: [{ x: v.th, y: N, c: '#e2577f', t: '时刻（分钟）' }], xlabel: '取出', ylabel: '机器人数量（蓝色为实际，橙色每次减半）' }),
+      g1c: '结构：培养皿中的虫数。绿色带是适合取出的 30 分钟。',
+      g2: chart({ xs: Ts, series: [{ c: '#2e9d6a', y: A }], xmin: 10, xmax: 60, ymin: 0, ymax: Math.max(...A) * 1.1, marks: [{ x: v.T, y: a90, c: '#e2577f', t: '我的选择' }], xlabel: '复制间隔（分钟）', ylabel: '达到 90% 的时刻（分钟）' }),
+      g2c: `成果：根据复制间隔计算达到 90% 的时刻。公式：(间隔 ÷ ln2) × ln(9 × (K ÷ 初始数 − 1)) = ${a90.toFixed(0)} 分钟。`,
+      talk: [
+        ['doctor', wait < 0 ? `还早 ${(-wait).toFixed(0)} 分钟，目前只占 ${(100 * N / v.K).toFixed(0)}%。` : wait <= 30 ? `时机刚好。在达到 90% 后 ${wait.toFixed(0)} 分钟取出。` : `已经过了达到 90% 后的 ${wait.toFixed(0)} 分钟，培养皿几乎已经停止增长。`],
+        ['haru', `报告：${v.th} 分钟时实际 ${N.toFixed(0)} 只，按翻倍公式为 ${E >= 1e6 ? E.toExponential(1) : E.toFixed(0)} 只。`],
+        ['fly', E / N >= 10 ? '看，翻倍公式预测的虫数是培养皿的十倍！培养皿要爆了！' : '只靠翻倍公式计算时间行吗？推迟取出时刻，比较两个公式看看。'],
+        ['bot', v.T <= 15 ? '复制越快越有利！' : '等得越久越多，所以越安全！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '在取出时校准', s: '占满比例 0.9 以上，且在达到 90% 后 30 分钟以内', check: (v, r, st) => { const ok = r.ok; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '陷阱观察：翻倍公式不知道培养皿的上限', s: '推迟取出时刻，观察翻倍公式的预测变为实际值 10 倍以上的情况', check: (v, r) => r.E / r.N >= 10 },
+    { t: '条件变化后：在大培养皿中也能校准', s: '把培养皿大小 K 改为最初的 1.5 倍以上后重新校准（观察达到 90% 的时刻会推迟多少）',
+      check: (v, r, st) => !!st.m1 && v.K >= st.m1.K * 1.5 - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 번짐 관찰실 (4·7장) ────────────────────────────
+function simRing(R, D, r, dt, tmax = 80) {
+  const S = 2 * R + 9, c = R + 4; let u = new Float64Array(S * S), n = new Float64Array(S * S);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) u[(c + i) * S + c + j] = 1;
+  let t = 0, arrive = null, blow = false; const trace = [];
+  while (t < tmax - 1e-9) {
+    for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) { const k = i * S + j, x = u[k];
+      const lap = (i > 0 ? u[k - S] : x) + (i < S - 1 ? u[k + S] : x) + (j > 0 ? u[k - 1] : x) + (j < S - 1 ? u[k + 1] : x) - 4 * x;
+      n[k] = x + dt * (D * lap + r * x * (1 - x)); }
+    [u, n] = [n, u]; t += dt;
+    if (!isFinite(u[c * S + c]) || Math.abs(u[c * S + c]) > 2 || u[c * S + c] < -0.5) { blow = true; break; }
+    let k = 0; while (k < R && u[c * S + c + k] >= 0.5) k++;
+    if (trace.length === 0 || t - trace[trace.length - 1][0] >= 1) trace.push([t, k]);
+    if (arrive === null && k >= R) { arrive = t; break; }
+  }
+  const row = []; for (let k = 0; k <= R + 3; k++) row.push(u[c * S + c + k]);
+  return { arrive, blow, trace, row, t };
+}
+const SPREAD = {
+  id: 'spread', title: '③ 扩散观察室', learn: [['../ch04.html', '第4章 随机游走'], ['../ch07.html', '第7章 反应-扩散']],
+  situation: '科学馆想用延时视频展示：虫从培养皿中心向外扩散形成圆环的样子。相机只能拍摄第 30 到 40 小时之间，因此圆环必须在此期间到达培养皿边缘。请在不使计算发散的前提下，设定复制速度和计算间隔。',
+  env: [{ k: 'R', label: '培养皿半径（格）', min: 20, max: 60, step: 1, v: 40, d: 0 },
+        { k: 'D', label: '游走强度 D（因虫的种类而异）', min: 0.2, max: 2, step: 0.05, v: 1 }],
+  dec: [{ k: 'r', label: '复制速度 r', min: 0.05, max: 1.5, step: 0.01, v: 1 },
+        { k: 'dt', label: '计算间隔 dt', min: 0.05, max: 0.4, step: 0.01, v: 0.2 }],
+  compute(v) {
+    const s = simRing(v.R, v.D, v.r, v.dt), th = 2 * Math.sqrt(v.r * v.D), lim = 1 / (4 * v.D);
+    const meas = s.arrive ? v.R / s.arrive : null, ok = !s.blow && s.arrive !== null && s.arrive >= 30 && s.arrive <= 40;
+    const rs = [], at = []; for (let k = 0; k <= 8; k++) { const rr = 0.05 + 1.45 * k / 8; rs.push(rr); const q = simRing(v.R, v.D, rr, Math.min(v.dt, lim * 0.9), 80); at.push(q.arrive ?? 80); }
+    const xs = s.row.map((_, k) => k);
+    return {
+      res: { ...s, th, lim, ok },
+      cards: [
+        { l: '到达边缘的时刻（30~40 小时）', v: s.blow ? '发散' : s.arrive ? s.arrive.toFixed(1) + '小时' : '超过 80 小时', good: ok },
+        { l: '理论速度 2√(rD)', v: th.toFixed(2), good: true },
+        { l: '实际速度（半径 ÷ 到达时刻）', v: meas ? meas.toFixed(2) : '—', good: !!meas },
+        { l: `稳定条件 dt ≤ 1 ÷ (4D) = ${lim.toFixed(3)}`, v: v.dt.toFixed(2), good: v.dt <= lim + 1e-9 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2e9d6a', y: s.row.map(x => Math.max(-0.5, Math.min(1.5, x))) }], xmin: 0, xmax: v.R + 3, ymin: -0.5, ymax: 1.5, zero: true, vlines: [{ x: v.R, c: '#e2577f', t: '边缘' }], xlabel: '距中心的距离（格）', ylabel: s.blow ? '占满程度 — 计算发散的瞬间' : '占满程度（结束时）' }),
+      g1c: '结构：从中心到外侧的占满程度。超出 0 到 1 的范围说明计算已经发散。',
+      g2: chart({ xs: rs, series: [{ c: '#2f7fb8', y: at }], xmin: 0.05, xmax: 1.5, ymin: 0, ymax: 80, bands: [], marks: [{ x: v.r, y: s.arrive ?? 80, c: '#e2577f', t: '我的选择' }], vlines: [], xlabel: '复制速度 r', ylabel: '到达时刻（小时，用稳定的 dt 计算）' }),
+      g2c: `成果：复制速度对应的到达时刻（目标为 30~40 小时）。理论上为 半径 ÷ 2√(rD) = ${(v.R / th).toFixed(1)} 小时，但格点计算会比这稍慢一些。`,
+      talk: [
+        ['doctor', s.blow ? `计算发散了。dt ${v.dt.toFixed(2)} 大于 1 ÷ (4D) = ${lim.toFixed(3)}。` : ok ? `${s.arrive.toFixed(1)} 小时到达，在相机时间之内。` : s.arrive && s.arrive < 30 ? `${s.arrive.toFixed(1)} 小时就已经到达了。请放慢复制速度。` : `40 小时内无法到达。速度与 √(r × D) 成正比。`],
+        ['moa', `报告：理论速度 ${th.toFixed(2)}，实际 ${meas ? meas.toFixed(2) : '측정 못 함'}${meas ? ` (이론의 ${(100 * meas / th).toFixed(0)}%)` : ''}。`],
+        ['fly', v.dt > lim ? '看，每个格子的数值超过了 1 又变成了负数。这不是虫，是计算错误！' : '增大 dt 计算不就快了吗？把它推到最大看看怎么样？'],
+        ['bot', v.r >= 1.2 ? '复制越快，视频越精彩！' : '用理论速度算就行！不需要真的跑一遍！'],
+      ],
+    };
+  },
+  missions: [
+    { t: '与相机时间对齐', s: '计算不发散，并且在第 30~40 小时之间到达边缘', check: (v, r, st) => { const ok = r.ok && v.dt <= r.lim + 1e-9; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: '陷阱观察：dt 过大时计算会发散', s: '把 dt 设为大于 1 ÷ (4D)，亲眼看到"发散"', check: (v, r) => r.blow && v.dt > r.lim },
+    { t: '条件变化后：游走更好的虫', s: '把游走强度 D 改为最初校准值的 2 倍以上，并将 dt 也按稳定条件重新校准，使其再次在 30~40 小时之间',
+      check: (v, r, st) => !!st.m1 && v.D >= st.m1.D * 2 - 1e-9 && r.ok && v.dt <= r.lim + 1e-9 },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { shell: SHELL, culture: CULTURE, spread: SPREAD };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || SHELL;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>环境条件（绿）</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>我的决定（蓝）</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">任务</h2><ul class="missions" id="ms"></ul>
+  <p class="back">回看学过的内容：${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>直接移动数值后，判定才会开始。</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'shell'); const S = SCENES[id] || SHELL, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>

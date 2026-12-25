@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch01.html", "en": "ch01.en.html", "zh": "ch01.zh.html", "ja": "ch01.ja.html", "uz": "ch01.uz.html", "ru": "ch01.ru.html", "vi": "ch01.vi.html"}, "cur": "en", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Why is a shell made of 20 triangles? The icosahedron and the golden ratio · Virus Math Lab</title>
+<meta name="author" content="Ahn Sangsun (CEO, M-Robo Inc.)">
+<meta name="description" content="We build the icosahedron, the 20-triangle ball that forms the skeleton of the virus bot's shell, from just three numbers.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Chapter 1 Why does the shell have 20 triangles? — Icosahedron and the golden ratio">
+<meta property="og:description" content="We build the icosahedron, the 20-triangle ball that forms the skeleton of the virus bot's shell, from just three numbers.">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["정이십면체", "황금비", "오일러 공식"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch01.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="Chapter 1: Why is a shell made of 20 triangles? The icosahedron and the golden ratio · Virus Math Lab">
+<meta name="dc.title" content="Chapter 1: Why is a shell made of 20 triangles? The icosahedron and the golden ratio · Virus Math Lab">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Virus Math Lab · creature_math_04_virus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch01.html"><link rel="alternate" hreflang="en" href="ch01.en.html"><link rel="alternate" hreflang="zh-CN" href="ch01.zh.html"><link rel="alternate" hreflang="ja" href="ch01.ja.html"><link rel="alternate" hreflang="uz" href="ch01.uz.html"><link rel="alternate" hreflang="ru" href="ch01.ru.html"><link rel="alternate" hreflang="vi" href="ch01.vi.html"><link rel="alternate" hreflang="x-default" href="ch01.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Chapter list"><a href="index.html">Home</a><a href="ch01.html" class=on>1 Icosahedron</a><a href="ch02.html">2 Geodesic subdivision</a><a href="ch03.html">3 Golden-angle spiral</a><a href="ch04.html">4 Random walk</a><a href="ch05.html">5 Doubling</a><a href="ch06.html">6 Logistic</a><a href="ch07.html">7 Reaction-diffusion</a><a href="practice/">Final chapter practice room</a><a href="playground.html">Playground</a></nav>
+<div class="kicker">Virus Math Lab · Chapter 1</div>
+<h1>Why is a shell made of 20 triangles? The icosahedron and the golden ratio</h1>
+<figure class="hero"><img src="img/scene_01_sia_icosa.webp" alt="Sia holds a paper model folded from 20 equilateral triangles and compares it with the shell of the virus bot floating in front of her." width="1200" height="675"><figcaption>Sia holds a paper model folded from 20 equilateral triangles and compares it with the shell of the virus bot floating in front of her.</figcaption></figure>
+
+<div class="three">
+  <h3>New here? This chapter in three lines</h3>
+  <ol><li><b>What:</b> We build the icosahedron, the 20-triangle ball that forms the skeleton of the virus bot's shell, from just three numbers.</li><li><b>Why it matters:</b> Repeating the same piece to make a round shell keeps the blueprint short. Fix just 12 corners and the rest follows automatically.</li><li><b>On the shop floor:</b> Soccer balls, geodesic dome roofs, and 3D globe meshes all start from this same frame. Many real virus shells also share this symmetry.</li></ol>
+  <p class="note">You don't need to know code or formulas. The Python code is in the collapsible box at the bottom.</p>
+  <div class="map" aria-label="Full map"><span class="on">1 Icosahedron</span><i>→</i><span class="">2 Geodesic subdivision</span><i>→</i><span class="">3 Golden-angle spiral</span><i>→</i><span class="">4 Random walk</span><i>→</i><span class="">5 Doubling</span><i>→</i><span class="">6 Logistic</span><i>→</i><span class="">7 Reaction-diffusion</span></div>
+</div>
+<nav class="jump" aria-label="Jump links in this chapter"><a href="#situation">① Situation</a><a href="#why">② Why</a><a href="#diagram">③ Diagram</a><a href="#experiment">④ Experiment</a><a href="#meaning">⑤ Meaning</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ Prompt</a><a href="#quiz">⑧ Quiz</a></nav>
+
+<section class="step" id="situation">
+  <h2>① Situation — today's question</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Sia, how many identical equilateral triangles do you think it takes to build a ball?</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>The more the rounder, right? Maybe 100?</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>If you use only identical equilateral triangles and make every corner meet the same way, the most you can use is 20. Today we pin down the corners of that 20-piece ball with three numbers.</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② Why this method</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>Why this method</h3>
+      <p><b>The problem</b> — If you position every corner of the bot's shell one by one, the blueprint becomes endlessly long. You want to repeat the same piece, but it is hard to cover a round ball with flat pieces.</p>
+      <p><b>Limits of the earlier approach</b> — Six squares (a cube) or eight equilateral triangles (an octahedron) also close into a ball, but they are too angular and differ a lot from a sphere.</p>
+      <p><b>The solution</b> — If five equilateral triangles meet at every corner, 20 pieces close into a ball. The 12 corners are just (0, ±1, ±φ) with the three positions rotated.</p>
+      <div class="easy"><b>Put simply</b> — With 20 identical pieces and a single rule for how pieces join, the ball assembles itself.</div>
+    </div>
+    <div class="box math">
+      <h3>A helper who struggles with math formulas asks for you</h3>
+      <div class="qa"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> I've never seen φ before. Why does a messy number like 1.618 show up?</div></div>
+      <p class="school">In school math: the root formula (the positive solution of φ² = φ + 1), finding distances with the Pythagorean theorem</p>
+      <div class="formula">φ = (1 + √5) ÷ 2 = 1.618<br>Corners: (0, ±1, ±φ), (±1, ±φ, 0), (±φ, 0, ±1) → 12 corners<br>Corners − edges + faces = 2</div>
+      <table class="parts"><tr><th>Piece</th><th>How to read it</th></tr><tr><td><b>φ (phi)</b></td><td>Golden ratio. A rectangle whose long side ÷ short side is φ leaves the same shape when you cut off a square.</td></tr><tr><td><b>(0, ±1, ±φ)</b></td><td>Swap two signs for 4 points, rotate the three positions for 12 points</td></tr><tr><td><b>Edge length 2</b></td><td>Distance between the closest corners. Example: (0, 1, φ) and (0, −1, φ)</td></tr><tr><td><b>Euler's formula</b></td><td>For a polyhedron with no holes, corners − edges + faces is always 2</td></tr></table>
+      <h3 style="margin-top:12px">Try it with numbers</h3>
+      <ul class="calc"><li>φ = (1 + 2.236) ÷ 2 = <b>1.618</b></li><li>20 faces × 3 edges = 60; each edge is shared by two faces, so 60 ÷ 2 = <b>30</b></li><li>20 faces × 3 corners = 60; five faces meet at each corner, so 60 ÷ 5 = <b>12</b></li><li>12 − 30 + 20 = <b>2</b></li><li>Distance to (0, 1, φ) = √(1 + 2.618) = <b>1.902</b> → shrink to radius 1 gives (0, 0.526, <b>0.851</b>)</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/sia.webp" alt="Sia"><div><b>Sia</b> So φ was the number that creates the spot where five equilateral triangles meet exactly at one corner. It's not messy at all; it's exactly what's needed.</div></div>
+    </div>
+  </div>
+  <p class="relax">It's fine to pause here. The calculations above come out again with the same values in the experiment panel below and in the Python code.</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ See it in a diagram</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="Left: five equilateral triangles meeting at one corner. Right: three golden rectangles whose long side is 1.618 times the short side.">
+<rect width="860" height="300" fill="#fff"/>
+<g transform="translate(200 150)">
+<polygon points="0,-110 104.6,-34 64.7,89 -64.7,89 -104.6,-34" fill="#eaf7f0" stroke="#2e9d6a" stroke-width="2"/>
+<g stroke="#2e9d6a" stroke-width="1.5"><line x1="0" y1="0" x2="0" y2="-110"/><line x1="0" y1="0" x2="104.6" y2="-34"/><line x1="0" y1="0" x2="64.7" y2="89"/><line x1="0" y1="0" x2="-64.7" y2="89"/><line x1="0" y1="0" x2="-104.6" y2="-34"/></g>
+<circle r="9" fill="#e0952f"/>
+<text x="0" y="132" text-anchor="middle" font-size="14" fill="#5b6878">5 equilateral triangles per corner → 12 corners × 5 ÷ 3 = 20 triangles</text>
+</g>
+<g transform="translate(620 150)">
+<rect x="-40" y="-65" width="80" height="129" fill="none" stroke="#2f7fb8" stroke-width="3"/>
+<rect x="-65" y="-40" width="129" height="80" fill="none" stroke="#e2577f" stroke-width="3"/>
+<circle cx="-40" cy="-65" r="6" fill="#e0952f"/><circle cx="40" cy="-65" r="6" fill="#e0952f"/><circle cx="-40" cy="64" r="6" fill="#e0952f"/><circle cx="40" cy="64" r="6" fill="#e0952f"/>
+<text x="0" y="-80" text-anchor="middle" font-size="15" fill="#1b2430">Short side 2</text>
+<text x="56" y="4" font-size="15" fill="#1b2430">Long side 2φ = 3.236</text>
+<text x="0" y="110" text-anchor="middle" font-size="14" fill="#5b6878">Four corners from each of three rectangles = 12 corners of the icosahedron</text>
+</g>
+</svg><figcaption>Left: five equilateral triangles meet at one corner. Right: gather the corners of three mutually perpendicular golden rectangles and you get the 12 corners of the icosahedron.</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ Try it yourself</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Turn on 'show three golden rectangles' in the experiment screen. Where are the 12 orange dots?</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="AbaBot" width="52" height="52"><div class="b"><span class="who">AbaBot</span>One rectangle has 4 corners, three of them: 4 × 3 = 12! Exactly right!</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="Fruit Fly" width="52" height="52"><div class="b"><span class="who">Fruit Fly Researcher</span>Then can't I count the rectangle sides for the edges too? 4 × 3 = 12!</div></div><div class="say "><img src="img/cast/sia.webp" alt="Sia" width="52" height="52"><div class="b"><span class="who">Sia</span>No. The rectangle sides are not the edges of the shell. Counting the lines that meet at a pink corner gives 5 each, so 12 × 5 ÷ 2 = 30.</div></div></div>
+  <div id="anim" data-hint="꼭짓점을 하나씩 짚으며 좌표에 0, 1, φ가 어떻게 섞여 있는지 보세요." data-alt="껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?freq=1&spikes=0">Change these values in the 3D playground →</a>
+  <details class="fold"><summary>Watch it again as a 15-second short <span class="sub">video/shorts/short_ch1.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch1.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="Chapter 1 15-second short: a question, the experiment screen, three numbered captions"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ What these numbers mean</h2>
+  <div class="cols"><div><h3>In everyday terms</h3><p>A soccer ball is the icosahedron with its 12 corners cut off. The 12 black pentagons are exactly those corner spots.</p></div><div><h3>On the shop floor</h3><p>The geodesic domes in architecture, sphere meshes in 3D games, and grids in climate models all start from the icosahedron. In structural biology, it has been well known since the 1962 work of Caspar and Klug that many virus shells have icosahedral symmetry.</p></div></div>
+  <div class="limit"><h3>Limits of this method — we kept it simple here</h3><p>Here we only looked at the number and positions of corners and faces. Real virus shells are built from protein subunits, and many are not icosahedral (rod-shaped, irregular). This bot is a made-up model to show the math.</p><p class="kicker" style="margin:6px 0 0">Reference: Caspar, D. L. D. & Klug, A. (1962) Physical principles in the construction of regular viruses, Cold Spring Harbor Symposia on Quantitative Biology 27, 1–24</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Check the same values in Python</h2>
+  <p>The code below copies this chapter's calculations as they are. The output and picture below were actually run.</p>
+  <details class="fold"><summary>Looking at the Python code from the textbook (you don't need to know it) <span class="sub">python/ch01_icosahedron.py</span></summary><div class="in">
+    <table class="parts"><tr><th>Line of code</th><th>Meaning</th></tr><tr><td><code>PHI = (1 + 5 ** 0.5) / 2</code></td><td>Golden ratio 1.618</td></tr><tr><td><code>V += [(0, a, b), (a, b, 0), (b, 0, a)]</code></td><td>Place three points each by rotating the same three numbers</td></tr><tr><td><code>abs(d(i, j) - 2) &lt; 1e-9</code></td><td>Pick only pairs at distance 2 as edges</td></tr><tr><td><code>itertools.combinations(range(12), 3)</code></td><td>If three corners are all connected to each other, they form a face</td></tr></table>
+    <pre class="code"><code># Chapter 1 icosahedron — builds the shell from the 12 corners (0, ±1, ±φ) and their permutations
+# Run: python ch01_icosahedron.py  →  ch01_icosahedron.png
+import itertools
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False      # Plot text in English (so it shows even without a Korean font)
+
+PHI = (1 + 5 ** 0.5) / 2                         # golden ratio 1.618…
+
+V = []
+for a in (-1, 1):
+    for b in (-PHI, PHI):
+        V += [(0, a, b), (a, b, 0), (b, 0, a)]   # place by rotating the three positions
+V = np.array(V)
+
+def d(i, j):
+    return np.linalg.norm(V[i] - V[j])
+
+E = [(i, j) for i, j in itertools.combinations(range(12), 2) if abs(d(i, j) - 2) &lt; 1e-9]       # pairs of length 2 = edges
+F = [t for t in itertools.combinations(range(12), 3) if all(abs(d(a, b) - 2) &lt; 1e-9 for a, b in itertools.combinations(t, 2))]
+
+print(&quot;golden ratio φ =&quot;, round(PHI, 3))
+print(&quot;corners V =&quot;, len(V), &quot; edges E =&quot;, len(E), &quot; faces F =&quot;, len(F))
+print(&quot;Euler: V − E + F =&quot;, len(V) - len(E) + len(F))
+print(&quot;edges meeting at one corner:&quot;, sum(1 for e in E if 0 in e))
+print(&quot;distance to corner (0, 1, φ) =&quot;, round(float(np.linalg.norm([0, 1, PHI])), 3))
+top = np.array([0, 1, PHI]); u = top / np.linalg.norm(top)
+print(&quot;corner (0, 1, φ) shrunk to radius 1 →&quot;, tuple(round(float(x), 3) for x in u))
+
+fig = plt.figure(figsize=(9, 4.2), dpi=110)
+ax = fig.add_subplot(1, 2, 1, projection=&quot;3d&quot;)
+for i, j in E:
+    ax.plot(*zip(V[i], V[j]), color=&quot;#2f7fb8&quot;, lw=1.2)
+ax.scatter(*V.T, color=&quot;#e0952f&quot;, s=40)
+ax.set_title(&quot;Icosahedron: 12 vertices, 30 edges, 20 faces&quot;); ax.set_box_aspect((1, 1, 1)); ax.axis(&quot;off&quot;)
+ax = fig.add_subplot(1, 2, 2)
+cols = [&quot;#2f7fb8&quot;, &quot;#e2577f&quot;]
+ax.add_patch(plt.Rectangle((-1, -PHI), 2, 2 * PHI, fill=False, ec=cols[0], lw=2))
+ax.add_patch(plt.Rectangle((-PHI, -1), 2 * PHI, 2, fill=False, ec=cols[1], lw=2))
+ax.text(0, 0, &quot;long : short\n= 1.618 : 1&quot;, ha=&quot;center&quot;, va=&quot;center&quot;)
+ax.set_xlim(-2.2, 2.2); ax.set_ylim(-2.2, 2.2); ax.set_aspect(&quot;equal&quot;)
+ax.set_title(&quot;Each vertex is a corner of a golden rectangle&quot;); ax.grid(alpha=.3)
+plt.tight_layout(); plt.savefig(&quot;ch01_icosahedron.png&quot;)
+</code></pre>
+    <h3>Output when you run it</h3>
+    <div class="out">golden ratio φ = 1.618
+corners V = 12  edges E = 30  faces F = 20
+Euler: V − E + F = 2
+edges meeting at one corner: 5
+distance to corner (0, 1, φ) = 1.902
+corner (0, 1, φ) shrunk to radius 1 → (0.0, 0.526, 0.851)</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch01_icosahedron.ipynb">Run it right away in Colab (no install needed) →</a></p>
+  <figure class="result"><img src="img/py/ch01_icosahedron.webp" alt="Chapter 1: Why is a shell made of 20 triangles? The icosahedron and the golden ratio — graph from the Python run" loading="lazy"><figcaption class="kicker">Result of python/ch01_icosahedron.py</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ If you want AI to write this code</h2>
+  <div class="prompt"><h3>Prompt for generating the code</h3><button class="btn copy">Copy prompt</button><pre>Write code in Python (numpy, matplotlib) that builds an icosahedron.
+- Golden ratio φ = (1 + √5) / 2.
+- The 12 corners are (0, ±1, ±φ), (±1, ±φ, 0), (±φ, 0, ±1).
+- Count two corners as an edge if their distance is 2, and three corners that are all connected to each other by edges as a face.
+- Print the number of corners, edges, and faces, and the value of V − E + F.
+- Print the number of edges meeting at one corner, the distance to corner (0, 1, φ), and the coordinates shrunk to radius 1, to three decimal places.
+- On the left, draw a 3D wireframe model; on the right, draw two golden rectangles. Write the graph text in English.</pre></div>
+  <div class="aicheck"><h3>AI check corner — check these first in AI-written code</h3><ol><li>Whether it mistakenly writes the corners as cube coordinates like (±1, ±1, ±1) — if there are 8 corners or the edge count isn't 30, be suspicious.</li><li>Whether it picks edges loosely like 'the 5 nearest' and double-counts them — if the output is 60, it counted each twice.</li><li>Whether it says to shrink to radius 1 but divides by φ — you get (0, 0.526, 0.851) only when dividing by the length 1.902.</li></ol>
+  <p class="kicker" style="margin:8px 0 0">The list above shows the kinds of mistakes that often happen when writing this code. To actually check, save the AI's code as <code>ai.py</code> and compare it with the reference values using <a href="python/check_ai.py">check_ai.py</a>: <code>python check_ai.py ch01 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ Check questions</h2>
+  <div class="quiz" data-right="맞아요. 20 × 3 = 60인데, 모서리 하나를 두 면이 나눠 쓰니 60 ÷ 2 = 30개입니다." data-wrong="면마다 변이 3개이지만, 한 모서리는 두 면이 함께 씁니다. 20 × 3을 2로 나눠 보세요."><b>Question 1. How many edges does the icosahedron have? (20 faces, 3 edges each)</b><div class="opts"><button class="opt" data-ok="0">60</button><button class="opt" data-ok="1">30</button><button class="opt" data-ok="0">20</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 다섯 장이 모입니다. 여섯 장이면 각이 360°가 되어 평평해집니다(60° × 6)." data-wrong="정삼각형 한 각은 60°입니다. 6장이 모이면 360°로 평평해져요."><b>Question 2. How many equilateral triangles meet at one corner of the icosahedron?</b><div class="opts"><button class="opt" data-ok="0">3</button><button class="opt" data-ok="1">5</button><button class="opt" data-ok="0">6</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 1.618 ÷ 1.902 = 0.851입니다." data-wrong="φ를 거리 1.902로 나눠 보세요."><b>Question 3. Shrink the corner (0, 1, φ) to radius 1 — what is its z coordinate? (distance 1.902)</b><div class="opts"><button class="opt" data-ok="0">1.618</button><button class="opt" data-ok="1">0.851</button><button class="opt" data-ok="0">0.526</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch01.html">Printable worksheet (3 questions · experiment log · AI result check · teacher answers) →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="Doctor" width="52" height="52"><div class="b"><span class="who">Doctor</span>Twenty identical pieces and one joining rule make a ball. But 20 pieces still look rather angular. In the next chapter, we'll slice these faces finer to make it round.</div></div></div>
+</section>
+
+<div class="pager"><a href="index.html"><small>← Home</small>Virus Math Lab</a><a class="next" href="ch02.html"><small>Next chapter →</small>Chapter 2: Geodesic subdivision</a></div>
+
+<section id="kg" aria-label="Knowledge index">
+  <h3>Knowledge index</h3>
+  <dl><dt>Icosahedron</dt><dd>A closed polyhedron of 20 equilateral triangles, 12 corners, and 30 edges</dd><dt>Golden ratio</dt><dd>φ = (1 + √5) ÷ 2 ≈ 1.618. The number built into the icosahedron's corner coordinates</dd><dt>Euler's formula</dt><dd>For a polyhedron with no holes, corners − edges + faces = 2</dd></dl>
+  <p class="kicker">The concepts and relations for all chapters can be downloaded from the <a href="index.html#export">bundle on the home page</a>.</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch01", "nodes": [{"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["biz", "math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "‖w‖ = √(w₁² + w₂²)"}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch01", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/segmentation", "type": "Concept", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch01", "anchor": "#quiz", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:theory/euler-formula", "type": "Theory", "label": {"ko": "오일러 공식", "en": "Euler's formula"}, "page": "ch01", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다."}}, {"id": "lab:concept/attitude", "type": "Concept", "label": {"ko": "자세", "en": "Attitude (orientation)"}, "page": "ch01", "anchor": "#situation", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 어느 쪽을 보고 얼마나 기울었는지."}}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/segmentation", "type": "Topic", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch01", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/knowledge-graph", "type": "Topic", "label": {"ko": "지식 그래프", "en": "Knowledge graphs"}, "page": "ch01", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "ch01", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#why", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/segmentation", "p": "lab:broader", "o": "lab:topic/segmentation", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:theory/euler-formula", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/attitude", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#situation", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"바이러스 수학 연구실 · creature_math_04_virus","schema:about":[{"@id":"lab:concept/token"},{"@id":"lab:concept/prompt"},{"@id":"lab:concept/norm"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/segmentation"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"‖w‖ = √(w₁² + w₂²)","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/segmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/segmentation"}],"skos:broader":[{"@id":"lab:topic/segmentation"}]},{"@id":"lab:theory/euler-formula","@type":["lab:Theory","skos:Concept"],"skos:prefLabel":[{"@value":"오일러 공식","@language":"ko"},{"@value":"Euler's formula","@language":"en"}],"skos:definition":[{"@value":"연결된 평면 그래프에서 점 − 선 + 면(바깥 포함) = 2가 성립한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch01","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}]},{"@id":"lab:concept/attitude","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자세","@language":"ko"},{"@value":"Attitude (orientation)","@language":"en"}],"skos:definition":[{"@value":"물체가 어느 쪽을 보고 얼마나 기울었는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#situation","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/segmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/knowledge-graph","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지식 그래프","@language":"ko"},{"@value":"Knowledge graphs","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch01","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Chapter 1: Why is a shell made of 20 triangles? The icosahedron and the golden ratio · Virus Math Lab", "number": "01", "series": "Virus Math Lab · creature_math_04_virus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/token", "lab:concept/prompt", "lab:concept/norm", "lab:term/judgment", "lab:concept/segmentation"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_04_virus/ch01.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "title_ko": "1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실", "series_ko": "바이러스 수학 연구실 · creature_math_04_virus", "suggestedCitation_ko": "안상선 (2026). 1장 껍질은 왜 삼각형 20개일까 — 정이십면체와 황금비 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "language": ["en"], "translationOf": "ch01.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">Text · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">about</a>) · CEO, M-Robo Inc. · Illustration: GPT image · Engine <a href="js/virus-core.js">virus-core.js</a> · A fictional bot, not a real pathogen</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch01.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

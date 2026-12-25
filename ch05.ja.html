@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "ch05.html", "en": "ch05.en.html", "zh": "ch05.zh.html", "ja": "ch05.ja.html", "uz": "ch05.uz.html", "ru": "ch05.ru.html", "vi": "ch05.vi.html"}, "cur": "ja", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5章 二倍、二倍、また二倍 — 指数増加 · ウイルス数学研究室</title>
+<meta name="author" content="アン・サンソン（(株)M-Robo 代表）">
+<meta name="description" content="ボット一匹が20分ごとに自分を一つ複製すると、時間がたつにつれて数がどう増えるかを計算します。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="5章 倍、倍、また倍 — 指数関数的な増加">
+<meta property="og:description" content="ボット一匹が20分ごとに自分を一つ複製すると、時間がたつにつれて数がどう増えるかを計算します。">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="img/favicon.svg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="css/lab.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "두 배, 두 배, 또 두 배 — 지수 증가", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "바이러스 수학 연구실"}, "teaches": ["지수 증가", "배가 시간", "로그"], "url": "https://adminmrobo.github.io/creature_math_04_virus/ch05.html"}</script>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="5章 二倍、二倍、また二倍 — 指数増加 · ウイルス数学研究室">
+<meta name="dc.title" content="5章 二倍、二倍、また二倍 — 指数増加 · ウイルス数学研究室">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ウイルス数学研究室 · creature_math_04_virus">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="ch05.html"><link rel="alternate" hreflang="en" href="ch05.en.html"><link rel="alternate" hreflang="zh-CN" href="ch05.zh.html"><link rel="alternate" hreflang="ja" href="ch05.ja.html"><link rel="alternate" hreflang="uz" href="ch05.uz.html"><link rel="alternate" hreflang="ru" href="ch05.ru.html"><link rel="alternate" hreflang="vi" href="ch05.vi.html"><link rel="alternate" hreflang="x-default" href="ch05.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="章の目次"><a href="index.html">トップ</a><a href="ch01.html">1 正二十面体</a><a href="ch02.html">2 測地線分割</a><a href="ch03.html">3 黄金角の螺旋</a><a href="ch04.html">4 ランダムウォーク</a><a href="ch05.html" class=on>5 二倍ずつ</a><a href="ch06.html">6 ロジスティック</a><a href="ch07.html">7 反応-拡散</a><a href="practice/">最終章の練習場</a><a href="playground.html">プレイグラウンド</a></nav>
+<div class="kicker">ウイルス数学研究室 · 5章</div>
+<h1>二倍、二倍、また二倍 — 指数増加</h1>
+<figure class="hero"><img src="img/scene_03_haru_doubling.webp" alt="実験台の上の皿5枚に、ウイルスボットが1、2、4、8匹、そして満杯。ハルは最後の皿を見て驚く。" width="1200" height="675"><figcaption>実験台の上の皿5枚に、ウイルスボットが1、2、4、8匹、そして満杯。ハルは最後の皿を見て驚く。</figcaption></figure>
+
+<div class="three">
+  <h3>初めての方へ — この章を3行で</h3>
+  <ol><li><b>何を:</b> ボット一匹が20分ごとに自分を一つ複製すると、時間がたつにつれて数がどう増えるかを計算します。</li><li><b>なぜ大事か:</b> 最初の1時間は8匹しかいないので大したことがないように見えますが、3時間で512匹になります。人の感覚はこうした増え方を大きく見誤ります。</li><li><b>現場では:</b> 複利の利息、細胞培養、口コミ、コンピュータ内のファイル複製など、「今ある量に比例して増える」すべてに使われます。</li></ol>
+  <p class="note">コードや数式を知らなくても大丈夫です。Pythonコードは一番下の折りたたみにあります。</p>
+  <div class="map" aria-label="全体マップ"><span class="">1 正二十面体</span><i>→</i><span class="">2 測地線分割</span><i>→</i><span class="">3 黄金角の螺旋</span><i>→</i><span class="">4 ランダムウォーク</span><i>→</i><span class="on">5 二倍ずつ</span><i>→</i><span class="">6 ロジスティック</span><i>→</i><span class="">7 反応-拡散</span></div>
+</div>
+<nav class="jump" aria-label="この章の中のリンク"><a href="#situation">① 状況</a><a href="#why">② なぜ</a><a href="#diagram">③ 図</a><a href="#experiment">④ 実験</a><a href="#meaning">⑤ 意味</a><a href="#python">⑥ Python</a><a href="#prompt">⑦ プロンプト</a><a href="#quiz">⑧ 問題</a></nav>
+
+<section class="step" id="situation">
+  <h2>① 状況 — 今日の問い</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>ハルさん、ボット一匹が20分ごとに二倍になると、3時間後には何匹になるでしょうか？</div></div><div class="say "><img src="img/cast/haru.webp" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>3時間は180分…20分に1匹ずつ増えるなら10匹くらいでしょうか？</div></div><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>「1匹ずつ足す」ではなく「二倍ずつ掛ける」なんです。答えは512匹です。今日はその違いを見ます。</div></div></div>
+</section>
+
+<section class="step" id="why">
+  <h2>② なぜこの方法を使うのか</h2>
+  <div class="pair">
+    <div class="box why">
+      <h3>なぜこの方法を使うのか</h3>
+      <p><b>問題の状況</b> — ボットは一匹が二匹に、二匹が四匹に増えていきます。何分後に何匹になるかが分からないと、皿の大きさを決められません。</p>
+      <p><b>前の方法の限界</b> — 「20分ごとに何匹ずつ足す」という足し算は、最初の数回は合っても、すぐに大きくずれます。増える数そのものがどんどん大きくなるからです。</p>
+      <p><b>解決策</b> — 複製の間隔ごとに数に2を掛けます。t分後の数 = 最初の数 × 2^(t ÷ 複製間隔)。二倍の回数を逆に求めるときはlog₂を使います。</p>
+      <div class="easy"><b>簡単に言うと</b> 紙を半分に折るたびに厚さが二倍になるのと同じです。十回折ると1,024枚重なります。</div>
+    </div>
+    <div class="box math">
+      <h3>数学の式が苦手な助手が代わりに質問します</h3>
+      <div class="qa"><img src="img/cast/haru.webp" alt="ハル"><div><b>ハル</b> 2^(t ÷ 20)で指数に分数が入ると、どう計算するんですか？ それにlogはなぜ出てくるんですか？</div></div>
+      <p class="school">学校の数学で見ると：指数法則、対数（指数を逆に求める）、自然定数e</p>
+      <div class="formula">N(t) = N₀ × 2^(t ÷ T)<br>二倍の回数 = log₂(目標 ÷ N₀)<br>同じ式: N(t) = N₀ × e^(r·t),  r = ln 2 ÷ T</div>
+      <table class="parts"><tr><th>パーツ</th><th>読み方と意味</th></tr><tr><td><b>N₀</b></td><td>最初の数（ここでは1匹）</td></tr><tr><td><b>T</b></td><td>複製間隔 = 二倍になる時間（20分）</td></tr><tr><td><b>t ÷ T</b></td><td>その間に二倍になった回数</td></tr><tr><td><b>log₂</b></td><td>2を何回掛ければその数になるか</td></tr><tr><td><b>r = ln 2 ÷ T</b></td><td>1分ごとに増える割合（成長率）。エンジンの Colony.rate</td></tr></table>
+      <h3 style="margin-top:12px">数字で一度やってみる</h3>
+      <ul class="calc"><li>60分後：60 ÷ 20 = 3回 → 2³ = <b>8</b>匹</li><li>180分後：180 ÷ 20 = 9回 → 2⁹ = <b>512</b>匹</li><li>200分後：10回 → 2¹⁰ = <b>1,024</b>匹</li><li>100万匹まで：log₂(1,000,000) = 19.93回 × 20分 = <b>399分</b>（約6.6時間）</li><li>r = 0.693 ÷ 20 = <b>0.0347</b>/分、e^(0.0347 × 180) = 512 — 同じ答え</li></ul>
+      <div class="qa" style="margin-top:12px"><img src="img/cast/haru.webp" alt="ハル"><div><b>ハル</b> 3時間で512匹なのに、6.6時間で100万匹…。時間は二倍強なのに数は2,000倍になりますね。</div></div>
+    </div>
+  </div>
+  <p class="relax">ここで一度止まっても大丈夫です。上の計算は、下の実験パネルとPythonコードでも同じ値として再び出てきます。</p>
+</section>
+
+<section class="step" id="diagram">
+  <h2>③ 図で見る</h2>
+  <figure class="diagram"><svg viewBox="0 0 860 300" role="img" aria-label="20分ごとに二倍になる棒 1, 2, 4, 8, 16, 32">
+<rect width="860" height="300" fill="#fff"/>
+<line x1="60" y1="250" x2="820" y2="250" stroke="#c9d3dd"/>
+<g fill="#2e9d6a">
+<rect x="90" y="244" width="70" height="6"/><rect x="210" y="238" width="70" height="12"/><rect x="330" y="226" width="70" height="24"/>
+<rect x="450" y="202" width="70" height="48"/><rect x="570" y="154" width="70" height="96"/><rect x="690" y="58" width="70" height="192"/>
+</g>
+<g text-anchor="middle" font-size="15" fill="#1b2430">
+<text x="125" y="234">1</text><text x="245" y="228">2</text><text x="365" y="216">4</text><text x="485" y="192">8</text><text x="605" y="144">16</text><text x="725" y="48">32</text>
+</g>
+<g text-anchor="middle" font-size="14" fill="#5b6878">
+<text x="125" y="272">0分</text><text x="245" y="272">20分</text><text x="365" y="272">40分</text><text x="485" y="272">60分</text><text x="605" y="272">80分</text><text x="725" y="272">100分</text>
+</g>
+<text x="90" y="40" font-size="15" fill="#1b2430">× 2、× 2、× 2 … 増える量そのものが毎回二倍</text>
+</svg><figcaption>20分ごとに二倍。最初の60分で増えたのは7匹だけですが、80分から100分のあいだだけで16匹増えます。</figcaption></figure>
+</section>
+
+<section class="step" id="experiment">
+  <h2>④ 自分で動かしてみる</h2>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>複製間隔を20分にして、180分で何匹になっているか読み取ってください。そのあと「対数目盛り」をオンにしてみてください。</div></div><div class="say bot"><img src="img/cast/jupanbot.webp" alt="アバボット" width="52" height="52"><div class="b"><span class="who">アバボット</span>グラフがずっと底にへばりついているから、あまり増えていないということです！心配いりません！</div></div><div class="say fly"><img src="img/cast/fruitfly.webp" alt="ショウジョウバエ" width="52" height="52"><div class="b"><span class="who">ショウジョウバエ</span>底にへばりついていたのに、急に壁みたいに伸びたよ？ 対数目盛りにすると、最初から最後まで真っすぐな直線だね。</div></div><div class="say "><img src="img/cast/haru.webp" alt="ハル" width="52" height="52"><div class="b"><span class="who">ハル</span>対数目盛りでは同じ時間ごとに同じ幅だけ上がっていきます。二倍が着実に起き続けていたんですね。</div></div></div>
+  <div id="anim" data-hint="복제 간격을 10분으로 반만 줄여 보세요. 180분 뒤 수가 2배가 아니라 512배가 됩니다." data-alt="두 배, 두 배, 또 두 배 — 지수 증가 실험 애니메이션"></div>
+  <a class="playlink" href="playground.html?td=1&logistic=0">3Dプレイグラウンドでこの値を変えてみる →</a>
+  <details class="fold"><summary>15秒ショートで見直す <span class="sub">video/shorts/short_ch5.mp4</span></summary><div class="in">
+    <video src="video/shorts/short_ch5.mp4" controls playsinline preload="none" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--line)" aria-label="5章 15秒ショート：質問、実験画面、数字の字幕の3つ"></video>
+  </div></details>
+</section>
+
+<section class="step" id="meaning">
+  <h2>⑤ この数字が意味すること</h2>
+  <div class="cols"><div><h3>日常でいえば</h3><p>元金100万円を年7%で回すと、約10年ごとに二倍になります（72 ÷ 7 ≈ 10、「72の法則」）。最初の10年で100万円増えますが、30年目の10年間では400万円増えます。</p></div><div><h3>現場では</h3><p>細胞培養室では、細胞が二倍になる時間を測って、いつ培養皿を分けるかを決めます。データセンターでは、保存容量が何か月ごとに二倍になるかで、機材を買う時期を計画します。</p></div></div>
+  <div class="limit"><h3>この方法の限界 — ここでは単純化して見ました</h3><p>ここでは、すべてのボットが同じ間隔で休まず複製すると考えました。エンジン内のボットは確率で複製するので、実際の数は式より少しずつ上下します。そして何より、皿は無限に大きくはありません。その限界は次の章で扱います。</p></div>
+</section>
+
+<section class="step" id="python">
+  <h2>⑥ Pythonで同じ値を確かめる</h2>
+  <p>下のコードは、この章の計算をそのまま写したものです。実際に実行した出力と図も一緒に載せています。</p>
+  <details class="fold"><summary>教材のPythonコードで見ると（分からなくても大丈夫です） <span class="sub">python/ch05_doubling.py</span></summary><div class="in">
+    <table class="parts"><tr><th>コードの1行</th><th>意味</th></tr><tr><td><code>N0 * 2 ** (t / TD)</code></td><td>最初の数 × 2^(二倍の回数)</td></tr><tr><td><code>math.log2(1_000_000)</code></td><td>2を何回掛ければ100万になるか</td></tr><tr><td><code>math.log(2) / TD</code></td><td>成長率 r = ln 2 ÷ 複製間隔</td></tr></table>
+    <pre class="code"><code># 5章 二倍ずつ — 20分ごとに二倍になるボット数 N(t) = N0 × 2^(t / 20)
+# 実行: python ch05_doubling.py  →  ch05_doubling.png
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+N0, TD = 1, 20                                     # 最初1匹、複製間隔20分
+
+def N(t):
+    return N0 * 2 ** (t / TD)
+
+for t in (20, 60, 180, 200):
+    print(f&quot;{t}分後: 2^({t}/20) = {N(t):,.0f}匹&quot;)
+need = math.log2(1_000_000)
+print(&quot;100万匹までの二倍回数 log2(1,000,000) =&quot;, round(need, 2), &quot;→&quot;, round(need * TD), &quot;分 =&quot;, round(need * TD / 60, 1), &quot;時間&quot;)
+r = math.log(2) / TD
+print(&quot;成長率 r = ln2 ÷ 20 =&quot;, round(r, 4), &quot;/分  →  e^(r × 180) =&quot;, round(math.exp(r * 180)))
+
+t = np.linspace(0, 200, 400)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.8), dpi=110)
+a1.plot(t, N(t), color=&quot;#2f7fb8&quot;); a1.set_title(&quot;Ordinary scale: flat, then explodes&quot;); a1.set_xlabel(&quot;Minutes&quot;); a1.grid(alpha=.3)
+a2.semilogy(t, N(t), color=&quot;#e2577f&quot;); a2.set_title(&quot;Log scale: a straight line&quot;); a2.set_xlabel(&quot;Minutes&quot;); a2.grid(alpha=.3, which=&quot;both&quot;)
+plt.tight_layout(); plt.savefig(&quot;ch05_doubling.png&quot;)
+</code></pre>
+    <h3>実行すると出る出力</h3>
+    <div class="out">20分後: 2^(20/20) = 2匹
+60分後: 2^(60/20) = 8匹
+180分後: 2^(180/20) = 512匹
+200分後: 2^(200/20) = 1,024匹
+100万匹までの二倍回数 log2(1,000,000) = 19.93 → 399 分 = 6.6 時間
+成長率 r = ln2 ÷ 20 = 0.0347 /分  →  e^(r × 180) = 512</div>
+  </div></details>
+  <p><a class="playlink" href="https://colab.research.google.com/github/adminmrobo/creature_math_04_virus/blob/main/python/notebooks/ch05_doubling.ipynb">Colabですぐ実行する（インストール不要） →</a></p>
+  <figure class="result"><img src="img/py/ch05_doubling.webp" alt="二倍、二倍、また二倍 — 指数増加のPython実行結果グラフ" loading="lazy"><figcaption class="kicker">python/ch05_doubling.py 実行結果</figcaption></figure>
+</section>
+
+<section class="step" id="prompt">
+  <h2>⑦ このコードをAIに作らせるには</h2>
+  <div class="prompt"><h3>コードを作るプロンプト</h3><button class="btn copy">プロンプトをコピー</button><pre>Python（numpy、matplotlib）で20分ごとに二倍になる数を計算するコードを書いてください。
+- 最初1匹、複製間隔20分。N(t) = 2^(t / 20)。
+- t = 20, 60, 180, 200分のときの数を整数（千の位にカンマ）で出力する。
+- 100万匹になるまでに二倍を何回（log2、小数第2位）する必要があるか、そのときまでにかかる分と時間を出力する。
+- 成長率 r = ln2 / 20を小数第4位まで、e^(r × 180)を整数で出力する。
+- 0〜200分を通常の目盛りと対数目盛りのグラフで並べて描く。グラフの文字は英語で書く。</pre></div>
+  <div class="aicheck"><h3>AIの判定コーナー — AIが出したコードでまずこれを確認してください</h3><ol><li>2^(t/20)ではなく2 × (t/20)のように掛け算で書いていないか — 180分で18匹と出たら指数を書き忘れています。</li><li>成長率をln 2 ÷ 20ではなく1 ÷ 20 = 0.05として使っていないか — e^(0.05 × 180) = 8,103となり大きくずれます。</li><li>整数除算（t // 20）を使って二倍の間の値が階段状に途切れていないか — グラフが滑らかかどうか見てください。</li></ol>
+  <p class="kicker" style="margin:8px 0 0">上のリストは、こうしたコードを作るときによく起こる間違いの種類です。実際に確かめるには、AIが作ったコードを<code>ai.py</code>として保存し、<a href="python/check_ai.py">check_ai.py</a>で基準値と照合してください：<code>python check_ai.py ch05 ai.py</code></p></div>
+</section>
+
+<section class="step" id="quiz">
+  <h2>⑧ 確認問題</h2>
+  <div class="quiz" data-right="맞아요. 200 ÷ 20 = 10번 두 배, 2¹⁰ = 1,024마리입니다." data-wrong="먼저 두 배가 몇 번 일어나는지(200 ÷ 20) 구하고, 2를 그만큼 곱해 보세요."><b>質問1. 複製間隔が20分のとき、200分後には何匹になるでしょうか？（最初は1匹）</b><div class="opts"><button class="opt" data-ok="0">200匹</button><button class="opt" data-ok="1">1,024匹</button><button class="opt" data-ok="0">10匹</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 2⁹ = 512에서 2¹⁸ = 262,144로, 512배가 됩니다." data-wrong="180 ÷ 10 = 18번 두 배와 180 ÷ 20 = 9번 두 배를 비교해 보세요."><b>質問2. 複製間隔を20分から10分に縮めると、180分後の数は何倍になるでしょうか？</b><div class="opts"><button class="opt" data-ok="0">2倍</button><button class="opt" data-ok="1">512倍</button><button class="opt" data-ok="0">18倍</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-right="맞아요. 같은 시간마다 같은 배수로 늘어나니, 로그 눈금에서는 같은 칸씩 올라가는 직선입니다." data-wrong="5장 실험에서 &#x27;로그 눈금&#x27;을 켜 보세요."><b>質問3. 対数目盛りのグラフで、指数増加はどのように見えるでしょうか？</b><div class="opts"><button class="opt" data-ok="1">まっすぐな直線</button><button class="opt" data-ok="0">S字の曲線</button><button class="opt" data-ok="0">水平な線</button></div><div class="fb" aria-live="polite"></div></div>
+  <p><a class="playlink" href="worksheet/ch05.html">印刷用の活動シート（質問3つ・実験記録表・AI結果の確認表・教師用の答え） →</a></p>
+  <div class="talk"><div class="say doctor"><img src="img/cast/doctor.webp" alt="博士" width="52" height="52"><div class="b"><span class="who">博士</span>二倍ずつ増える数は、最初はゆっくりで、あとで爆発的になります。でも皿には場所が限られています。次の章では、場所が埋まると複製が遅くなる規則を加えます。</div></div></div>
+</section>
+
+<div class="pager"><a href="ch04.html"><small>← 前の章</small>4章 ランダムウォーク</a><a class="next" href="ch06.html"><small>次の章 →</small>6章 ロジスティック</a></div>
+
+<section id="kg" aria-label="知識索引">
+  <h3>知識索引</h3>
+  <dl><dt>指数増加</dt><dd>同じ時間ごとに同じ割合で掛け算されて増える変化。N = N₀ × 2^(t/T)</dd><dt>倍増時間</dt><dd>数が二倍になるのにかかる時間 T</dd><dt>対数</dt><dd>指数を逆に求める計算。log₂(1,024) = 10</dd></dl>
+  <p class="kicker">すべての章の概念と関係は、<a href="index.html#export">はじめのページのパッケージ</a>から受け取れます。</p>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "ch05", "nodes": [{"id": "lab:concept/log-scale", "type": "Concept", "label": {"ko": "로그 눈금", "en": "Logarithmic scale"}, "page": "ch05", "anchor": "#quiz", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "data"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "dl", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:term/judgment", "type": "Term", "label": {"ko": "판단", "en": "Judgment of results"}, "page": "ch05", "anchor": "#prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다."}}, {"id": "lab:concept/model-as-engine", "type": "Concept", "label": {"ko": "엔진 (모델)", "en": "Model as engine"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "art", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종."}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "ch05", "anchor": "#why", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "genai", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/segmentation", "type": "Concept", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["math", "ai"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:topic/chart-selection", "type": "Topic", "label": {"ko": "차트 고르기", "en": "Choosing charts"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["data"], "match": []}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/interpretability", "type": "Topic", "label": {"ko": "설명 가능성·해석", "en": "Interpretability"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/supervised-learning", "type": "Topic", "label": {"ko": "지도 학습", "en": "Supervised learning"}, "page": "ch05", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "ch05", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/segmentation", "type": "Topic", "label": {"ko": "분할", "en": "Segmentation"}, "page": "ch05", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/log-scale", "p": "lab:broader", "o": "lab:topic/chart-selection", "anchor": "#quiz", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:term/judgment", "p": "lab:broader", "o": "lab:topic/interpretability", "anchor": "#prompt", "confidence": "medium"}, {"s": "lab:concept/model-as-engine", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#why", "confidence": "medium"}, {"s": "lab:concept/segmentation", "p": "lab:broader", "o": "lab:topic/segmentation", "anchor": "#kg", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/05","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"5장 두 배, 두 배, 또 두 배 — 지수 증가 · 바이러스 수학 연구실","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"바이러스 수학 연구실 · creature_math_04_virus","schema:about":[{"@id":"lab:concept/log-scale"},{"@id":"lab:concept/prompt"},{"@id":"lab:term/judgment"},{"@id":"lab:concept/model-as-engine"},{"@id":"lab:concept/token"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/log-scale","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로그 눈금","@language":"ko"},{"@value":"Logarithmic scale","@language":"en"}],"skos:definition":[{"@value":"10배마다 같은 간격인 축. 같은 비율의 변화가 직선으로 보인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#quiz","lab:broader":[{"@id":"lab:topic/chart-selection"}],"skos:broader":[{"@id":"lab:topic/chart-selection"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}]},{"@id":"lab:term/judgment","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"판단","@language":"ko"},{"@value":"Judgment of results","@language":"en"}],"skos:definition":[{"@value":"AI와 컴퓨터의 결과가 방향을 얼마나 믿을 만한지 확인하고 판단하는 힘이 이 시리즈의 목표이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#prompt","lab:broader":[{"@id":"lab:topic/interpretability"}],"skos:broader":[{"@id":"lab:topic/interpretability"}]},{"@id":"lab:concept/model-as-engine","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"엔진 (모델)","@language":"ko"},{"@value":"Model as engine","@language":"en"}],"skos:definition":[{"@value":"판정기에서 갈아 끼울 수 있는 판정 부분. 이 페이지에서는 도감의 모델 9종.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"ch05","lab:anchor":"#why","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/segmentation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/segmentation"}],"skos:broader":[{"@id":"lab:topic/segmentation"}]},{"@id":"lab:topic/chart-selection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"차트 고르기","@language":"ko"},{"@value":"Choosing charts","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/interpretability","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"설명 가능성·해석","@language":"ko"},{"@value":"Interpretability","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/supervised-learning","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"지도 학습","@language":"ko"},{"@value":"Supervised learning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"},{"@id":"lab:topic/segmentation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분할","@language":"ko"},{"@value":"Segmentation","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"ch05","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "5章 二倍、二倍、また二倍 — 指数増加 · ウイルス数学研究室", "number": "05", "series": "ウイルス数学研究室 · creature_math_04_virus", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/log-scale", "lab:concept/prompt", "lab:term/judgment", "lab:concept/model-as-engine", "lab:concept/token"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/creature_math_04_virus/ch05.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 5장 두 배, 두 배, 또 두 배 — 지수 증가 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "title_ko": "5장 두 배, 두 배, 또 두 배 — 지수 증가 · 바이러스 수학 연구실", "series_ko": "바이러스 수학 연구실 · creature_math_04_virus", "suggestedCitation_ko": "안상선 (2026). 5장 두 배, 두 배, 또 두 배 — 지수 증가 · 바이러스 수학 연구실. 바이러스 수학 연구실 · creature_math_04_virus, v1.1.", "language": ["ja"], "translationOf": "ch05.html"}</script>
+<!-- /lab-kg:body -->
+<footer class="foot">文 · アン・サンソン（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">紹介</a>）· (株)M-Robo 代表 · 絵: GPT画像 · エンジン <a href="js/virus-core.js">virus-core.js</a> · 実在の病原体ではなく仮想のボットです</footer>
+</main>
+<script type="module">
+import { initPage } from './js/chapter.js';
+import { mount } from './js/anim/ch05.js';
+initPage(); mount(document.getElementById('anim'));
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

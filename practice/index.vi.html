@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "creature_math_04_virus_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương cuối · Sân luyện tập · Phòng thí nghiệm toán virus</title>
+<meta name="author" content="Ahn Sangsun (Giám đốc điều hành M-Robo)">
+<meta name="description" content="Phòng thiết kế vỏ, phòng nuôi cấy, phòng quan sát lan truyền — sân luyện để tự vận hành toán virus bot trong phòng thí nghiệm ảo">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="Sân luyện tập · Phòng thí nghiệm toán virus">
+<meta property="og:image" content="https://adminmrobo.github.io/creature_math_04_virus/img/og_cover.jpg">
+<link rel="icon" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/lab.css">
+<style>
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0 6px; }
+  .tabs a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 14px; color:var(--ink); font-size:14px; }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sit { border:1px solid var(--line); background:var(--soft); border-radius:14px; padding:16px 18px; margin:16px 0; }
+  .sit h2 { margin:0 0 6px; font-size:19px; }
+  .ctlgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  @media (max-width:760px){ .ctlgrid { grid-template-columns:1fr; } }
+  .ctlbox { border-radius:14px; padding:14px 16px; min-width:0; }
+  .ctlbox.env { background:#eef8f2; border:1px solid #cfe9da; }
+  .ctlbox.dec { background:#eef5fb; border:1px solid #d5e5f3; }
+  .ctlbox h3 { font-size:14px; margin:0 0 4px; }
+  .ctlbox label { display:flex; justify-content:space-between; font-size:13.5px; margin-top:8px; }
+  .ctlbox label .v { font-family:ui-monospace,monospace; color:var(--accent); }
+  .ctlbox.env label .v { color:var(--ok); }
+  .ctlbox input[type=range] { width:100%; }
+  .ctlbox.env input { accent-color:var(--ok); } .ctlbox.dec input { accent-color:var(--accent); }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:14px 0; }
+  @media (max-width:760px){ .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; }
+  .card small { display:block; color:var(--sub); font-size:12px; line-height:1.4; }
+  .card b { font-size:20px; font-family:ui-monospace,monospace; }
+  .card.good { border-color:#bfe3cf; background:#f2faf5; } .card.good b { color:var(--ok); }
+  .card.bad { border-color:#f3d6de; background:#fdf6f8; } .card.bad b { color:#c2416b; }
+  .graphs { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:760px){ .graphs { grid-template-columns:1fr; } }
+  .graphs figure { margin:0; border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .graphs svg { width:100%; height:auto; display:block; }
+  .graphs figcaption { font-size:12.5px; color:var(--sub); margin-top:4px; }
+  .missions { list-style:none; padding:0; margin:10px 0; }
+  .missions li { border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:10px; align-items:flex-start; }
+  .missions li .st { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:13px; border:2px solid var(--line); color:var(--sub); }
+  .missions li.pass { border-color:#bfe3cf; background:#f2faf5; }
+  .missions li.pass .st { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .missions li small { display:block; color:var(--sub); font-size:12.5px; }
+  .back { font-size:14px; }
+  .wrapup { border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:56px; }
+</style>
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<main>
+<nav class="topnav" aria-label="Danh sách chương">
+  <a href="../index.html">Trang chủ</a><a href="../ch01.html">1 Icosahedron</a><a href="../ch02.html">2 Chia đều</a><a href="../ch03.html">3 Xoắn góc vàng</a><a href="../ch04.html">4 Bước ngẫu nhiên</a><a href="../ch05.html">5 Nhân đôi</a><a href="../ch06.html">6 Logistic</a><a href="../ch07.html">7 Phản ứng-khuếch tán</a><a class="on" href="./">Sân luyện chương cuối</a><a href="../playground.html">Sân chơi</a>
+</nav>
+<div class="kicker">Phòng thí nghiệm toán virus · Chương cuối</div>
+<h1>Sân luyện tập — vận hành phòng thí nghiệm bằng toán virus bot</h1>
+<p class="lead">Hãy tự dùng các phép tính đã học ở ba phòng thí nghiệm ảo. Hộp xanh lá là <b>điều kiện môi trường</b> không thể đổi; hộp xanh dương là <b>quyết định</b> của bạn. Nhiệm vụ chỉ được chấm sau khi bạn tự thay đổi giá trị.</p>
+
+<div class="tabs" role="tablist">
+  <a href="#shell" data-tab="shell">① Phòng thiết kế vỏ</a>
+  <a href="#culture" data-tab="culture">② Phòng nuôi cấy</a>
+  <a href="#spread" data-tab="spread">③ Phòng quan sát lan truyền</a>
+</div>
+
+<div id="scene"></div>
+
+<div class="wrapup">
+  <h2>Điều ba cảnh cùng hỏi</h2>
+  <p>Ở cả ba nơi, việc cần làm là so sánh "giá trị công thức cho" với "giá trị tính thật". Ở phòng thiết kế vỏ, công thức 10n² + 2 cho ngay n cần tìm; ở phòng nuôi cấy, công thức nhân đôi đã sai lớn vì không biết giới hạn đĩa; ở phòng quan sát lan truyền, bạn thấy sự khác nhau giữa tốc độ lý thuyết 2√(rD) và tính theo ô, và khi dt quá lớn thì phép tính sụp. Thói quen kiểm tra xem khi môi trường đổi có chỉnh lại được không cũng là thứ bạn dùng khi đánh giá con số do AI đưa ra.</p>
+  <p class="relax">Các con số trong sân luyện này chỉ để học tập. Virus bot là bot giả định làm để minh họa toán, không phải mô hình dự đoán nhân bản, lan truyền hay nhiễm bệnh của mầm bệnh thật. Không dùng làm cơ sở cho nuôi cấy tế bào hay vi sinh vật thực, hay cho quyết định phòng chống dịch. Mô hình được làm đơn giản như đã nêu ở từng chương (mọi bot nhân bản theo cùng khoảng, cả đĩa chia chung một giới hạn K, tính lưới với khoảng ô là 1).</p>
+</div>
+
+<footer class="foot">Viết bởi An Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">giới thiệu</a>) · Giám đốc điều hành M-Robo · Ghi chép chỉ được lưu ở tab này, không lưu lại.</footer>
+</main>
+
+<script type="module">
+const CAST = { doctor: ['Tiến sĩ', '../img/cast/doctor.webp', 'doctor'], bot: ['AbaBot', '../img/cast/jupanbot.webp', 'bot'], fly: ['Ruồi giấm', '../img/cast/fruitfly.webp', 'fly'],
+  haru: ['Haru', '../img/cast/haru.webp', ''], sia: ['Sia', '../img/cast/sia.webp', ''], moa: ['Moa', '../img/cast/moa.webp', ''] };
+const f = (x, d = 2) => (Math.abs(x) < 1e-9 ? 0 : x).toFixed(d);
+
+// ── 작은 SVG 선 그래프 ───────────────────────────────────
+function chart({ w = 420, h = 240, xs, series, xmin, xmax, ymin, ymax, marks = [], vlines = [], bands = [], xlabel = '', ylabel = '', zero = false }) {
+  const L = 44, R = 12, T = 14, B = 34, X = x => L + (x - xmin) / (xmax - xmin) * (w - L - R), Y = y => T + (1 - (y - ymin) / (ymax - ymin)) * (h - T - B);
+  let s = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Đồ thị ${ylabel}"><rect width="${w}" height="${h}" fill="#fff"/>`;
+  for (const b of bands) s += `<rect x="${X(b[0])}" y="${T}" width="${Math.max(0, X(b[1]) - X(b[0]))}" height="${h - T - B}" fill="${b[2] || '#2e9d6a'}" opacity=".12"/>`;
+  s += `<line x1="${L}" y1="${h - B}" x2="${w - R}" y2="${h - B}" stroke="#c9d3dd"/><line x1="${L}" y1="${T}" x2="${L}" y2="${h - B}" stroke="#c9d3dd"/>`;
+  if (zero && ymin < 0 && ymax > 0) s += `<line x1="${L}" y1="${Y(0)}" x2="${w - R}" y2="${Y(0)}" stroke="#9bb7cc" stroke-dasharray="4 4"/>`;
+  for (const v of vlines) s += `<line x1="${X(v.x)}" y1="${T}" x2="${X(v.x)}" y2="${h - B}" stroke="${v.c}" stroke-dasharray="5 4"/><text x="${X(v.x) + 4}" y="${T + 12}" font-size="11" fill="${v.c}">${v.t}</text>`;
+  for (const sr of series) s += `<polyline fill="none" stroke="${sr.c}" stroke-width="2.2" points="${xs.map((x, i) => `${X(x).toFixed(1)},${Y(Math.max(ymin, Math.min(ymax, sr.y[i]))).toFixed(1)}`).join(' ')}"/>`;
+  for (const m of marks) s += `<circle cx="${X(m.x)}" cy="${Y(Math.max(ymin, Math.min(ymax, m.y)))}" r="${m.r || 6}" fill="${m.c}" stroke="#fff" stroke-width="2"/>${m.t ? `<text x="${X(m.x) > w - 90 ? X(m.x) - 8 : X(m.x) + 8}" y="${Y(Math.max(ymin, Math.min(ymax, m.y))) - 8}" font-size="11.5" fill="${m.c}" text-anchor="${X(m.x) > w - 90 ? 'end' : 'start'}">${m.t}</text>` : ''}`;
+  s += `<text x="${w - R}" y="${h - 8}" font-size="11.5" fill="#5b6878" text-anchor="end">${xlabel}</text><text x="${L}" y="${T - 2}" font-size="11.5" fill="#5b6878">${ylabel}</text>`;
+  s += `<text x="${L - 6}" y="${Y(ymax) + 10}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymax, 2)}</text><text x="${L - 6}" y="${Y(ymin)}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(ymin, 2)}</text>`;
+  s += `<text x="${L}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3">${f(xmin, 2)}</text><text x="${w - R}" y="${h - B + 14}" font-size="10.5" fill="#8a96a3" text-anchor="end">${f(xmax, 2)}</text>`;
+  return s + '</svg>';
+}
+
+
+// ── 장면 ① 껍질 설계실 (1·2·3장) ──────────────────────────
+const PHI = (1 + Math.sqrt(5)) / 2;
+function spiral(N, deg) { const a = deg * Math.PI / 180, P = []; for (let i = 0; i < N; i++) { const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y); P.push([r * Math.cos(i * a), y, r * Math.sin(i * a)]); } return P; }
+function evenness(P) { const nn = P.map((p, i) => { let m = 9; P.forEach((q, j) => { if (i !== j) m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])); }); return m; }); const mean = nn.reduce((s, x) => s + x, 0) / nn.length; return Math.min(...nn) / mean; }
+const pts = n => 10 * n * n + 2;
+const nMin = need => { let n = 1; while (pts(n) < need) n++; return n; };
+const SHELL = {
+  id: 'shell', title: '① Phòng thiết kế vỏ', learn: [['../ch01.html', 'Chương 1 icosahedron'], ['../ch02.html', 'Chương 2 chia đều'], ['../ch03.html', 'Chương 3 góc vàng']],
+  situation: 'Công ty lắp ráp giáo cụ đang làm mô hình lắp ráp virus bot. Mỗi điểm trên vỏ cần gắn một chi tiết nhỏ, càng nhiều chi tiết càng đắt. Hãy làm vỏ với ít chi tiết nhất nhưng vẫn đạt "số điểm gắn tối thiểu" trên đơn đặt hàng, đồng thời rải gai đều (độ đều từ 0,85 trở lên).',
+  env: [{ k: 'need', label: 'Số điểm gắn tối thiểu theo đơn đặt hàng', min: 50, max: 800, step: 10, v: 200, d: 0 },
+        { k: 'N', label: 'Số gai', min: 20, max: 150, step: 1, v: 60, d: 0 }],
+  dec: [{ k: 'n', label: 'Số ô chia một cạnh n', min: 1, max: 10, step: 1, v: 2, d: 0 },
+        { k: 'angle', label: 'Góc quay của mỗi gai (°)', min: 100, max: 180, step: 0.1, v: 120, d: 1 }],
+  compute(v) {
+    const P = spiral(v.N, v.angle), ev = evenness(P), p = pts(v.n), best = nMin(v.need), parts = 20 * v.n * v.n;
+    const xs = [], ys = []; for (let n = 1; n <= 10; n++) { xs.push(n); ys.push(pts(n)); }
+    let front = `<svg viewBox="0 0 420 240" role="img" aria-label="Bố trí gai nhìn từ phía trước"><rect width="420" height="240" fill="#fff"/><circle cx="210" cy="120" r="105" fill="#f2faf5" stroke="#cfe9da"/>`;
+    P.forEach(q => { const z = q[2] > 0; front += `<circle cx="${(210 + q[0] * 105).toFixed(1)}" cy="${(120 - q[1] * 105).toFixed(1)}" r="${z ? 5 : 2.5}" fill="${z ? '#8a6fd1' : '#c9d3dd'}"/>`; });
+    front += `<text x="10" y="232" font-size="11" fill="#5b6878">Tím = gai phía trước, xám = gai phía sau</text></svg>`;
+    return {
+      res: { ev, p, best, ok1: p >= v.need && v.n === best && ev >= 0.85 },
+      cards: [
+        { l: `Số điểm trên vỏ 10n² + 2 (từ ${v.need} trở lên)`, v: p, good: p >= v.need },
+        { l: 'Điểm thừa (càng ít càng tiết kiệm chi tiết)', v: Math.max(0, p - v.need), good: p >= v.need && v.n === best },
+        { l: 'Độ đều của gai (từ 0,85 trở lên)', v: ev.toFixed(3), good: ev >= 0.85 },
+        { l: 'Tấm tam giác nhỏ 20n²', v: parts + 'Chương', good: v.n === best },
+      ],
+      g1: front, g1c: 'Cấu trúc: gai nhìn từ phía trước. Nếu chúng xếp thành hàng nghĩa là không đều.',
+      g2: chart({ xs, series: [{ c: '#2f7fb8', y: ys }], xmin: 1, xmax: 10, ymin: 0, ymax: 1002, vlines: [{ x: best, c: '#2e9d6a', t: 'Số n nhỏ nhất = ' + best }],
+        marks: [{ x: v.n, y: p, c: '#e2577f', t: 'Lựa chọn của tôi' }, { x: 1, y: v.need, c: '#e0952f', r: 4, t: 'Đơn ' + v.need }], xlabel: 'Số ô n', ylabel: 'Số điểm vỏ' }),
+      g2c: `Thành tích: số điểm theo n là 10n² + 2. Số n nhỏ nhất đạt tối thiểu (${v.need}) là ${best} (có ${pts(best)} điểm).`,
+      talk: [
+        ['doctor', p < v.need ? `Có ${p} điểm nên thiếu ${v.need - p} so với đơn. Hãy tăng n một bậc và tính 10n² + 2 để xem số điểm thành bao nhiêu.` : v.n > best ? `Đã đủ đơn với n = ${best}. Nhưng còn thừa ${p - v.need} điểm, tức là tốn chi tiết.` : `Số điểm vừa khớp. ${ev >= 0.85 ? '스파이크도 고르게 꽂혔습니다.' : '이제 스파이크 각도를 보세요. 줄지어 몰려 있어요.'}`],
+        ['sia', `Báo cáo: với n = ${v.n} thì điểm là 10 × ${v.n}² + 2 = ${p}, và ${v.N} gai xoay ${(+v.angle).toFixed(1)}° mỗi lần cho độ đều ${ev.toFixed(3)}.`],
+        ['fly', Math.abs(v.angle - 137.5) < 1 ? 'Chọn 137,5° thì khi đổi số gai, độ đều có giữ nguyên không? Kéo hộp xanh lá thử xem.' : 'Góc 120° là góc chia hết, có vẻ gọn hơn đúng không? Thử đặt 120 xem.'],
+        ['bot', v.n >= 8 ? 'Càng nhiều điểm càng là mô hình cao cấp! Hãy chọn n = 10!' : 'Gai quay góc nào cũng được! Chỉ cần đúng số lượng là đủ!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Đáp ứng đơn với ít chi tiết nhất', s: 'Số n nhỏ nhất để số điểm đạt đơn đặt hàng, và độ đều từ 0,85 trở lên', check: (v, r, st) => { const ok = r.ok1; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: 'Quan sát bẫy: góc chia hết thì các gai bị dồn', s: 'Đặt từ 100 gai trở lên, chỉnh góc về 120° hoặc 180° (±0,5°), xem độ đều rơi xuống dưới 0,8',
+      check: (v, r) => v.N >= 100 && (Math.abs(v.angle - 120) <= 0.5 || Math.abs(v.angle - 180) <= 0.5) && r.ev < 0.8 },
+    { t: 'Khi điều kiện thay đổi: đáp ứng cả đơn lớn', s: 'Đổi số điểm gắn tối thiểu thành từ 1,5 lần giá trị lúc đầu trở lên, rồi lại tìm n nhỏ nhất và độ đều từ 0,85 trở lên',
+      check: (v, r, st) => !!st.m1 && v.need >= st.m1.need * 1.5 - 1e-9 && r.ok1 },
+  ],
+};
+
+// ── 장면 ② 배양실 (5·6장) ─────────────────────────────────
+const logi = (t, N0, K, T) => K / (1 + (K / N0 - 1) * Math.exp(-Math.LN2 / T * t));
+const t90 = (N0, K, T) => (T / Math.LN2) * Math.log(9 * (K / N0 - 1));     // N = 0.9K가 되는 시각
+const CULTURE = {
+  id: 'culture', title: '② Phòng nuôi cấy', learn: [['../ch05.html', 'Chương 5 nhân đôi'], ['../ch06.html', 'Chương 6 logistic']],
+  situation: 'Phòng thí nghiệm dạy học nuôi bot nhân bản giả định trong đĩa để minh họa lớp học. Lấy ra khi đĩa đạt 90% trở lên thì hình ảnh rõ, nhưng để quá lâu sẽ phí thời gian lớp học. Hãy chọn thời điểm lấy ra trong vòng 30 phút kể từ khi đạt 90%.',
+  env: [{ k: 'K', label: 'Số tối đa đĩa chứa được K', min: 300, max: 3000, step: 50, v: 1000, d: 0 },
+        { k: 'N0', label: 'Số ban đầu bỏ vào', min: 1, max: 50, step: 1, v: 5, d: 0 }],
+  dec: [{ k: 'T', label: 'Khoảng nhân bản (phút), điều chỉnh bằng nhiệt độ nuôi cấy', min: 10, max: 60, step: 1, v: 30, d: 0 },
+        { k: 'th', label: 'Thời điểm lấy ra (phút)', min: 0, max: 600, step: 5, v: 120, d: 0 }],
+  compute(v) {
+    const N = logi(v.th, v.N0, v.K, v.T), E = v.N0 * Math.pow(2, v.th / v.T), a90 = t90(v.N0, v.K, v.T), wait = v.th - a90;
+    const xs = [], yl = [], ye = []; for (let t = 0; t <= 600; t += 10) { xs.push(t); yl.push(logi(t, v.N0, v.K, v.T)); ye.push(v.N0 * Math.pow(2, t / v.T)); }
+    const Ts = [], A = []; for (let T = 10; T <= 60; T += 2) { Ts.push(T); A.push(t90(v.N0, v.K, T)); }
+    return {
+      res: { N, E, a90, wait, ok: N >= 0.9 * v.K - 1e-6 && wait <= 30 },
+      cards: [
+        { l: 'Tỉ lệ đã đầy N ÷ K khi lấy ra (từ 0,9 trở lên)', v: (N / v.K).toFixed(3), good: N >= 0.9 * v.K - 1e-6 },
+        { l: 'Thời gian chờ sau khi đạt 90% (từ 30 phút trở xuống)', v: wait < 0 ? 'Chưa' : wait.toFixed(0) + 'phút', good: wait >= 0 && wait <= 30 },
+        { l: 'Dự đoán theo công thức nhân đôi ÷ thực tế', v: (E / N).toFixed(1) + 'lần', good: E / N < 1.5 },
+        { l: 'Thời điểm đạt 90%', v: a90.toFixed(0) + 'phút', good: a90 <= 600 },
+      ],
+      g1: chart({ xs, series: [{ c: '#e0952f', y: ye }, { c: '#2f7fb8', y: yl }], xmin: 0, xmax: 600, ymin: 0, ymax: v.K * 1.3, vlines: [{ x: Math.min(600, a90), c: '#2e9d6a', t: '90%' }],
+        bands: [[a90, a90 + 30]], marks: [{ x: v.th, y: N, c: '#e2577f', t: 'Thời gian (phút)' }], xlabel: 'Lấy ra', ylabel: 'Số bot (xanh thực tế, cam theo công thức nhân đôi)' }),
+      g1c: 'Cấu trúc: số bot trong đĩa. Dải xanh lá là khoảng 30 phút tốt để lấy ra.',
+      g2: chart({ xs: Ts, series: [{ c: '#2e9d6a', y: A }], xmin: 10, xmax: 60, ymin: 0, ymax: Math.max(...A) * 1.1, marks: [{ x: v.T, y: a90, c: '#e2577f', t: 'Lựa chọn của tôi' }], xlabel: 'Khoảng nhân bản (phút)', ylabel: 'Thời điểm đạt 90% (phút)' }),
+      g2c: `Thành tích: thời điểm đạt 90% theo khoảng nhân bản. Công thức: (khoảng ÷ ln2) × ln(9 × (K ÷ số ban đầu − 1)) = ${a90.toFixed(0)} phút.`,
+      talk: [
+        ['doctor', wait < 0 ? `Còn sớm ${(-wait).toFixed(0)} phút. Hiện mới đầy ${(100 * N / v.K).toFixed(0)}%.` : wait <= 30 ? `Đúng thời điểm. Lấy ra sau ${wait.toFixed(0)} phút kể từ khi đạt 90%.` : `Đã quá ${wait.toFixed(0)} phút kể từ khi đạt 90%. Đĩa gần như đã dừng.`],
+        ['haru', `Báo cáo: tại ${v.th} phút có thực tế ${N.toFixed(0)} con, theo công thức nhân đôi là ${E >= 1e6 ? E.toExponential(1) : E.toFixed(0)} con.`],
+        ['fly', E / N >= 10 ? 'Thấy chưa, công thức nhân đôi dự đoán gấp mười lần so với đĩa. Đĩa sắp vỡ đến nơi!' : 'Chỉ tin công thức nhân đôi thì có tính đúng thời gian không? Thử lùi thời điểm lấy ra và so hai đường.'],
+        ['bot', v.T <= 15 ? 'Nhân bản càng nhanh thì càng có lợi!' : 'Chờ càng lâu thì càng nhiều bot, nên càng an toàn!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Đặt cho đúng lúc lấy ra', s: 'Tỉ lệ đầy từ 0,9 trở lên, lấy ra trong vòng 30 phút sau khi đạt 90%', check: (v, r, st) => { const ok = r.ok; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: 'Quan sát bẫy: công thức nhân đôi không biết đĩa', s: 'Lùi thời điểm lấy ra để thấy dự đoán theo công thức nhân đôi lớn hơn thực tế từ 10 lần trở lên', check: (v, r) => r.E / r.N >= 10 },
+    { t: 'Khi điều kiện thay đổi: làm đúng cả với đĩa lớn', s: 'Đổi K thành từ 1,5 lần giá trị lúc đầu trở lên rồi chỉnh lại (xem thời điểm 90% bị trễ bao nhiêu)',
+      check: (v, r, st) => !!st.m1 && v.K >= st.m1.K * 1.5 - 1e-9 && r.ok },
+  ],
+};
+
+// ── 장면 ③ 번짐 관찰실 (4·7장) ────────────────────────────
+function simRing(R, D, r, dt, tmax = 80) {
+  const S = 2 * R + 9, c = R + 4; let u = new Float64Array(S * S), n = new Float64Array(S * S);
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) u[(c + i) * S + c + j] = 1;
+  let t = 0, arrive = null, blow = false; const trace = [];
+  while (t < tmax - 1e-9) {
+    for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) { const k = i * S + j, x = u[k];
+      const lap = (i > 0 ? u[k - S] : x) + (i < S - 1 ? u[k + S] : x) + (j > 0 ? u[k - 1] : x) + (j < S - 1 ? u[k + 1] : x) - 4 * x;
+      n[k] = x + dt * (D * lap + r * x * (1 - x)); }
+    [u, n] = [n, u]; t += dt;
+    if (!isFinite(u[c * S + c]) || Math.abs(u[c * S + c]) > 2 || u[c * S + c] < -0.5) { blow = true; break; }
+    let k = 0; while (k < R && u[c * S + c + k] >= 0.5) k++;
+    if (trace.length === 0 || t - trace[trace.length - 1][0] >= 1) trace.push([t, k]);
+    if (arrive === null && k >= R) { arrive = t; break; }
+  }
+  const row = []; for (let k = 0; k <= R + 3; k++) row.push(u[c * S + c + k]);
+  return { arrive, blow, trace, row, t };
+}
+const SPREAD = {
+  id: 'spread', title: '③ Phòng quan sát lan truyền', learn: [['../ch04.html', 'Chương 7 phản ứng-khuếch tán'], ['../ch07.html', 'Chương 4 bước ngẫu nhiên']],
+  situation: 'Một bảo tàng khoa học muốn trình chiếu video time-lapse cho thấy bot lan ra vòng tròn từ giữa đĩa. Camera chỉ quay được từ 30 đến 40 giờ nên vòng phải chạm mép đĩa trong khoảng đó. Hãy chọn tốc độ nhân và khoảng tính sao cho phép tính không sụp.',
+  env: [{ k: 'R', label: 'Bán kính đĩa (ô)', min: 20, max: 60, step: 1, v: 40, d: 0 },
+        { k: 'D', label: 'Độ mạnh lan D (tùy loại bot)', min: 0.2, max: 2, step: 0.05, v: 1 }],
+  dec: [{ k: 'r', label: 'Tốc độ nhân r', min: 0.05, max: 1.5, step: 0.01, v: 1 },
+        { k: 'dt', label: 'Khoảng tính dt', min: 0.05, max: 0.4, step: 0.01, v: 0.2 }],
+  compute(v) {
+    const s = simRing(v.R, v.D, v.r, v.dt), th = 2 * Math.sqrt(v.r * v.D), lim = 1 / (4 * v.D);
+    const meas = s.arrive ? v.R / s.arrive : null, ok = !s.blow && s.arrive !== null && s.arrive >= 30 && s.arrive <= 40;
+    const rs = [], at = []; for (let k = 0; k <= 8; k++) { const rr = 0.05 + 1.45 * k / 8; rs.push(rr); const q = simRing(v.R, v.D, rr, Math.min(v.dt, lim * 0.9), 80); at.push(q.arrive ?? 80); }
+    const xs = s.row.map((_, k) => k);
+    return {
+      res: { ...s, th, lim, ok },
+      cards: [
+        { l: 'Thời điểm chạm mép (30–40 giờ)', v: s.blow ? 'Sụp' : s.arrive ? s.arrive.toFixed(1) + 'giờ' : 'Hơn 80 giờ', good: ok },
+        { l: 'Tốc độ lý thuyết 2√(rD)', v: th.toFixed(2), good: true },
+        { l: 'Tốc độ thực (bán kính ÷ thời điểm chạm)', v: meas ? meas.toFixed(2) : '—', good: !!meas },
+        { l: `Điều kiện ổn định dt ≤ 1 ÷ (4D) = ${lim.toFixed(3)}`, v: v.dt.toFixed(2), good: v.dt <= lim + 1e-9 },
+      ],
+      g1: chart({ xs, series: [{ c: '#2e9d6a', y: s.row.map(x => Math.max(-0.5, Math.min(1.5, x))) }], xmin: 0, xmax: v.R + 3, ymin: -0.5, ymax: 1.5, zero: true, vlines: [{ x: v.R, c: '#e2577f', t: 'Mép' }], xlabel: 'Khoảng cách từ giữa (ô)', ylabel: s.blow ? 'Mức đầy — lúc phép tính sụp' : 'Mức đầy (lúc kết thúc)' }),
+      g1c: 'Cấu trúc: mức đầy từ giữa ra ngoài. Nếu vượt ra ngoài khoảng 0 đến 1 là phép tính đã sụp.',
+      g2: chart({ xs: rs, series: [{ c: '#2f7fb8', y: at }], xmin: 0.05, xmax: 1.5, ymin: 0, ymax: 80, bands: [], marks: [{ x: v.r, y: s.arrive ?? 80, c: '#e2577f', t: 'Lựa chọn của tôi' }], vlines: [], xlabel: 'Tốc độ nhân r', ylabel: 'Thời điểm chạm (giờ, tính với dt ổn định)' }),
+      g2c: `Thành tích: thời điểm chạm theo tốc độ nhân (mục tiêu 30–40 giờ). Lý thuyết cho bán kính ÷ 2√(rD) = ${(v.R / th).toFixed(1)} giờ, còn tính theo ô khoảng 1 sẽ chậm hơn một chút.`,
+      talk: [
+        ['doctor', s.blow ? `Phép tính đã sụp. dt ${v.dt.toFixed(2)} lớn hơn 1 ÷ (4D) = ${lim.toFixed(3)}.` : ok ? `Chạm sau ${s.arrive.toFixed(1)} giờ, nằm trong thời gian quay.` : s.arrive && s.arrive < 30 ? `Đã chạm sau ${s.arrive.toFixed(1)} giờ. Hãy làm nhân bản chậm lại.` : `Không chạm mép trong 40 giờ. Tốc độ tỉ lệ với √(r × D).`],
+        ['moa', `Báo cáo: tốc độ lý thuyết ${th.toFixed(2)}, thực tế ${meas ? meas.toFixed(2) : '측정 못 함'}${meas ? ` (이론의 ${(100 * meas / th).toFixed(0)}%)` : ''}.`],
+        ['fly', v.dt > lim ? 'Thấy chưa, ở các ô số vượt quá 1 rồi thành âm. Đây không phải bot, mà là lỗi tính.' : 'Tăng dt thì tính nhanh hơn đúng không? Thử kéo đến hết xem.'],
+        ['bot', v.r >= 1.2 ? 'Nhân bản càng nhanh thì video càng hoành tráng!' : 'Cứ tính theo tốc độ lý thuyết là xong! Không cần chạy thật!'],
+      ],
+    };
+  },
+  missions: [
+    { t: 'Đặt theo thời gian camera', s: 'Phép tính không sụp và chạm mép trong khoảng 30–40 giờ', check: (v, r, st) => { const ok = r.ok && v.dt <= r.lim + 1e-9; if (ok && !st.m1) st.m1 = { ...v }; return ok; } },
+    { t: 'Quan sát bẫy: dt lớn thì phép tính sụp', s: 'Đặt dt lớn hơn 1 ÷ (4D) để thấy trực tiếp "sụp"', check: (v, r) => r.blow && v.dt > r.lim },
+    { t: 'Khi điều kiện thay đổi: bot lang thang tốt hơn', s: 'Đổi D thành từ 2 lần giá trị lúc đầu trở lên, rồi chỉnh dt theo điều kiện ổn định để lại đạt 30–40 giờ',
+      check: (v, r, st) => !!st.m1 && v.D >= st.m1.D * 2 - 1e-9 && r.ok && v.dt <= r.lim + 1e-9 },
+  ],
+};
+
+// ── 공통 틀 ─────────────────────────────────────────────
+const SCENES = { shell: SHELL, culture: CULTURE, spread: SPREAD };
+const MEM = {};                                    // 탭마다 값·미션 기록 (이 탭에만)
+const root = document.getElementById('scene');
+function render(id) {
+  const S = SCENES[id] || SHELL;
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === S.id));
+  const M = MEM[S.id] ||= { vals: Object.fromEntries([...S.env, ...S.dec].map(s => [s.k, s.v])), touched: false, pass: S.missions.map(() => false), st: {} };
+  const slider = (s, cls) => `<label for="${S.id}-${s.k}">${s.label}<span class="v" id="${S.id}-${s.k}-v"></span></label><input id="${S.id}-${s.k}" data-k="${s.k}" type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${M.vals[s.k]}">`;
+  root.innerHTML = `
+  <div class="sit"><h2>${S.title}</h2><p style="margin:0">${S.situation}</p></div>
+  <div class="ctlgrid"><div class="ctlbox env"><h3>Điều kiện môi trường (xanh lá)</h3>${S.env.map(s => slider(s)).join('')}</div><div class="ctlbox dec"><h3>Quyết định của tôi (xanh dương)</h3>${S.dec.map(s => slider(s)).join('')}</div></div>
+  <div class="cards" id="cards"></div>
+  <div class="graphs"><figure><div id="g1"></div><figcaption id="g1c"></figcaption></figure><figure><div id="g2"></div><figcaption id="g2c"></figcaption></figure></div>
+  <div class="talk" id="talk"></div>
+  <h2 style="margin-top:28px">Nhiệm vụ</h2><ul class="missions" id="ms"></ul>
+  <p class="back">Xem lại phần đã học: ${S.learn.map(([h, t]) => `<a href="${h}">${t}</a>`).join(' · ')}</p>`;
+  const all = [...S.env, ...S.dec];
+  let pending = false;
+  const update = () => {
+    for (const s of all) document.getElementById(`${S.id}-${s.k}-v`).textContent = (+M.vals[s.k]).toFixed(s.d ?? 2);
+    const out = S.compute(M.vals);
+    document.getElementById('cards').innerHTML = out.cards.map(c => `<div class="card ${c.good ? 'good' : 'bad'}"><small>${c.l}</small><b>${c.v}</b></div>`).join('');
+    document.getElementById('g1').innerHTML = out.g1; document.getElementById('g1c').textContent = out.g1c;
+    document.getElementById('g2').innerHTML = out.g2; document.getElementById('g2c').textContent = out.g2c;
+    document.getElementById('talk').innerHTML = out.talk.map(([k, t]) => `<div class="say ${CAST[k][2]}"><img src="${CAST[k][1]}" alt="${CAST[k][0]}" width="52" height="52"><div class="b"><span class="who">${CAST[k][0]}</span>${t}</div></div>`).join('');
+    S.missions.forEach((m, i) => { if (M.touched && !M.pass[i] && m.check(M.vals, out.res, M.st)) M.pass[i] = true; });
+    document.getElementById('ms').innerHTML = S.missions.map((m, i) => `<li class="${M.pass[i] ? 'pass' : ''}" data-i="${i}"><span class="st">${M.pass[i] ? '✓' : i + 1}</span><div><b>${m.t}</b><small>${m.s}</small></div></li>`).join('')
+      + (M.touched ? '' : '<li><span class="st">!</span><div><small>Thay đổi giá trị trực tiếp để bắt đầu chấm điểm.</small></div></li>');
+    window.__practice = { id: S.id, vals: M.vals, res: out.res, pass: M.pass.slice() };
+  };
+  root.querySelectorAll('input[type=range]').forEach(inp => inp.addEventListener('input', () => {
+    M.vals[inp.dataset.k] = +inp.value; M.touched = true;
+    if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; update(); }); }
+  }));
+  update();
+}
+const fromHash = () => render(location.hash.slice(1));
+addEventListener('hashchange', fromHash); fromHash();
+// 검사용: 값을 넣고 즉시 다시 계산
+window.__setPractice = (vals) => { const id = (location.hash.slice(1) || 'shell'); const S = SCENES[id] || SHELL, M = MEM[S.id]; Object.assign(M.vals, vals); M.touched = true;
+  for (const [k, v] of Object.entries(vals)) { const el = document.getElementById(`${S.id}-${k}`); if (el) el.value = v; } el_dispatch(S); };
+function el_dispatch(S) { const el = root.querySelector('input[type=range]'); el.dispatchEvent(new Event('input')); }
+</script>
+</body>
+</html>
